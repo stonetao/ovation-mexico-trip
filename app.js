@@ -844,7 +844,7 @@ const TRIP_DATA = {
         "Art Walk Thu Only",
         "Glass Magic"
       ],
-      "imageKey": "cabo-culture-camel",
+      "imageKey": "cabo-glass-factory-sjc",
       "links": [
         {
           "label": "The Glass Factory 吹玻璃工坊指南",
@@ -919,7 +919,7 @@ const TRIP_DATA = {
         "Bumpy 4×4",
         "Avoid"
       ],
-      "imageKey": "cabo-culture-camel",
+      "imageKey": "cabo-camel-safari",
       "links": [
         {
           "label": "Cabo Adventures 沙漠骑骆驼官网（仅供参考）",
@@ -1073,7 +1073,7 @@ const TRIP_DATA = {
         "Azteca Horses",
         "No Mon Closures"
       ],
-      "imageKey": "ensenada-valley-tacos",
+      "imageKey": "ensenada-valle-wineries",
       "links": [
         {
           "label": "Adobe Guadalupe 酒庄官网（周一 10:00–16:30）",
@@ -1147,7 +1147,7 @@ const TRIP_DATA = {
         "Short Ship Lines",
         "Zero Rush"
       ],
-      "imageKey": "ensenada-valley-tacos",
+      "imageKey": "ensenada-downtown-ship",
       "links": [
         {
           "label": "Tacos Fenix 官网（周一 8:00–20:30）",
@@ -1248,11 +1248,20 @@ const IMAGES_DATA = {
     "height": 864,
     "aspectRatio": "4/3"
   },
-  "cabo-culture-camel": {
-    "path": "./images/cabo-culture-camel.jpg",
-    "filename": "cabo-culture-camel.jpg",
-    "alt": "墨西哥风情水彩绘本插画：挂满五彩镂空剪纸彩旗（Papel Picado）的暖陶色艺术小镇街角，木桌上摆着晶莹剔透的手工吹制彩色玻璃小鱼，一旁金色海岸边走着一只披着绚丽花毯、微笑漫步的可爱骆驼。",
-    "altEn": "Charming Mexican storybook watercolor scene featuring terracotta colonial arches strung with colorful papel picado flags, a glowing hand-blown rainbow glass fish on a woven table runner, and a friendly smiling camel strolling gently along a golden palm-lined beach.",
+  "cabo-glass-factory-sjc": {
+    "path": "./images/cabo-glass-factory-sjc.jpg",
+    "filename": "cabo-glass-factory-sjc.jpg",
+    "alt": "温暖水彩绘本插画：挂满五彩镂空剪纸彩旗与盛开三角梅的圣何塞艺术小镇暖陶庭院中，微笑的墨西哥手工吹玻璃匠人正捧着一只晶莹剔透的蓝金色玻璃鱼展示给6岁小女孩、爸爸妈妈和笑眯眯的奶奶，木桌上摆着小鸟和小狗玻璃摆件，后方是暖光盈盈的玻璃窑炉。",
+    "altEn": "Warm storybook watercolor illustration of a sunlit terracotta San José del Cabo courtyard strung with colorful papel picado flags and bougainvillea, where a smiling Mexican glassblower presents a luminous blue-and-gold blown-glass fish to a delighted 6-year-old girl, her parents, and silver-haired grandma, with glass figurines on the table and a glowing furnace behind.",
+    "width": 1152,
+    "height": 864,
+    "aspectRatio": "4/3"
+  },
+  "cabo-camel-safari": {
+    "path": "./images/cabo-camel-safari.jpg",
+    "filename": "cabo-camel-safari.jpg",
+    "alt": "明快童话水彩插画：两只披着绚丽墨西哥民族风条纹流苏花毯、面带微笑的可爱骆驼正悠闲漫步在卡波金色沙滩边，一侧是点缀着仙人掌的金色沙丘，另一侧是翻涌着浪花的碧蓝太平洋海浪与远山海岸线。",
+    "altEn": "Bright storybook watercolor illustration of two friendly smiling camels draped in colorful handwoven Mexican tasseled blankets strolling gently along a golden Cabo beach between cactus-dotted desert dunes and sparkling turquoise Pacific waves.",
     "width": 1152,
     "height": 864,
     "aspectRatio": "4/3"
@@ -1266,11 +1275,20 @@ const IMAGES_DATA = {
     "height": 864,
     "aspectRatio": "4/3"
   },
-  "ensenada-valley-tacos": {
-    "path": "./images/ensenada-valley-tacos.jpg",
-    "filename": "ensenada-valley-tacos.jpg",
-    "alt": "温暖绘本水彩插画：恩塞纳达阳光海滨步道的粉彩条纹小木摊上摆满美味的墨西哥炸鱼塔可、青柠和金黄吉拿棒，旁边是盛开三角梅的白色拱廊历史文化中心喷泉庭院，远方连绵着绿意盎然的瓜达卢佩山谷葡萄园山丘。",
-    "altEn": "Cozy storybook watercolor illustration of an Ensenada seaside fish taco and golden churros stand beside the white arched courtyard fountain of Riviera del Pacífico, framed by sailboats on blue water and lush green rolling vineyard hills of Valle de Guadalupe.",
+  "ensenada-valle-wineries": {
+    "path": "./images/ensenada-valle-wineries.jpg",
+    "filename": "ensenada-valle-wineries.jpg",
+    "alt": "阳光水彩绘本插画：瓜达卢佩山谷连绵翠绿的葡萄园与红瓦白墙酒庄庄园前，橄榄树荫下的木质野餐桌旁，爸爸妈妈和奶奶正悠闲品尝美酒、芝士与水果；草坪木栅栏旁，6岁小女孩开心向一匹温顺的栗色骏马挥手打招呼。",
+    "altEn": "Sunny storybook watercolor illustration of Valle de Guadalupe's rolling green vineyards and terracotta-roofed Adobe hacienda, where parents and silver-haired grandma relax with wine, cheese, and grapes under olive trees while a joyful 6-year-old girl waves to a gentle chestnut horse beside a wooden fence.",
+    "width": 1152,
+    "height": 864,
+    "aspectRatio": "4/3"
+  },
+  "ensenada-downtown-ship": {
+    "path": "./images/ensenada-downtown-ship.jpg",
+    "filename": "ensenada-downtown-ship.jpg",
+    "alt": "温馨水彩绘本插画：恩塞纳达海滨步道上，爸爸妈妈、6岁小女孩和奶奶在粉蓝条纹墨西哥炸鱼塔可与金黄吉拿棒小摊前开怀共享美食，身旁是盛开三角梅的白色拱廊里维埃拉历史文化中心，身后港湾停靠着升起标志性北极星观景舱的海洋赞礼号大邮轮。",
+    "altEn": "Warm storybook watercolor illustration of the family of four happily sharing Baja fish tacos and golden churros by a pastel-striped waterfront stand beside Ensenada's white arched Riviera del Pacífico landmark, with Royal Caribbean's Ovation of the Seas and its iconic North Star glass pod docked in the sunlit harbor behind.",
     "width": 1152,
     "height": 864,
     "aspectRatio": "4/3"

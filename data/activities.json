@@ -773,7 +773,7 @@
       "seniorRating": 4,
       "tags": ["12/26上午首推", "14点前返程", "ArtWalk仅周四", "手工魔法"],
       "tagsEn": ["Dec 26 AM Pick", "Leave by 2 PM", "Art Walk Thu Only", "Glass Magic"],
-      "imageKey": "cabo-culture-camel",
+      "imageKey": "cabo-glass-factory-sjc",
       "links": [
         {
           "label": "The Glass Factory 吹玻璃工坊指南",
@@ -838,7 +838,7 @@
       "seniorRating": 2,
       "tags": ["12/26不推荐", "易误末班船", "4x4颠簸", "仅避坑参考"],
       "tagsEn": ["Skip Dec 26", "Tender Risk", "Bumpy 4×4", "Avoid"],
-      "imageKey": "cabo-culture-camel",
+      "imageKey": "cabo-camel-safari",
       "links": [
         {
           "label": "Cabo Adventures 沙漠骑骆驼官网（仅供参考）",
@@ -972,7 +972,7 @@
       "seniorRating": 5,
       "tags": ["周一营业核实", "长辈超爱", "庄园骏马", "避开周一休业"],
       "tagsEn": ["Open Monday", "Senior Favorite", "Azteca Horses", "No Mon Closures"],
-      "imageKey": "ensenada-valley-tacos",
+      "imageKey": "ensenada-valle-wineries",
       "links": [
         {
           "label": "Adobe Guadalupe 酒庄官网（周一 10:00–16:30）",
@@ -1036,7 +1036,7 @@
       "seniorRating": 5,
       "tags": ["周一营业核实", "米其林塔可", "错峰玩邮轮", "超省力"],
       "tagsEn": ["Open Monday", "Michelin Tacos", "Short Ship Lines", "Zero Rush"],
-      "imageKey": "ensenada-valley-tacos",
+      "imageKey": "ensenada-downtown-ship",
       "links": [
         {
           "label": "Tacos Fenix 官网（周一 8:00–20:30）",
