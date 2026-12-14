@@ -3,14 +3,34 @@
     "path": "./images/hero-cruise.jpg",
     "filename": "hero-cruise.jpg",
     "alt": "温暖童话绘本风插画：挂着节日彩旗与金色星星的白色大邮轮航行在墨西哥晴朗碧蓝的海面上，可爱的座头鲸和微笑的海豚跃出水面，远方是卡波金色情人拱门岩石、棕榈树海滩和微笑的暖阳。",
+    "altEn": "Warm storybook watercolor illustration of a cheerful white cruise ship decorated with festive bunting and golden stars sailing across sunny turquoise waters, greeted by a breaching humpback whale and smiling dolphin with Cabo's golden El Arco rock arch, palm trees, and a smiling sun.",
     "width": 1344,
     "height": 756,
     "aspectRatio": "16/9"
+  },
+  "catalina-undersea-boat": {
+    "path": "./images/catalina-undersea-boat.jpg",
+    "filename": "catalina-undersea-boat.jpg",
+    "alt": "童话水彩绘本插画：一艘明黄色的半潜式海底探险船正平稳航行在卡塔利娜岛阿瓦隆湾清澈碧蓝的海面上，远方是标志性的圆形卡塔利娜会堂建筑；船底透明观景舱里，6岁小女孩、爸爸妈妈和笑眯眯的奶奶惊喜地指着窗外海藻林间游弋的鲜亮橙色加里波第鱼与小海星。",
+    "altEn": "Warm storybook watercolor cross-section illustration of a yellow semi-submersible undersea expedition boat gliding across Avalon Bay on Catalina Island with the iconic round Catalina Casino rotunda behind; inside the underwater viewing cabin, a 6-year-old girl, her parents, and smiling grandma point excitedly at bright orange Garibaldi fish and starfish swimming through a glowing turquoise kelp forest.",
+    "width": 1152,
+    "height": 864,
+    "aspectRatio": "4/3"
+  },
+  "catalina-golfcart-avalon": {
+    "path": "./images/catalina-golfcart-avalon.jpg",
+    "filename": "catalina-golfcart-avalon.jpg",
+    "alt": "温暖水彩绘本插画：卡塔利娜岛阿瓦隆海滨观景大道上停着一辆可爱的薄荷绿电动高尔夫球车，戴草帽、手拿粉色冰淇淋的6岁小女孩和爸爸妈妈、笑眯眯的奶奶在石栏杆前温馨合影，身后是点缀着白帆的碧蓝港湾、棕榈树海滨步道和色彩缤纷的山坡红顶小屋。",
+    "altEn": "Warm storybook watercolor illustration of a pastel-mint electric golf cart parked along Avalon's palm-lined coastal overlook balustrade on Catalina Island, where a smiling 6-year-old girl in a sun hat holding a pink ice cream cone poses warmly with her parents and silver-haired grandma overlooking turquoise harbor sailboats and terracotta hillside cottages.",
+    "width": 1152,
+    "height": 864,
+    "aspectRatio": "4/3"
   },
   "cabo-whales-arch": {
     "path": "./images/cabo-whales-arch.jpg",
     "filename": "cabo-whales-arch.jpg",
     "alt": "童话水彩插画：巨大的座头鲸在卡波金色情人拱门（El Arco）旁欢快跃出碧蓝海面溅起闪亮水花，宽敞平稳的白色双体帆船上，6岁小女孩、爸爸妈妈和笑眯眯的长辈一起挥手欢呼。",
+    "altEn": "Playful storybook watercolor illustration of a breaching humpback whale splashing beside Cabo San Lucas's golden El Arco rock arch while a 6-year-old girl, her parents, and smiling grandmother wave happily from a stable white catamaran.",
     "width": 1152,
     "height": 864,
     "aspectRatio": "4/3"
@@ -19,6 +39,7 @@
     "path": "./images/cabo-glass-boat.jpg",
     "filename": "cabo-glass-boat.jpg",
     "alt": "绘本水彩插画：一艘色彩缤纷的玻璃底观光船漂浮在清澈见底的碧蓝海水上，身穿救生衣的一家人惊喜地俯身观看船底游弋的黄色、橙色和蓝色热带鱼，远处金色礁石上躺着悠闲晒太阳的可爱海狮。",
+    "altEn": "Joyful storybook watercolor illustration of a colorful glass-bottom boat floating on crystal-clear turquoise water as a family in life vests peers down at bright yellow, orange, and blue tropical fish, with cute sea lions sunbathing on golden rocks nearby.",
     "width": 1152,
     "height": 864,
     "aspectRatio": "4/3"
@@ -27,6 +48,7 @@
     "path": "./images/cabo-dolphin.jpg",
     "filename": "cabo-dolphin.jpg",
     "alt": "温馨水彩绘本插画：身穿粉色救生衣的6岁小女孩开心站在清澈的浅水木平台上，轻轻抚摸一只友好微笑的海豚，奶奶、妈妈和拿着相机的爸爸在旁边的茅草遮阳木露台上笑着加油合影。",
+    "altEn": "Heartwarming storybook watercolor illustration of a 6-year-old girl in a pink life vest standing on a shallow wooden platform gently petting a smiling dolphin in turquoise lagoon water while her grandma, mom, and dad with a camera cheer from a shaded thatched wooden deck.",
     "width": 1152,
     "height": 864,
     "aspectRatio": "4/3"
@@ -35,6 +57,7 @@
     "path": "./images/cabo-beach-resort.jpg",
     "filename": "cabo-beach-resort.jpg",
     "alt": "明快童话绘本插画：阳光明媚的梅达诺海滩与碧蓝度假村泳池旁，6岁小女孩拿着粉色小桶和铲子专心堆城堡，奶奶和爸爸妈妈在条纹遮阳伞下的沙滩躺椅上端着热带果汁惬意休息，远眺情人拱门海岸。",
+    "altEn": "Bright storybook watercolor illustration of sunny Medano Beach and a sparkling resort pool, where a 6-year-old girl builds a sandcastle with a pink bucket while her grandma and parents relax on shaded beach loungers with tropical drinks overlooking El Arco.",
     "width": 1152,
     "height": 864,
     "aspectRatio": "4/3"
@@ -43,6 +66,7 @@
     "path": "./images/cabo-culture-camel.jpg",
     "filename": "cabo-culture-camel.jpg",
     "alt": "墨西哥风情水彩绘本插画：挂满五彩镂空剪纸彩旗（Papel Picado）的暖陶色艺术小镇街角，木桌上摆着晶莹剔透的手工吹制彩色玻璃小鱼，一旁金色海岸边走着一只披着绚丽花毯、微笑漫步的可爱骆驼。",
+    "altEn": "Charming Mexican storybook watercolor scene featuring terracotta colonial arches strung with colorful papel picado flags, a glowing hand-blown rainbow glass fish on a woven table runner, and a friendly smiling camel strolling gently along a golden palm-lined beach.",
     "width": 1152,
     "height": 864,
     "aspectRatio": "4/3"
@@ -51,6 +75,7 @@
     "path": "./images/ensenada-paipai-bufadora.jpg",
     "filename": "ensenada-paipai-bufadora.jpg",
     "alt": "恩塞纳达海岸童话水彩插画：左侧翠绿的生态动物园草地上，戴草帽的6岁小女孩正温柔喂食枝头的可爱松鼠猴，身旁还有毛茸茸的小白兔与摆着金黄吉拿棒的野餐篮；右侧金色海崖边，著名的拉布法多拉海蚀喷泉喷出壮观水柱并折射出绚丽彩虹。",
+    "altEn": "Playful Ensenada storybook watercolor scene combining a sunny ecotourism park where a 6-year-old girl feeds a cute squirrel monkey beside a fluffy bunny and a basket of golden churros with dramatic coastal cliffs where La Bufadora ocean blowhole sprays a shimmering rainbow mist.",
     "width": 1152,
     "height": 864,
     "aspectRatio": "4/3"
@@ -59,6 +84,7 @@
     "path": "./images/ensenada-valley-tacos.jpg",
     "filename": "ensenada-valley-tacos.jpg",
     "alt": "温暖绘本水彩插画：恩塞纳达阳光海滨步道的粉彩条纹小木摊上摆满美味的墨西哥炸鱼塔可、青柠和金黄吉拿棒，旁边是盛开三角梅的白色拱廊历史文化中心喷泉庭院，远方连绵着绿意盎然的瓜达卢佩山谷葡萄园山丘。",
+    "altEn": "Cozy storybook watercolor illustration of an Ensenada seaside fish taco and golden churros stand beside the white arched courtyard fountain of Riviera del Pacífico, framed by sailboats on blue water and lush green rolling vineyard hills of Valle de Guadalupe.",
     "width": 1152,
     "height": 864,
     "aspectRatio": "4/3"

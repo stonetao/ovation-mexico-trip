@@ -673,6 +673,11 @@ button.route-stop:hover {
   }
 }
 
+.route-stop--highlight-catalina {
+  border-color: #7dd3fc;
+  background: linear-gradient(180deg, #ffffff 0%, #eef7ff 100%);
+}
+
 .route-stop--highlight-cabo {
   border-color: #5eead4;
   background: linear-gradient(180deg, #ffffff 0%, #e9fbf8 100%);
@@ -688,6 +693,10 @@ button.route-stop:hover {
   font-weight: 800;
   color: var(--ink-muted);
   letter-spacing: 0.02em;
+}
+
+.route-stop--highlight-catalina .route-date {
+  color: var(--sky-deep);
 }
 
 .route-stop--highlight-cabo .route-date {
@@ -717,29 +726,53 @@ button.route-stop:hover {
   color: var(--teal-deep);
 }
 
+.route-stop--highlight-catalina .route-cta {
+  color: var(--sky-deep);
+}
+
 .route-stop--highlight-ensenada .route-cta {
   color: var(--coral-deep);
 }
 
-/* Two Mexico Ports Overview Strip */
+/* Three Cruise Ports Overview Strip (Catalina, Cabo, Ensenada) */
 .ports-overview {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
   gap: 0.9rem;
 }
 
 .port-postcard {
   display: grid;
   gap: 0.45rem;
-  padding: 1rem 1.15rem;
+  padding: 1rem 1.1rem;
   border-radius: var(--radius-md);
   background: var(--bg-seafoam);
   border: 2px solid #99e5da;
+  align-content: start;
+}
+
+.port-postcard--catalina {
+  background: var(--bg-sky);
+  border-color: #7dd3fc;
 }
 
 .port-postcard--ensenada {
   background: var(--bg-peach);
   border-color: #fecaca;
+}
+
+.port-tz-callout {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 0.42rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: #fffbeb;
+  border: 1.5px solid #fcd34d;
+  color: #78350f;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.45;
 }
 
 .port-postcard-head {
@@ -910,11 +943,11 @@ html[data-lang-mode="en"] .section-heading h2 .t-en {
 }
 
 /* ==========================================================================
-   Day-by-Day Recommended Family Schedule Strip
+   Day-by-Day Recommended Family Schedule Strip (5 Port Days)
    ========================================================================== */
 .schedule-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
   gap: 1rem;
 }
 
@@ -931,6 +964,11 @@ html[data-lang-mode="en"] .section-heading h2 .t-en {
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.day-card--catalina {
+  border-block-start: 6px solid var(--sky-deep);
+  background: linear-gradient(180deg, #f5fbff 0%, #ffffff 36%);
+}
+
 .day-card--cabo {
   border-block-start: 6px solid var(--teal-bright);
 }
@@ -941,7 +979,7 @@ html[data-lang-mode="en"] .section-heading h2 .t-en {
 }
 
 .day-card--ensenada {
-  border-block-start: 6px solid var(--sky-bright);
+  border-block-start: 6px solid #e05252;
 }
 
 .day-card-top {
@@ -969,8 +1007,12 @@ html[data-lang-mode="en"] .section-heading h2 .t-en {
   color: var(--teal-deep);
 }
 
-.day-card--ensenada .day-port-chip {
+.day-card--catalina .day-port-chip {
   color: var(--sky-deep);
+}
+
+.day-card--ensenada .day-port-chip {
+  color: var(--coral-deep);
 }
 
 .day-card h3 {
@@ -1169,6 +1211,15 @@ html[data-lang-mode="en"] .section-heading h2 .t-en {
   box-shadow: 0 12px 30px -6px rgb(255 107 107 / 0.2);
 }
 
+.activity-card--caution:not(.activity-card--saved) {
+  border-color: #f6c453;
+}
+
+.activity-card--avoid:not(.activity-card--saved) {
+  border-color: #fca5a5;
+  background: linear-gradient(180deg, #fffafa 0%, #ffffff 30%);
+}
+
 /* Progressive-enhancement scroll reveal (always readable even before scroll) */
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
@@ -1236,6 +1287,11 @@ html[data-lang-mode="en"] .section-heading h2 .t-en {
   box-shadow: 0 4px 10px rgb(30 58 95 / 0.16);
 }
 
+.sticker--catalina {
+  background: #0369a1;
+  color: #ffffff;
+}
+
 .sticker--cabo {
   background: #0f766e;
   color: #ffffff;
@@ -1272,7 +1328,9 @@ html[data-lang-mode="en"] .section-heading h2 .t-en {
 }
 
 .sticker--top,
-.sticker--saved {
+.sticker--saved,
+.sticker--avoid,
+.sticker--caution {
   padding: 0.24rem 0.62rem;
   font-size: 0.76rem;
 }
@@ -1281,6 +1339,20 @@ html[data-lang-mode="en"] .section-heading h2 .t-en {
   margin-inline-start: auto;
   background: linear-gradient(135deg, #ffd166, #ffbe3b);
   color: #4a2500;
+  border: 2px solid #ffffff;
+}
+
+.sticker--avoid {
+  margin-inline-start: auto;
+  background: #b91c1c;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+.sticker--caution {
+  margin-inline-start: auto;
+  background: #b45309;
+  color: #ffffff;
   border: 2px solid #ffffff;
 }
 
@@ -1347,6 +1419,66 @@ html[data-lang-mode="en"] .section-heading h2 .t-en {
   color: var(--sky-deep);
   font-size: 0.78rem;
   font-weight: 700;
+}
+
+/* Live-Availability Callout Banner (Verified / Caution / Avoid) */
+.availability-banner {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem 0.92rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid #6ee7b7;
+  background: #ecfdf5;
+  color: #064e3b;
+  font-size: 0.86rem;
+  line-height: 1.52;
+}
+
+.availability-banner-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.81rem;
+  font-weight: 800;
+  color: #065f46;
+}
+
+.availability-banner p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.availability-banner .t-en {
+  color: #0f5132;
+  font-weight: 500;
+}
+
+.availability-banner--caution {
+  border-color: #fcd34d;
+  background: #fffbeb;
+  color: #78350f;
+}
+
+.availability-banner--caution .availability-banner-head {
+  color: #92400e;
+}
+
+.availability-banner--caution .t-en {
+  color: #78350f;
+}
+
+.availability-banner--avoid {
+  border-color: #fca5a5;
+  background: #fef2f2;
+  color: #7f1d1d;
+}
+
+.availability-banner--avoid .availability-banner-head {
+  color: #991b1b;
+}
+
+.availability-banner--avoid .t-en {
+  color: #7f1d1d;
 }
 
 /* 6-Year-Old Storybook Speech Bubble */

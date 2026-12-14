@@ -1,18 +1,27 @@
 // Embedded verified bilingual trip data & image manifest (zero runtime fetch for file:// compatibility)
 const TRIP_DATA = {
   "trip": {
-    "titleZh": "海洋赞礼号 · 墨西哥圣诞奇幻大冒险",
-    "titleEn": "Ovation of the Seas · Mexico Christmas Adventure",
-    "subtitleZh": "一家四口（爸爸妈妈 + 6岁小公主 + 60岁长辈）专属岸上游玩攻略与心愿清单",
-    "subtitleEn": "Family Shore Excursion Guide & Wishlist for 2 Adults, Our 6-Year-Old Princess & 60-Year-Old Grandma/Grandpa",
+    "titleZh": "海洋赞礼号 · 卡塔利娜 & 墨西哥圣诞奇幻大冒险",
+    "titleEn": "Ovation of the Seas · Catalina & Mexico Christmas Adventure",
+    "subtitleZh": "一家四口（爸爸妈妈 + 6岁小公主 + 60岁长辈）5日岸上游玩攻略、实时余位情报与心愿清单",
+    "subtitleEn": "5-Port-Day Bilingual Family Guide, Live Availability & Wishlist for 2 Adults, Our 6-Year-Old Princess & 60yo Senior",
     "shipNameZh": "皇家加勒比 · 海洋赞礼号",
     "shipNameEn": "Royal Caribbean Ovation of the Seas",
-    "itineraryNameZh": "8晚卡波、卡塔利娜岛与恩塞纳达圣诞假日航线",
+    "itineraryNameZh": "8晚卡塔利娜岛、卡波与恩塞纳达圣诞假日航线",
     "itineraryNameEn": "8-Night Cabo, Catalina & Ensenada Holiday",
     "datesZh": "2026年12月21日 – 12月29日（8晚，洛杉矶往返）",
     "datesEn": "Dec 21 – 29, 2026 (8 Nights, Roundtrip Los Angeles)",
     "departurePortZh": "美国洛杉矶港（San Pedro / Los Angeles）",
     "departurePortEn": "Los Angeles (San Pedro), California",
+    "classicComboIds": [
+      "catalina-undersea-boat",
+      "catalina-golfcart-avalon",
+      "cabo-glass-boat",
+      "cabo-whale-watching",
+      "cabo-medano-resort-daypass",
+      "cabo-glass-factory-sjc",
+      "ensenada-paipai-bufadora"
+    ],
     "family": {
       "total": 4,
       "summaryZh": "2位大人 + 1位6岁女孩 + 1位60岁长辈",
@@ -53,10 +62,10 @@ const TRIP_DATA = {
       {
         "date": "12/22 周二",
         "dateEn": "Tue Dec 22",
-        "port": "卡塔利娜岛 Catalina",
-        "portEn": "Catalina Island",
+        "port": "卡塔利娜岛 Catalina（7:00–18:00）",
+        "portEn": "Catalina Island (7:00 AM–6:00 PM)",
         "emoji": "🏝️",
-        "highlight": false
+        "highlight": true
       },
       {
         "date": "12/23 周三",
@@ -101,78 +110,104 @@ const TRIP_DATA = {
     ],
     "ports": [
       {
+        "id": "catalina",
+        "nameZh": "卡塔利娜岛（阿瓦隆）",
+        "nameEn": "Catalina Island (Avalon, CA)",
+        "emoji": "🏝️",
+        "datesZh": "12月22日（周二 7:00 AM – 6:00 PM，与洛杉矶同为太平洋时间 PST）",
+        "datesEn": "Tue Dec 22, 7:00 AM – 6:00 PM (Same PST time zone as Los Angeles)",
+        "dockType": "tender",
+        "dockNoteZh": "锚泊接驳港（Tender）：乘约 10 分钟接驳船直达阿瓦隆小码头，全镇平缓迷你、几乎无机动车，非常适合长辈和小朋友悠闲逛！",
+        "dockNoteEn": "Tender Port (~10 min boat shuttle to Avalon pier): Charming, walkable, almost car-free harbor town—effortless for seniors and kids.",
+        "weatherTempZh": "16–19°C 加州暖冬晴朗微凉（海风偏凉，备防风外套）",
+        "weatherTempEn": "61–66°F (16–19°C) mild coastal winter—bring a light windbreaker",
+        "weatherIcon": "⛅",
+        "vibeZh": "地中海风情彩色海湾小镇 + 橙色加里波第鱼海带森林 + 高尔夫球车环山看海，开启悠闲第一站！",
+        "vibeEn": "Mediterranean-style seaside village, bright orange Garibaldi fish over kelp forests & breezy hillside golf cart loops!"
+      },
+      {
         "id": "cabo",
         "nameZh": "卡波圣卢卡斯",
         "nameEn": "Cabo San Lucas",
         "emoji": "🐳",
-        "datesZh": "12月24日（平安夜 ~13:00 抵达，过夜）· 12月25日（圣诞节全天，过夜）· 12月26日（~17:00 离港）",
-        "datesEn": "Dec 24 (Christmas Eve, arrive ~1:00 PM, overnight) · Dec 25 (Christmas Day, full day, overnight) · Dec 26 (depart ~5:00 PM)",
+        "datesZh": "12月24日（平安夜 ~13:00 接驳抵港，过夜）· 12月25日（圣诞节全天，过夜）· 12月26日（~17:00 离港，15:00 末班接驳船）",
+        "datesEn": "Dec 24 (Christmas Eve ~1:00 PM tender arrival, overnight) · Dec 25 (Christmas Day, full day, overnight) · Dec 26 (~5:00 PM sail-away, 3:00 PM final tender)",
         "dockType": "tender",
-        "dockNoteZh": "锚泊接驳港（Tender）：邮轮停在海湾外，需换乘接驳小船 15–20 分钟到达 Cabo Marina 码头。",
-        "dockNoteEn": "Tender Port: The ship anchors in the bay; guests take a 15–20 min shuttle tender boat to Cabo San Lucas Marina.",
+        "dockNoteZh": "锚泊接驳港（Tender）+ ⚠️ 1小时时差：卡波当地时间（MST）比船上时间（PST）快 1 小时！12/24 下午节日抵港人多，12/26 末班接驳船约 15:00（请以船上时间为准）。",
+        "dockNoteEn": "Tender Port + ⚠️ TIME ZONE ALERT: Cabo local time (MST) is 1 hour AHEAD of Ship Time (PST)! Expect peak tender queues Dec 24 PM; catch the 3:00 PM final tender on Dec 26.",
         "weatherTempZh": "24–27°C 晴暖舒适（早晚与出海风凉约 18–20°C）",
         "weatherTempEn": "75–81°F (24–27°C) sunny & warm; cooler breeze on the water (64–68°F)",
         "weatherIcon": "☀️",
-        "vibeZh": "碧蓝果冻海 + 冬季座头鲸迁徙季 + 圣诞暖冬海滩，整整两天半可以慢慢玩！",
-        "vibeEn": "Turquoise sea, peak humpback whale migration & sunny Christmas beaches—two and a half unhurried days to enjoy!"
+        "vibeZh": "碧蓝果冻海 + 冬季座头鲸迁徙季 + 圣诞暖冬海滩；圣诞周热门场次紧俏，已核对实时余位！",
+        "vibeEn": "Turquoise sea, peak humpback whale migration & sunny Christmas beaches—live holiday availability verified below!"
       },
       {
         "id": "ensenada",
         "nameZh": "恩塞纳达",
         "nameEn": "Ensenada",
         "emoji": "🦭",
-        "datesZh": "12月28日（周一 8:00 AM – 4:00 PM）",
-        "datesEn": "Mon Dec 28, 8:00 AM – 4:00 PM",
+        "datesZh": "12月28日（周一 8:00 AM – 4:00 PM，与船上同为 PST；注意部分酒庄/酒吧周一休业）",
+        "datesEn": "Mon Dec 28, 8:00 AM – 4:00 PM (Same PST time zone as ship; note Monday closures below)",
         "dockType": "dock",
-        "dockNoteZh": "直接靠岸码头（Docked）：步行几分钟就能走出港口大门，无需等接驳船，对长辈和小朋友超级友好。",
+        "dockNoteZh": "直接靠岸码头（Docked）：步行几分钟即可走出港口大门，无需等接驳船，对长辈和小朋友超级友好。",
         "dockNoteEn": "Docked Port: Walk straight off the gangway—no tender waiting, super easy for kids and seniors.",
         "weatherTempZh": "16–19°C 清凉海风（偏凉，需穿防风外套）",
         "weatherTempEn": "61–66°F (16–19°C) crisp & breezy—bring a windbreaker",
         "weatherIcon": "🌤️",
-        "vibeZh": "可爱动物园、世界奇观海蚀喷泉、传奇巴哈炸鱼塔可与葡萄酒山谷，节奏轻松不赶船！",
-        "vibeEn": "Hands-on animal park, dramatic ocean blowhole, legendary Baja fish tacos & relaxed coastal charm!"
+        "vibeZh": "可爱动物园、世界奇观海蚀喷泉、周一营业的传奇巴哈炸鱼塔可与酒庄，节奏轻松不赶船！",
+        "vibeEn": "Hands-on animal park, dramatic ocean blowhole, Monday-open Baja fish tacos & coastal charm!"
       }
     ],
     "recommendedSchedule": [
       {
-        "dayLabel": "12/24 平安夜下午",
-        "dayLabelEn": "Dec 24 · Christmas Eve PM",
+        "dayLabel": "12/22 周二 · 卡塔利娜岛",
+        "dayLabelEn": "Tue Dec 22 · Catalina Island",
+        "port": "catalina",
+        "emoji": "🏝️",
+        "titleZh": "玻璃底船/半潜海底船 + 高尔夫球车海景环游",
+        "titleEn": "Glass-Bottom / Undersea Sub + Avalon Golf Cart Loop",
+        "summaryZh": "7:00–18:00 超充裕停靠！上午乘 45–60 分钟玻璃底船或半潜艇看海带森林与亮橙色加里波第鱼；下午租电瓶高尔夫球车自驾 1–2 小时看海湾全景，再沿着月牙大道散步拍照买太妃糖。",
+        "summaryEn": "Unhurried 7:00 AM–6:00 PM port day! Morning glass-bottom boat or semi-sub over Lover's Cove kelp forests & orange Garibaldi fish; afternoon 1–2 hr scenic golf cart loop + flat Crescent Ave waterfront stroll & ice cream."
+      },
+      {
+        "dayLabel": "12/24 平安夜下午 · 卡波",
+        "dayLabelEn": "Thu Dec 24 · Cabo Christmas Eve PM",
         "port": "cabo",
         "emoji": "🐠",
-        "titleZh": "玻璃底船看鱼 + 码头散步",
-        "titleEn": "Glass-Bottom Boat + Marina Stroll",
-        "summaryZh": "下午1点抵港后错峰搭接驳船上岸，就在码头坐 45–60 分钟玻璃底船打卡情人拱门、喂小鱼、看海狮，逛完码头回船吃平安夜大餐！",
-        "summaryEn": "After arriving ~1:00 PM, tender ashore for an easy 45–60 min glass-bottom boat to El Arco & sea lions, stroll the Marina, then return for Christmas Eve dinner!"
+        "titleZh": "14:00/14:30 全透明船 Clear Boat + 码头散步",
+        "titleEn": "2:00/2:30 PM Clear Boat ($78.60/4) + Marina Stroll",
+        "summaryZh": "约 13:00 接驳抵港且圣诞前夕排队人多，务必避开 13:00 班次！建议预订 14:00 或 14:30 全透明船（4人总价 $78.60）打卡情人拱门、喂热带鱼看海狮，逛完码头回船吃平安夜大餐。",
+        "summaryEn": "Ship tenders arrive ~1:00 PM amid peak holiday crowds—skip tight 1:00 PM boats! Book a 2:00 PM or 2:30 PM Clear Boat ($78.60 total for 4) to El Arco & sea lions, then stroll the Marina before Christmas Eve dinner."
       },
       {
-        "dayLabel": "12/25 圣诞节全天",
-        "dayLabelEn": "Dec 25 · Christmas Day",
+        "dayLabel": "12/25 圣诞节全天 · 卡波",
+        "dayLabelEn": "Fri Dec 25 · Cabo Christmas Day",
         "port": "cabo",
         "emoji": "🐳",
-        "titleZh": "双体船观鲸 + 码头海豚 或 度假村躺平",
-        "titleEn": "Whale Catamaran + Dolphins OR Beach Resort Day",
-        "summaryZh": "方案A：上午乘稳当双层双体船出海观鲸，下午步行去码头浅水区摸海豚；方案B：订梅达诺海滩度假村一日通票，全家泳池沙滩晒太阳过暖冬圣诞。",
-        "summaryEn": "Option A: Morning stable catamaran whale watching + afternoon Marina Dolphin Encounter. Option B: Full sunny Christmas day relaxing at a Medano Beach resort!"
+        "titleZh": "实测可订观鲸（PezGato / Cabo Adventures）+ Medano Hotel 日票",
+        "titleEn": "Verified Whale Watch + Medano Hotel & Spa Day Pass",
+        "summaryZh": "⚠️ 卡波 MST 比船上时间 PST 快 1 小时！Sunrider、Viator 双体船、Casa Dorada 与码头海豚均已售罄；首选 PezGato（9:00/12:00，$255.50）或 Cabo Adventures（12/14/15点，$291.18）观鲸，搭配 Medano Hotel & Spa ResortPass（3大1小 $262）晒暖冬太阳！",
+        "summaryEn": "⚠️ Cabo (MST) is 1 hr ahead of Ship Time (PST)! Book verified Dec 25 openings: PezGato (9am/12pm, $255.50 for 4) or Cabo Adventures (12/2/3pm, $291.18 for 4) whale watch + Medano Hotel & Spa ResortPass ($262 for 3 adults + 1 child). (Sunrider, Viator catamaran, Casa Dorada & Marina dolphins are sold out.)"
       },
       {
-        "dayLabel": "12/26 上午",
-        "dayLabelEn": "Dec 26 · Saturday AM",
+        "dayLabel": "12/26 周六上午 · 卡波",
+        "dayLabelEn": "Sat Dec 26 · Cabo Saturday AM",
         "port": "cabo",
         "emoji": "🎨",
-        "titleZh": "吹玻璃工坊 + 圣何塞艺术小镇",
-        "titleEn": "Glass Factory + San José Art District",
-        "summaryZh": "上午看工匠用火焰吹出彩色玻璃小鱼，再去挂满彩旗的圣何塞老城广场漫步拍照；下午提前回码头排接驳船，17:00 从容启航。",
-        "summaryEn": "Watch live glassblowing in the morning, explore San José del Cabo's colorful colonial plaza, and return early for tender boarding before ~5:00 PM departure."
+        "titleZh": "吹玻璃工坊 + 圣何塞艺术小镇（14:00 前返程！）",
+        "titleEn": "Glass Factory + San José Plaza (Leave by 2:00 PM!)",
+        "summaryZh": "保持上午轻松节奏：看吹玻璃火焰魔法，逛宁静的圣何塞老城画廊与广场（注：Art Walk 仅周四举办）。务必 14:00 前从圣何塞动身回码头，赶上 15:00 末班接驳船！避开 11:00+ 骑骆驼团。",
+        "summaryEn": "Keep Saturday light & easy: watch live glassblowing and browse peaceful San José galleries (Art Walk is Thursdays only). Depart San José by 2:00 PM to make the 3:00 PM final tender! Skip the Camel Safari."
       },
       {
-        "dayLabel": "12/28 恩塞纳达",
-        "dayLabelEn": "Dec 28 · Ensenada Day",
+        "dayLabel": "12/28 周一 · 恩塞纳达",
+        "dayLabelEn": "Mon Dec 28 · Ensenada Monday",
         "port": "ensenada",
         "emoji": "🐒",
-        "titleZh": "PaiPai 动物园 + 海蚀喷泉（或逛吃+回船错峰玩）",
-        "titleEn": "PaiPai Park + La Bufadora (or Tacos + Early Ship Fun)",
-        "summaryZh": "首选 4 人私家包车打卡 PaiPai 生态动物园 + 海蚀喷泉买吉事果；想更轻松也可去第一街吃炸鱼塔可 + 文化中心，下午提前回船免排队玩北极星和碰碰车！",
-        "summaryEn": "Top pick: private 4-person van to PaiPai Ecotourism Park & La Bufadora blowhole! Or enjoy downtown fish tacos + Riviera del Pacífico, then return early for short lines on North Star & bumper cars."
+        "titleZh": "8:30–9:00 AM PaiPai 动物园 + 海蚀喷泉（或周一逛吃+回船错峰玩）",
+        "titleEn": "8:30–9:00 AM PaiPai + La Bufadora (or Mon Tacos + Ship)",
+        "summaryZh": "首选 8:30–9:00 AM 出发的 4 人包车游 PaiPai 动物园（注意 6 岁及以上按成人价收费）+ 海蚀喷泉；也可逛吃周一正常营业的 Tacos Fenix、Mariscos El Güero 与里维埃拉花园，或去周一开放的 Adobe Guadalupe 酒庄！",
+        "summaryEn": "Top pick: 8:30–9:00 AM private van to PaiPai Park (ages 6+ pay adult rate) + La Bufadora! Or visit Monday-open Tacos Fenix, Mariscos El Güero & Riviera grounds (Bar Andaluz closed Mon), or Monday-open Adobe Guadalupe Winery."
       }
     ]
   },
@@ -202,6 +237,14 @@ const TRIP_DATA = {
       "source": "Royal Caribbean"
     },
     {
+      "label": "皇家加勒比 · 卡塔利娜岛岸上项目",
+      "labelEn": "Royal Caribbean · Catalina Island Excursions",
+      "description": "浏览 12/22 阿瓦隆官方海底半潜船与环岛观光",
+      "descriptionEn": "Official Dec 22 Catalina Island undersea sub & scenic tours",
+      "url": "https://www.royalcaribbean.com/shore-excursions/port/cat/catalinaisland-california/",
+      "source": "Royal Caribbean"
+    },
+    {
       "label": "皇家加勒比 · 卡波岸上项目",
       "labelEn": "Royal Caribbean · Cabo San Lucas Excursions",
       "description": "浏览 Cabo San Lucas 官方观鲸、海豚与文化团",
@@ -218,10 +261,18 @@ const TRIP_DATA = {
       "source": "Royal Caribbean"
     },
     {
-      "label": "ResortPass 卡波度假村一日通票",
-      "labelEn": "ResortPass · Cabo Hotel Day Passes",
-      "description": "在线查询并预订梅达诺海滩与卡波酒店泳池/沙滩日票",
-      "descriptionEn": "Check live pool, beach lounger & cabana day passes in Los Cabos",
+      "label": "ResortPass · Medano Hotel & Spa（12/25 实测可订）",
+      "labelEn": "ResortPass · Medano Hotel & Spa (Dec 25 Pick)",
+      "description": "12/25 圣诞节 3大1小总价 $262（替代已售罄的 Casa Dorada）",
+      "descriptionEn": "Verified Dec 25 family pass ($262 for 3 adults + 1 child; Casa Dorada sold out)",
+      "url": "https://www.resortpass.com/hotels/medano-hotel-and-spa",
+      "source": "ResortPass"
+    },
+    {
+      "label": "ResortPass 卡波全部日票查询",
+      "labelEn": "ResortPass · All Cabo Hotel Day Passes",
+      "description": "实时比价洛斯卡沃斯其他度假村泳池/沙滩日票",
+      "descriptionEn": "Compare live pool, beach lounger & cabana day passes in Los Cabos",
       "url": "https://www.resortpass.com/s/mx/bcs/hotel-day-passes",
       "source": "ResortPass"
     }
@@ -230,133 +281,206 @@ const TRIP_DATA = {
     {
       "id": "tip-christmas-booking",
       "emoji": "🎄",
-      "titleZh": "圣诞旺季务必提前抢订",
-      "titleEn": "Book Early for Peak Christmas Week",
-      "badgeZh": "最重要",
-      "badgeEn": "Priority #1",
-      "contentZh": "12月24–26日是欧美圣诞节最热门的旅游高峰，卡波大型双体观鲸船、码头海豚互动名额、梅达诺海滩度假村日票以及恩塞纳达 4 人私家包车都会很快售罄。建议选定心愿单后，提前 1–2 个月在网上锁单，避免临时无位或现场高价。",
-      "contentEn": "Dec 24–26 is peak holiday season in Mexico. Large whale-watching catamarans, Marina Dolphin Encounter slots, Medano Beach resort day passes, and private 4-person Ensenada vans sell out quickly—lock in reservations 1–2 months ahead."
+      "titleZh": "圣诞旺季多个热门项目已售罄，余位速锁！",
+      "titleEn": "Christmas Week Is Selling Out Fast—Lock Verified Slots Now",
+      "badgeZh": "实时预警",
+      "badgeEn": "Live Alert",
+      "contentZh": "经实时核查：12月25日圣诞节当天 Sunrider、Viator 豪华双体观鲸船、Casa Dorada 家庭日票及卡波码头海豚均已售罄！目前仍有余位的优质项目——PezGato / Cabo Adventures 观鲸、Medano Hotel & Spa（ResortPass $262）、12/24 14:00/14:30 全透明船（$78.60）及 12/28 8:30 AM 恩塞纳达包车——建议立刻锁定。",
+      "contentEn": "Live check alert: Sunrider, Viator Luxury Catamaran, Casa Dorada family passes, and Cabo Marina Dolphins are already SOLD OUT for Dec 25! Lock in remaining verified spots ASAP: PezGato / Cabo Adventures whale watching, Medano Hotel & Spa ResortPass ($262), Dec 24 2:00/2:30 PM Clear Boat ($78.60), and Dec 28 8:30 AM Ensenada private van."
     },
     {
       "id": "tip-ship-time",
       "emoji": "⏰",
-      "titleZh": "盯紧“船上时间”，注意 1 小时时差",
-      "titleEn": "Follow Ship Time vs. Cabo 1-Hour Difference",
+      "titleZh": "牢记 1 小时时差：卡波（MST）比船上时间（PST）快 1 小时！",
+      "titleEn": "Critical 1-Hour Time Difference: Cabo (MST) = Ship Time (PST) + 1 Hr",
       "badgeZh": "防误船",
       "badgeEn": "Time Alert",
-      "contentZh": "洛杉矶冬季为太平洋时间 PST（UTC-8），卡波圣卢卡斯为山地时间 MST（UTC-7），当地时间比洛杉矶快 1 小时；恩塞纳达与洛杉矶没有时差。邮轮有时保持 Ship Time 不变，所有接驳船和回船截止时间一律以船方每日通知的 Ship Time 为准，建议把手机设为手动时间或戴一块调好船上时间的手表！",
-      "contentEn": "Cabo San Lucas (MST, UTC-7) is 1 hour ahead of Los Angeles & Ensenada (PST, UTC-8) in December. Always double-check whether Ovation stays on Ship Time or adjusts, disable automatic phone time zones ashore, and follow Ship Time for every all-aboard deadline."
+      "contentZh": "卡塔利娜岛（12/22）和恩塞纳达（12/28）与洛杉矶同为太平洋时间 PST（UTC-8），没有时差；但卡波圣卢卡斯（12/24–26）采用山地时间 MST（UTC-7），比船上时间（PST）快整整 1 小时！预约 12/24–26 的第三方船票/观鲸/日票时务必核对当地 MST 时间，而回码头登船则严格以船方公布的 Ship Time 为准，手机建议关闭自动时区！",
+      "contentEn": "Catalina Island (Dec 22) and Ensenada (Dec 28) share PST (UTC-8) with Los Angeles, but Cabo San Lucas (Dec 24–26) is on MST (UTC-7)—1 FULL HOUR AHEAD of Ship Time (PST)! Double-check local MST tour start times when booking Dec 24–26 vendors, turn off automatic phone time zones ashore, and follow Ship Time for every all-aboard deadline."
     },
     {
       "id": "tip-cabo-tender",
       "emoji": "🚤",
-      "titleZh": "卡波接驳船（Tender）领号与过夜规则",
-      "titleEn": "Cabo Tender Tickets & Overnight Last-Boat Rules",
-      "badgeZh": "卡波必读",
-      "badgeEn": "Cabo Must-Know",
-      "contentZh": "卡波靠锚不靠岸，12月24日13:00抵港和12月25日上午9–11点是下船高峰。购买皇家加勒比官方行程可优先下船；自由行记得提前在船上指定地点或 App 领取接驳船号码。卡波过夜期间接驳船通常会持续往返至深夜（具体时刻看船上 Cruise Compass），但 12月26日约 17:00 启航，末班接驳船通常提前约 1 小时截止，切记 15:00 前回到码头排队！",
-      "contentEn": "Cabo is a tender port (~15–20 min boat shuttle). Official ship excursions get priority tender boarding; independent guests should grab tender tickets early via the onboard desk/app. Overnight tender service runs late (check Cruise Compass), but on Dec 26 (~5:00 PM sail-away) the final tender departs ~1 hour prior—be back at the pier by 3:00 PM."
+      "titleZh": "卡塔利娜 & 卡波接驳船（Tender）领号与 15:00 末班船规则",
+      "titleEn": "Catalina & Cabo Tender Tickets + Dec 26 3:00 PM Final Tender",
+      "badgeZh": "接驳必读",
+      "badgeEn": "Tender Rules",
+      "contentZh": "12/22 卡塔利娜岛与 12/24–26 卡波均需乘接驳小船上岸（约 10–20 分钟）。12/24 约 13:00 抵达卡波正值平安夜高峰，排队耗时久，千万别订 13:00 开船的岸上团（请选 14:00/14:30）；12/26 约 17:00 启航，末班接驳船为 15:00，上午去圣何塞小镇务必 14:00 前发车返程！购买皇家加勒比官方团享优先下船，自由行记得提早领 Tender 号。",
+      "contentEn": "Both Catalina Island (Dec 22) and Cabo San Lucas (Dec 24–26) are tender ports (~10–20 min shuttle). On Dec 24 (~1:00 PM arrival), expect holiday tender queues—skip 1:00 PM tours and book 2:00/2:30 PM. On Dec 26 (~5:00 PM sail-away), catch the 3:00 PM final tender (depart San José by 2:00 PM!). Official excursions get priority tenders; independent guests should grab tender tickets early."
     },
     {
       "id": "tip-clothing",
       "emoji": "🧥",
-      "titleZh": "两套穿衣指南：暖卡波 + 凉恩塞纳达",
-      "titleEn": "Pack Two Wardrobes: Warm Cabo & Cool Ensenada",
+      "titleZh": "两套穿衣指南：暖卡波（24–27°C）vs 凉卡塔利娜/恩塞纳达（16–19°C）",
+      "titleEn": "Pack Two Wardrobes: Warm Cabo vs. Cool Catalina & Ensenada",
       "badgeZh": "行李打包",
       "badgeEn": "Packing Guide",
-      "contentZh": "卡波白天 24–27°C 像温暖初夏，要备泳衣、速干防晒服、宽檐帽、墨镜和珊瑚友好型防晒霜；但早上出海观鲸海风明显偏凉，而恩塞纳达 12月底只有 16–19°C。给 6 岁小朋友和 60 岁长辈准备“洋葱式穿搭”：薄长袖 + 轻便防风外套（冲锋衣/抓绒衣）+ 舒适防滑运动鞋，海风再大也不怕着凉。",
-      "contentEn": "Cabo is sunny and warm (75–81°F / 24–27°C)—pack swimsuits, rash guards, sun hats, and reef-safe sunscreen. However, morning boat breezes and Ensenada (61–66°F / 16–19°C) feel chilly, so bring light windbreakers, fleece layers, long pants, and comfy non-slip sneakers for both your 6-year-old and senior traveler."
+      "contentZh": "卡波白天 24–27°C 像温暖初夏，要备泳衣、速干防晒服、宽檐帽、墨镜和珊瑚友好型防晒霜；但 12/22 卡塔利娜岛、12/28 恩塞纳达只有 16–19°C 且海风明显，早上在卡波出海观鲸船头风也凉。给 6 岁小朋友和 60 岁长辈备好“洋葱式穿搭”：薄长袖 + 轻便防风外套（冲锋衣/抓绒衣）+ 舒适防滑运动鞋。",
+      "contentEn": "Cabo is sunny and warm (75–81°F / 24–27°C)—pack swimsuits, rash guards, sun hats, and reef-safe sunscreen. However, Catalina Island (Dec 22), Ensenada (Dec 28), and morning whale-watching boats run 61–66°F (16–19°C) with crisp ocean breezes, so bring light windbreakers, fleece layers, long pants, and non-slip sneakers for everyone."
     },
     {
       "id": "tip-cash-water",
       "emoji": "💵",
-      "titleZh": "小面额美金现金 & 随身瓶装水",
-      "titleEn": "Small USD Cash ($1–$20) & Sealed Bottled Water",
+      "titleZh": "小面额美金现金、瓶装水 & 周一营业提醒",
+      "titleEn": "Small USD Cash ($1–$20), Bottled Water & Monday Hours",
       "badgeZh": "实用贴士",
       "badgeEn": "Smart Prep",
-      "contentZh": "卡波和恩塞纳达旅游区普遍直接接受美元，提前备足 $1、$5、$10、$20 小面额美金现金，付玻璃底船船票、打车、海蚀喷泉集市吉事果、炸鱼塔可及船员导游小费超级方便（摊贩常找不开 $50/$100 大钞）。墨西哥不建议直接饮用自来水，每次下船前从邮轮带足密封瓶装水，路边饮料可嘱咐不加冰，保护小朋友和长辈的肠胃。",
-      "contentEn": "US dollars are widely accepted in both Cabo and Ensenada. Carry plenty of $1, $5, $10, and $20 bills for glass-bottom boats, taxis, churros, fish tacos, and crew tips (vendors rarely break $50/$100 bills). Always bring sealed bottled water from the ship and skip tap ice to keep little and senior tummies happy."
+      "contentZh": "卡塔利娜岛属美国加州，刷卡和饮水无忧；到了墨西哥卡波与恩塞纳达，提前备足 $1/$5/$10/$20 小面额美金付出租车、吉事果、炸鱼塔可及小费（摊贩常找不开大钞），下船前从邮轮带足密封瓶装水护好老人小孩肠胃。此外 12/28 恩塞纳达是周一，Finca Altozano 餐厅与 Bar Andaluz 酒吧均休业，请按本攻略核对好的周一开放点游玩！",
+      "contentEn": "Catalina Island is in California (cards & tap water work normally), while Cabo & Ensenada are easiest with $1, $5, $10, and $20 USD bills for taxis, tacos, churros, and tips—plus sealed bottled water from the ship. Also note Dec 28 (Ensenada) is a Monday: Finca Altozano and Bar Andaluz are closed Mondays, so follow the verified Monday-open picks below!"
     }
   ],
   "activities": [
     {
-      "id": "cabo-whale-watching",
-      "port": "cabo",
+      "id": "catalina-undersea-boat",
+      "port": "catalina",
       "isTopPick": true,
-      "recommendedDay": "12月25日 圣诞节上午",
-      "recommendedDayEn": "Dec 25 · Christmas Morning",
-      "titleZh": "冬季观鲸 + 打卡情人拱门",
-      "titleEn": "Whale Watching Catamaran + El Arco",
-      "subtitleEn": "Whale Watching Catamaran + El Arco",
-      "emoji": "🐳",
-      "kidPitchZh": "哇！12月刚好是大鲸鱼游来过圣诞节的季节！我们可以坐上稳稳的大双层帆船，看座头鲸跳出大海拍拍大尾巴、喷出高高的彩虹水柱，还会经过海上的金色石头大门哦！",
-      "kidPitchEn": "Yay! Giant humpback whales swim to Cabo right in time for Christmas! Climb aboard a big steady sailboat to watch them splash their huge tails, blow sparkly water spouts, and sail past the giant golden rock arch!",
-      "summaryZh": "卡波每年 12月15日正式开启观鲸季，圣诞期间正是座头鲸和灰鲸携幼崽洄游的高峰期！航线一般会先驶过标志性的情人拱门（El Arco）和海狮岩，再驶向太平洋与科尔特斯海交汇水域寻找鲸群。一家四口同行强烈建议选择大型稳当的双层双体帆船（Catamaran），有遮阳棚、洗手间、软座和零食饮品，坚决避开颠簸溅水的充气快艇（Zodiac RIB）。",
-      "summaryEn": "Official whale season opens Dec 15, putting Christmas week right in the heart of humpback and gray whale migration! Cruises pass iconic El Arco and the sea lion colony before spotting whales where the Pacific meets the Sea of Cortez. For a 6-year-old and 60-year-old, book a spacious, stable double-decker catamaran with shade, restrooms, and snacks—skip bumpy Zodiac RIB speedboats.",
-      "kidNoteZh": "6岁小朋友看到跃出水面的大鲸鱼会超级兴奋！大双体船有围栏和宽敞甲板，部分船还配有水下听音器（Hydrophone）能听鲸鱼唱歌；出发前可备防风薄外套和小零食。",
-      "kidNoteEn": "A magical highlight for a 6-year-old! Large catamarans have high safety railings and open decks, and some boats use hydrophones so kids can hear whales sing. Bring a light windbreaker for ocean spray.",
-      "seniorNoteZh": "双层双体船空间宽敞、船体极稳且自带船上洗手间和阴凉座位，60岁长辈不用长时间站立也不易晕船。避开快艇（Zodiac）对腰背和膝盖非常友好；容易晕船可提前半小时贴晕船贴。",
-      "seniorNoteEn": "Wide double-decker catamarans offer smooth stability, shaded cushioned seating, and onboard restrooms—far gentler on backs and knees than bouncy Zodiac boats. Motion-sickness patches help if sensitive to ocean swells.",
+      "availabilityStatus": "verified",
+      "availabilityBadgeZh": "✅ 12/22 轻松首推 · 零步行压力",
+      "availabilityBadgeEn": "✅ Dec 22 Top Pick · Zero Walking Strain",
+      "availabilityNoteZh": "12月22日 7:00 AM – 6:00 PM 停靠阿瓦隆（与洛杉矶同为 PST 无时差）；从接驳码头平路步行 3 分钟即达 Green Pleasure Pier 登船点，强烈建议提前在官网预订上午场次。",
+      "availabilityNoteEn": "In port Tue Dec 22, 7:00 AM – 6:00 PM (PST, no time change). Departs from Green Pleasure Pier—a flat 3-minute walk from the cruise tender landing. Reserve a morning sailing online in advance.",
+      "recommendedDay": "12月22日 周二上午",
+      "recommendedDayEn": "Tue Dec 22 · Morning",
+      "titleZh": "阿瓦隆玻璃底船 / 半潜式海底探险船",
+      "titleEn": "Avalon Glass-Bottom Boat & Undersea Sub",
+      "subtitleEn": "Glass-Bottom Boat Voyage / Semi-Submersible Undersea Expedition",
+      "emoji": "🐠",
+      "kidPitchZh": "不用弄湿头发就能钻进蓝色大海里啦！透过大圆窗往下看，亮橙色的加里波第小金鱼正躲在摇摇摆摆的大海带森林里捉迷藏，还能按按钮给鱼儿投喂鱼食哦！",
+      "kidPitchEn": "Dive underwater without getting wet! Peek through your very own submarine window to spot bright orange Garibaldi fish playing hide-and-seek in swaying kelp forests—and even feed them fish food!",
+      "summaryZh": "卡塔利娜岛最具代表性的百年经典亲子项目！从阿瓦隆标志性的绿色欢乐码头（Green Pleasure Pier）出发，驶入受保护的恋人湾海洋保护区（Lover's Cove Marine Preserve）。全家可选 45 分钟经典玻璃底船（Glass Bottom Boat Voyage，开放甲板吹海风往下看鱼），或 1 小时半潜式海底探险船（Undersea Sub Expedition，步入水面下 5 英尺的空调观景舱，每人专属大圆窗平视海带森林与加州州鱼亮橙色加里波第鱼、海鲈鱼和海胆）。",
+      "summaryEn": "Catalina Island's signature family classic departing right from Avalon's Green Pleasure Pier into the crystal-clear Lover's Cove Marine Preserve! Choose the 45-minute open-air Glass Bottom Boat Voyage or the 1-hour Undersea Sub Expedition (climate-controlled cabin 5 feet below the surface with individual portholes) to watch bright orange California Garibaldi fish, calico bass, and swaying giant kelp forests.",
+      "kidNoteZh": "对 6 岁小朋友简直像真实版《海底总动员》！半潜艇里每人都有专属舷窗、视野近在咫尺且可体验投喂按钮；船舱干燥恒温，12 月海风大也不冷。",
+      "kidNoteEn": "Feels like stepping straight into Finding Nemo for a 6-year-old! The semi-sub has individual kid-height portholes, optional fish-feeding torpedoes, and a cozy climate-controlled cabin on cool December mornings.",
+      "seniorNoteZh": "对 60 岁长辈零步行负担！从邮轮接驳码头走平路 3 分钟即到登船点，海湾内水面极其平静几乎不颠簸，全程坐着舒舒服服赏景。注：半潜艇进入下层舱室需走几级扶手短台阶，若不想走台阶可选平层玻璃底船。",
+      "seniorNoteEn": "Zero walking strain for a 60-year-old senior—just a flat 3-minute stroll from the tender landing, sailing inside a super calm protected cove. Note: the Undersea Sub has a short staircase into the lower cabin; choose the Glass Bottom Boat for single-level boarding.",
       "highlightsZh": [
-        "12月15日刚开季，圣诞期间偶遇座头鲸跃水与甩尾概率极高",
-        "顺路近距离打卡情人拱门 El Arco、恋人海滩与海狮岩",
-        "大型双体船配备遮阳座椅、洗手间与轻食饮品，老人小孩都安心"
+        "零转车、平路步行 3 分钟登船，阿瓦隆保护区海水清澈平静",
+        "近距离欣赏加州标志性亮橙色加里波第鱼与巨型海带森林",
+        "玻璃底船（45分钟）与恒温半潜艇（60分钟）两种船型随心选"
       ],
       "highlightsEn": [
-        "Whale season kicks off Dec 15—high odds of breaching humpbacks & tail slaps",
-        "Close-up photo pass by El Arco, Lover's Beach & the sea lion colony",
-        "Smooth double-decker catamarans with shade, restrooms & refreshments"
+        "3-minute flat walk from tender pier into calm Lover's Cove Marine Preserve",
+        "Up-close views of vibrant orange Garibaldi fish, bass & giant kelp forests",
+        "Choose 45-min Glass Bottom Boat or climate-controlled 60-min Undersea Sub"
       ],
-      "duration": "约 2 – 2.5 小时",
-      "durationEn": "~2 – 2.5 hours",
-      "priceHint": "约 $65 – $115 / 人（儿童常有优惠价）",
-      "priceHintEn": "~$65 – $115 / person (child discounts available)",
+      "duration": "约 45 – 60 分钟",
+      "durationEn": "~45 – 60 minutes",
+      "priceHint": "约 $30 – $65 / 人（儿童有优惠价）",
+      "priceHintEn": "~$30 – $65 / person (child discounts available)",
       "effortLevel": 1,
       "kidRating": 5,
       "seniorRating": 5,
       "tags": [
-        "冬季必玩",
+        "卡塔利娜必玩",
         "小朋友超爱",
-        "长辈很稳",
-        "打卡地标"
+        "长辈零负担",
+        "海底世界"
       ],
       "tagsEn": [
-        "Winter Peak",
+        "Catalina Classic",
         "Kid Favorite",
-        "Smooth Ride",
-        "Iconic Landmark"
+        "Senior-Easy",
+        "Undersea Views"
       ],
-      "imageKey": "cabo-whales-arch",
+      "imageKey": "catalina-undersea-boat",
       "links": [
         {
-          "label": "PezGato 双体船观鲸官网",
-          "labelEn": "PezGato Whale Watching Catamaran",
-          "url": "https://www.pezgato.com/en/tours/whale-watching",
-          "source": "PezGato"
+          "label": "Catalina Island Co. · 玻璃底船官网",
+          "labelEn": "Catalina Island Co. · Glass Bottom Boat",
+          "url": "https://www.visitcatalinaisland.com/things-to-do/glass-bottom-boat-voyage",
+          "source": "Catalina Island Co."
         },
         {
-          "label": "Sunrider 双层大船 Whale Rider",
-          "labelEn": "Sunrider Double-Decker Whale Rider",
-          "url": "https://sunridertours.com/boats/whale-rider/",
-          "source": "Sunrider Tours"
+          "label": "Catalina Island Co. · 半潜式海底船官网",
+          "labelEn": "Catalina Island Co. · Undersea Sub Expedition",
+          "url": "https://www.visitcatalinaisland.com/things-to-do/undersea-sub-expedition",
+          "source": "Catalina Island Co."
         },
         {
-          "label": "Cabo Adventures 专业观鲸",
-          "labelEn": "Cabo Adventures Whale Watching",
-          "url": "https://www.cabo-adventures.com/en/tour/whale-watching-in-cabo",
-          "source": "Cabo Adventures"
-        },
-        {
-          "label": "Viator 豪华双体船观鲸预订",
-          "labelEn": "Viator Luxury Catamaran Whale Watch",
-          "url": "https://www.viator.com/tours/Cabo-San-Lucas/Luxury-Catamaran-Whale-Watching/d50859-3714P32",
-          "source": "Viator"
-        },
-        {
-          "label": "皇家加勒比官方 Cabo 岸上游",
-          "labelEn": "Royal Caribbean Cabo Shore Excursions",
-          "url": "https://www.royalcaribbean.com/shore-excursions/port/sjd/cabosanlucas-mexico/",
+          "label": "皇家加勒比 · 卡塔利娜岛官方岸上游",
+          "labelEn": "Royal Caribbean · Catalina Island Excursions",
+          "url": "https://www.royalcaribbean.com/shore-excursions/port/cat/catalinaisland-california/",
           "source": "Royal Caribbean"
+        }
+      ]
+    },
+    {
+      "id": "catalina-golfcart-avalon",
+      "port": "catalina",
+      "isTopPick": true,
+      "availabilityStatus": "verified",
+      "availabilityBadgeZh": "✅ 12/22 悠闲必体验 · 4座代步不爬坡",
+      "availabilityBadgeEn": "✅ Dec 22 Highlight · Scenic No-Climb Ride",
+      "availabilityNoteZh": "4人刚好租一辆电瓶高尔夫球车（1–2小时，按小时计费）；驾驶人需年满 25 岁并持有效驾照，租车行可免费提供儿童安全座椅（加州法律要求 6 岁以下/60磅以下使用）。建议提前 24 小时以上预约。",
+      "availabilityNoteEn": "A 4-seat golf cart fits the whole family for a 1–2 hr loop! Drivers must be 25+ with a valid license; complimentary child car seats are available per CA law (under 6 or under 60 lbs). Book 24+ hrs ahead when possible.",
+      "recommendedDay": "12月22日 周二下午",
+      "recommendedDayEn": "Tue Dec 22 · Afternoon",
+      "titleZh": "阿瓦隆海景高尔夫球车自驾 + 海滨悠闲漫步",
+      "titleEn": "Avalon Golf Cart Loop & Waterfront Stroll",
+      "subtitleEn": "Avalon Golf Cart Rental & Crescent Avenue Waterfront Walk",
+      "emoji": "⛳",
+      "kidPitchZh": "嘟嘟！我们一家四口要坐进可爱的小小高尔夫观光车，沿着山坡海景路开去俯瞰我们的白色大邮轮，开完车再去海边彩色小街吃盐水太妃糖和甜筒冰淇淋！",
+      "kidPitchEn": "Beep-beep! Hop into a cute little open-air golf cart to zip up sunny hillside viewpoints and spot our big white cruise ship in the bay, then stroll the seaside boardwalk for ice cream and saltwater taffy!",
+      "summaryZh": "阿瓦隆小镇禁止大多数私家汽车，当地人出行全靠可爱的高尔夫球车！租一辆 4 座电瓶高尔夫球车按官方景观点地图自驾 1–2 小时，轻松开上环山海景公路，一路俯瞰碧蓝月牙湾、海洋赞礼号停泊海面与经典圆顶建筑卡塔利娜赌场剧院（Catalina Casino）。还车后沿着平坦优美的月牙大道（Crescent Avenue）海滨步行街慢慢逛小店、在卡塔利娜赌场外墙拍复古大片，尝一口岛上老字号冰淇淋和手工盐水太妃糖。",
+      "summaryEn": "Avalon is famous for its nearly car-free streets where golf carts rule! Rent a 4-passenger cart for 1–2 hours with a scenic self-guided map to cruise breezy hillside overlooks framing Avalon Bay, Ovation of the Seas, and the iconic Art Deco Catalina Casino. Afterward, enjoy an effortless flat stroll along Crescent Avenue for beachfront photos, boutiques, ice cream, and fresh saltwater taffy.",
+      "kidNoteZh": "6岁小朋友坐敞篷高尔夫球车吹风看海会觉得超级新奇有趣！还车后月牙大道上随处可见手工糖果店、冰淇淋店和小沙滩，吃吃逛逛完全不会无聊。",
+      "kidNoteEn": "Riding an open-air golf cart feels like a real-life storybook car ride for a 6-year-old! Afterward, Crescent Avenue's saltwater taffy shops, ice cream parlors, and tiny pebble beach keep little feet smiling.",
+      "seniorNoteZh": "高尔夫球车完美解决阿瓦隆山坡观景点的爬坡难题！60岁长辈稳坐后排舒舒服服饱览全岛山海明信片视角，想停就停拍照；月牙大道全平路且海滨长椅密集，随时歇脚看海。12 月开球车兜风记得穿防风外套。",
+      "seniorNoteEn": "A golf cart lets a 60-year-old enjoy every dramatic hillside overlook with zero uphill walking! Pull over at scenic turnouts anytime, then stroll flat, bench-lined Crescent Avenue. Bring a light windbreaker for breezy hillside stretches.",
+      "highlightsZh": [
+        "一家四口同乘 4 座高尔夫球车，不爬坡轻松打卡全岛山海全景",
+        "在标志性 Art Deco 建筑 Catalina Casino 外围与月牙湾拍全家福",
+        "平坦海滨步行街 Crescent Avenue 逛糖果屋、吃冰淇淋节奏超悠闲"
+      ],
+      "highlightsEn": [
+        "4-seater golf cart climbs Avalon's scenic hills effortlessly for the whole family",
+        "Postcard photo stops overlooking Ovation of the Seas & historic Catalina Casino",
+        "Flat Crescent Avenue boardwalk for ice cream, saltwater taffy & relaxed browsing"
+      ],
+      "duration": "球车自驾 1 – 2 小时 + 海滨漫步 1.5 小时",
+      "durationEn": "1–2 hr golf cart loop + 1.5 hr waterfront stroll",
+      "priceHint": "4 座高尔夫球车约 $60 – $70 / 小时（一家四口共租一辆超划算）",
+      "priceHintEn": "~$60 – $70 / hour per 4-seat cart (one cart covers all 4)",
+      "effortLevel": 1,
+      "kidRating": 5,
+      "seniorRating": 5,
+      "tags": [
+        "卡塔利娜特色",
+        "全家同车",
+        "长辈超轻松",
+        "童话海湾"
+      ],
+      "tagsEn": [
+        "Catalina Signature",
+        "Family Cart",
+        "Zero Climbing",
+        "Harbor Stroll"
+      ],
+      "imageKey": "catalina-golfcart-avalon",
+      "links": [
+        {
+          "label": "Love Catalina · Cartopia 高尔夫球车租赁",
+          "labelEn": "Love Catalina · Catalina Golf Cart (Cartopia)",
+          "url": "https://www.lovecatalina.com/listing/catalina-island-golf-cart/51/",
+          "source": "Love Catalina"
+        },
+        {
+          "label": "Love Catalina · Island Rentals 码头旁球车",
+          "labelEn": "Love Catalina · Island Rentals (Walk-Up)",
+          "url": "https://www.lovecatalina.com/listing/island-rentals/39/",
+          "source": "Love Catalina"
+        },
+        {
+          "label": "Catalina Casino 复古地标官方介绍",
+          "labelEn": "Catalina Casino & Waterfront Guide",
+          "url": "https://www.visitcatalinaisland.com/things-to-do/catalina-casino/",
+          "source": "Catalina Island Co."
+        },
+        {
+          "label": "Love Catalina 阿瓦隆官方旅游指南",
+          "labelEn": "Love Catalina Official Visitor Guide",
+          "url": "https://www.lovecatalina.com/",
+          "source": "Love Catalina"
         }
       ]
     },
@@ -364,142 +488,152 @@ const TRIP_DATA = {
       "id": "cabo-glass-boat",
       "port": "cabo",
       "isTopPick": true,
-      "recommendedDay": "12月24日 平安夜下午",
-      "recommendedDayEn": "Dec 24 · Christmas Eve PM",
-      "titleZh": "玻璃底船 + 码头轻松漫步",
-      "titleEn": "Glass-Bottom Boat + Cabo Marina Stroll",
-      "subtitleEn": "Glass-Bottom Boat + Cabo Marina Stroll",
+      "availabilityStatus": "verified",
+      "availabilityBadgeZh": "✅ 12/24 推荐 14:00 / 14:30 场 · 4人 $78.60",
+      "availabilityBadgeEn": "✅ Dec 24 Pick: 2:00 or 2:30 PM ($78.60 / 4)",
+      "availabilityNoteZh": "12月24日约 13:00 接驳抵港且平安夜码头排队拥挤，切勿预订 13:00 Land's End 班次！建议选 14:00 或 14:30 全透明船 Clear Boat（4人总价 $78.60），充裕从容；注意卡波当地 MST 比船上 PST 快 1 小时。",
+      "availabilityNoteEn": "Ship tenders arrive ~1:00 PM amid peak Christmas Eve queues—skip the tight 1:00 PM Land's End departure! Book a 2:00 PM or 2:30 PM Clear Boat slot ($78.60 total for 4) for relaxed boarding. Watch Cabo MST (+1 hr vs. Ship PST).",
+      "recommendedDay": "12月24日 平安夜下午（14:00 / 14:30）",
+      "recommendedDayEn": "Thu Dec 24 · Christmas Eve (2:00 / 2:30 PM)",
+      "titleZh": "全透明船 Clear Boat + 码头轻松漫步",
+      "titleEn": "Cabo Clear Boat (2:00/2:30 PM) + Marina Stroll",
+      "subtitleEn": "Totally Clear / Glass-Bottom Boat + Cabo Marina Stroll",
       "emoji": "🐠",
-      "kidPitchZh": "快低头看脚底下的透明魔法窗户！五颜六色的小黄鱼、条纹鱼就在我们鞋底下游来游去，还能去石头上找懒洋洋晒太阳的小海狮打招呼，下船再去吃一支甜甜的冰淇淋！",
-      "kidPitchEn": "Peek through the magic glass window under your feet! Bright yellow and striped tropical fish swim right beneath the boat, sleepy sea lions wave from golden rocks, and sweet gelato waits back at the Marina!",
-      "summaryZh": "非常适合 12月24日平安夜下午抵港后的轻松第一站！从接驳船上岸就是 Cabo San Lucas Marina 码头，花 45–60 分钟乘坐玻璃底小船（Glass-Bottom Boat）近距离穿行天涯海角岩柱群、情人拱门、鹈鹕岩（Pelican Rock）喂热带鱼、看海狮群晒太阳；下船后沿着平坦海滨木栈道漫步，逛逛码头旁的 Puerto Paraíso 购物中心买小纪念品或喝杯鲜榨果汁。",
-      "summaryEn": "The ideal low-stress arrival plan for Christmas Eve afternoon (~1:00 PM arrival)! Step right off the tender into Cabo Marina for a 45–60 min glass-bottom boat ride to El Arco, Pelican Rock fish viewing, and the sea lion colony. Afterward, enjoy an easy flat boardwalk stroll and air-conditioned browsing at Puerto Paraíso Mall right beside the harbor.",
-      "kidNoteZh": "航程短短 45–60 分钟不会坐腻，低头透过船底玻璃看鱼群像移动水族馆，6岁小女孩特别喜欢喂鱼看海狮！上船全程穿好儿童救生衣即可。",
-      "kidNoteEn": "Short 45–60 min duration keeps a 6-year-old delighted from start to finish—like riding a floating aquarium! Child life vests are provided right at the dock.",
-      "seniorNoteZh": "全程就在接驳船码头周边，不用坐汽车折腾。码头步道平坦且沿途很多海景咖啡馆与长椅，逛累了随时进 Puerto Paraíso 空调商场休息；上下玻璃底船时船员会搀扶。",
-      "seniorNoteEn": "Zero car rides needed—everything is steps from the tender pier. The Marina promenade is flat with frequent benches, harbor cafés, and air-conditioned rest stops inside Puerto Paraíso Mall; crew assist gently when boarding the boat.",
+      "kidPitchZh": "整艘船都是透明水晶变出来的！坐进去低头就能看见五颜六色的小黄鱼、条纹鱼在我们鞋底下游来游去，还能去石头上找懒洋洋晒太阳的小海狮打招呼，下船再去吃甜筒！",
+      "kidPitchEn": "The whole boat is crystal clear like a magic glass slipper! Watch bright yellow and striped tropical fish glide right beneath your sneakers, wave to sleepy sea lions on golden rocks, and grab gelato back at the Marina!",
+      "summaryZh": "非常适合 12月24日平安夜下午抵港后的轻松第一站！邮轮约 13:00 接驳抵港且节日排队人多，务必跳过过赶的 13:00 班次，直接预约 **14:00 或 14:30 出发的全透明船（Clear Boat，一家四口总价约 $78.60）**。45–60 分钟近距离穿行天涯海角岩柱群、情人拱门（El Arco）、鹈鹕岩看热带鱼群和海狮群；下船后沿着平坦 Cabo Marina 游艇码头漫步，顺逛 Puerto Paraíso 空调商场后轻松回船吃平安夜大餐。",
+      "summaryEn": "The smartest low-stress arrival plan for Christmas Eve afternoon (~1:00 PM tender arrival with holiday queues)! Skip tight 1:00 PM Land's End departures and reserve a **2:00 PM or 2:30 PM Clear Boat cruise ($78.60 total for 4)** straight from Cabo Marina. Spend 45–60 minutes floating over vibrant fish at Pelican Rock, passing El Arco and the sea lion colony, then stroll the flat Marina boardwalk and air-conditioned Puerto Paraíso Mall before Christmas Eve dinner.",
+      "kidNoteZh": "360° 全透明船身像漂浮在海上的移动水族馆，航程短短 45–60 分钟完全不坐腻，6 岁小女孩看到脚下鱼群和海狮会开心尖叫！全程配儿童救生衣。",
+      "kidNoteEn": "A 100% transparent hull feels like riding a floating aquarium, and the breezy 45–60 min ride is the sweet spot for a 6-year-old's attention span! Child life vests provided.",
+      "seniorNoteZh": "从接驳船上岸就在码头边，零车程不折腾！预订 14:00 或 14:30 场次完全不赶接驳船队列；下船后码头平路咖啡馆与长椅充足，逛累了随时进 Puerto Paraíso 空调商场歇脚。",
+      "seniorNoteEn": "Zero car rides—everything sits right beside the tender pier. Picking the 2:00 PM or 2:30 PM slot eliminates arrival rush; afterward, flat boardwalk cafés and air-conditioned Puerto Paraíso Mall make resting easy.",
       "highlightsZh": [
-        "12/24 下午约13:00抵港后零交通无缝衔接，不赶路不疲惫",
-        "45–60 分钟打卡情人拱门、鹈鹕岩热带鱼群与海狮聚居礁石",
+        "避开 13:00 抵港高峰，锁定 14:00 / 14:30 全透明船（4人总价 $78.60）",
+        "45–60 分钟 360° 透明视野打卡情人拱门、鹈鹕岩热带鱼与海狮群",
         "顺游 Cabo Marina 游艇码头与 Puerto Paraíso 室内空调商场"
       ],
       "highlightsEn": [
-        "Zero transit stress right after the 1:00 PM Christmas Eve tender arrival",
-        "45–60 min cruise past El Arco, Pelican Rock reef fish & sunbathing sea lions",
-        "Flat waterfront Marina stroll & air-conditioned Puerto Paraíso Mall right at the pier"
+        "Smart Christmas Eve timing: skip 1:00 PM rush for 2:00/2:30 PM Clear Boat ($78.60/4)",
+        "45–60 min transparent cruise past El Arco, Pelican Rock reef fish & sea lions",
+        "Flat waterfront Marina stroll & air-conditioned Puerto Paraíso Mall steps away"
       ],
-      "duration": "玻璃底船 45–60 分钟 + 码头漫步 1–2 小时",
-      "durationEn": "45–60 min boat + 1–2 hr Marina stroll",
-      "priceHint": "玻璃底船约 $20 – $35 / 人（现场小面额美金或网上预订均可）",
-      "priceHintEn": "~$20 – $35 / person (book online or pay small USD cash at Marina)",
+      "duration": "全透明船 45–60 分钟 + 码头漫步 1–2 小时",
+      "durationEn": "45–60 min Clear Boat + 1–2 hr Marina stroll",
+      "priceHint": "实测 4 人总价 $78.60（约 $19.65 / 人）",
+      "priceHintEn": "Verified $78.60 total for 4 (~$19.65 / person)",
       "effortLevel": 1,
       "kidRating": 5,
       "seniorRating": 5,
       "tags": [
         "平安夜首推",
-        "超轻松",
-        "零车程",
+        "4人$78.60",
+        "避开13点场",
         "看鱼看海狮"
       ],
       "tagsEn": [
         "Christmas Eve Pick",
-        "Super Easy",
-        "No Driving",
+        "$78.60 for 4",
+        "Book 2/2:30 PM",
         "Fish & Sea Lions"
       ],
       "imageKey": "cabo-glass-boat",
       "links": [
         {
-          "label": "Viator 洛斯卡沃斯玻璃底船精选",
-          "labelEn": "Viator Los Cabos Glass-Bottom Boats",
+          "label": "Envatours 官方全透明船 Clear Boat 预订",
+          "labelEn": "Envatours · Official Clear Boat Cabo",
+          "url": "https://envatours.com/los-cabos/",
+          "source": "Envatours"
+        },
+        {
+          "label": "Baja Clear Boat 卡波透明船官网",
+          "labelEn": "Baja Clear Boat · Cabo San Lucas",
+          "url": "https://bajaclearboat.com/en/",
+          "source": "Baja Clear Boat"
+        },
+        {
+          "label": "Viator 卡波玻璃底船/透明船合集",
+          "labelEn": "Viator · Cabo Glass-Bottom & Clear Boats",
           "url": "https://www.viator.com/Los-Cabos-tours/Glass-Bottom-Boat-Tours/d627-g3-c5641",
           "source": "Viator"
         },
         {
-          "label": "洛斯卡沃斯旅游局：情人拱门攻略",
-          "labelEn": "Visit Los Cabos · El Arco Guide",
+          "label": "洛斯卡沃斯旅游局：情人拱门与码头攻略",
+          "labelEn": "Visit Los Cabos · El Arco & Marina Guide",
           "url": "https://www.visitloscabos.travel/places-to-visit/the-arch-of-cabo-san-lucas/",
-          "source": "Visit Los Cabos"
-        },
-        {
-          "label": "Cabo Marina 码头玩法指南",
-          "labelEn": "Visit Los Cabos · Cabo Marina Guide",
-          "url": "https://www.visitloscabos.travel/blog/post/fun-starts-at-the-cabo-san-lucas-marina/",
-          "source": "Visit Los Cabos"
-        },
-        {
-          "label": "Puerto Paraíso 码头购物指南",
-          "labelEn": "Puerto Paraíso & Los Cabos Shopping",
-          "url": "https://www.visitloscabos.travel/blog/post/5-must-visit-shopping-places-los-cabos/",
           "source": "Visit Los Cabos"
         }
       ]
     },
     {
-      "id": "cabo-dolphin-encounter",
+      "id": "cabo-whale-watching",
       "port": "cabo",
       "isTopPick": true,
-      "recommendedDay": "12月25日 圣诞节下午",
-      "recommendedDayEn": "Dec 25 · Christmas Afternoon",
-      "titleZh": "码头海豚浅水亲密互动",
-      "titleEn": "Marina Dolphin Encounter (Shallow Water)",
-      "subtitleEn": "Cabo Adventures Dolphin Encounter at Marina",
-      "emoji": "🐬",
-      "kidPitchZh": "嘘——聪明的小海豚会游到浅水池边，让你轻轻摸一摸它滑溜溜的小肚皮，还会眨眨眼睛给你一个海豚吻和挥手拜拜，奶奶就坐在旁边的凉棚下给你拍最美照片！",
-      "kidPitchEn": "Shhh—a friendly smiling dolphin swims right up to the shallow pool so you can gently pet its smooth belly, trade high-fives, and get a sweet dolphin kiss while Grandma cheers from the shady wooden deck!",
-      "summaryZh": "Cabo Adventures 的海豚互动中心（Cabo Dolphins）就在 Cabo 码头核心区，从邮轮接驳船下船步行 5–10 分钟即达！专为低龄儿童和家庭设计的 Dolphin Encounter（浅水互动）不需要会游泳，小朋友站在齐腰浅水平台上就能和温顺的太平洋宽吻海豚握手、轻抚、互动并学习海洋保护知识；长辈既可一起下水，也可选择在带遮阳棚的观景台舒适观礼。",
-      "summaryEn": "Located just a flat 5–10 minute walk from the Cabo tender pier, Cabo Adventures' Dolphin Encounter is purpose-built for young children and multi-generational families. No swimming skills are needed—participants stand on a waist-deep shallow lagoon platform to pet, signal, and learn about gentle Pacific bottlenose dolphins, while non-swimming seniors can relax on the shaded viewing deck.",
-      "kidNoteZh": "浅水平台互动最低年龄门槛极友好（1–4岁起即可参与，6岁完全独立稳妥），全程穿救生衣并由专业驯养师一对一引导。注意：为保护海豚眼睛，入池禁止携带自有手机/相机，可现场选购官方摄影套餐。",
-      "kidNoteEn": "Ideal for a 6-year-old (no deep-water swimming required; child life vest and dedicated marine trainer included). Note: personal phones/cameras aren't allowed in the lagoon to keep dolphins safe, and professional photo packages are sold on-site.",
-      "seniorNoteZh": "从接驳码头平路步行几分钟就到，完全不折腾交通！如果 60 岁长辈不想下水着凉，可以舒舒服服坐在阴凉观景露台看孙女与海豚互动，喝杯饮品轻松拍照打卡（场地外围区域视野好）。",
-      "seniorNoteEn": "An effortless flat walk from the tender pier with zero bus transfers. If your 60-year-old prefers to stay dry, the shaded poolside deck offers comfy seating and clear views to watch the kids beam with joy.",
+      "availabilityStatus": "verified",
+      "availabilityBadgeZh": "✅ 12/25 实测可订：PezGato $255.50 / Cabo Adv $291.18",
+      "availabilityBadgeEn": "✅ Dec 25 Open: PezGato $255.50 · Cabo Adv $291.18",
+      "availabilityNoteZh": "✅ 12/25 可订（4人总价）：PezGato 双体船 9:00 AM / 12:00 PM（$255.50）；Cabo Adventures 12:00 PM / 2:00 PM / 3:00 PM（$291.18）。❌ 12月25日已售罄：Sunrider、Viator 豪华双体船。⚠️ 注意卡波当地 MST 比船上时间 PST 快 1 小时！",
+      "availabilityNoteEn": "✅ Verified Dec 25 Openings (total for 4): PezGato Catamaran 9:00 AM or 12:00 PM ($255.50); Cabo Adventures 12:00 PM, 2:00 PM, or 3:00 PM ($291.18). ❌ Sold Out Dec 25: Sunrider & Viator Luxury Catamaran. ⚠️ Reminder: Cabo local time (MST) is 1 hour AHEAD of Ship Time (PST)!",
+      "recommendedDay": "12月25日 圣诞节（9:00 / 12:00 / 14:00）",
+      "recommendedDayEn": "Fri Dec 25 · Christmas Day (9am / 12pm / 2pm)",
+      "titleZh": "冬季双体船观鲸 + 打卡情人拱门",
+      "titleEn": "Christmas Whale Watching Catamaran + El Arco",
+      "subtitleEn": "Whale Watching Catamaran + El Arco (Live Dec 25 Slots)",
+      "emoji": "🐳",
+      "kidPitchZh": "哇！圣诞节早上大鲸鱼游来给我们表演节目啦！坐上稳稳的大双体帆船，看座头鲸跳出大海拍拍大尾巴、喷出高高的彩虹水柱，还会经过海上的金色石头大门哦！",
+      "kidPitchEn": "Yay! Giant humpback whales put on a Christmas morning show! Climb aboard a big steady catamaran to watch them breach, slap their huge tails, blow sparkly water spouts, and sail right past golden El Arco!",
+      "summaryZh": "卡波 12月15日开季后的圣诞高潮体验！经实时核查，12月25日 **Sunrider** 与 **Viator 豪华双体船已售罄**，目前一家四口最稳当的实测可订两家大牌为：① **PezGato 双体船（9:00 AM 或 12:00 PM，4人总价 $255.50）**，船体宽稳、带遮阳和洗手间；② **Cabo Adventures 专业观鲸（12:00 PM、2:00 PM 或 3:00 PM，4人总价 $291.18）**，配备海洋生态专家与水下听音器。请务必留意卡波当地时间（MST）比船上时间（PST）快 1 小时，合理预留早上搭接驳船时间！",
+      "summaryEn": "Peak winter whale migration on Christmas Day! Live availability confirms **Sunrider and Viator Luxury Catamaran are SOLD OUT for Dec 25**, leaving two stellar verified options for our family of 4: (1) **PezGato Catamaran** at **9:00 AM or 12:00 PM ($255.50 total for 4)**—wide, stable, shaded deck with restrooms; or (2) **Cabo Adventures** at **12:00 PM, 2:00 PM, or 3:00 PM ($291.18 total for 4)** with marine naturalists and hydrophones. Remember Cabo (MST) is 1 hour ahead of Ship Time (PST) when timing your morning tender!",
+      "kidNoteZh": "6岁小朋友看到座头鲸跃出水面会超级兴奋！选大型双体船（避开充气快艇 Zodiac）视野开阔有围栏，Cabo Adventures 还能用水下听音器听鲸鱼唱歌；备一件轻便防风外套。",
+      "kidNoteEn": "An unforgettable Christmas memory for a 6-year-old! Choose steady catamarans (never bumpy Zodiac RIBs) with tall railings—Cabo Adventures even drops hydrophones so kids can hear whales sing. Pack a light windbreaker.",
+      "seniorNoteZh": "PezGato 大双体船空间宽敞、重心极稳、带阴凉软座和船上洗手间，60岁长辈不颠簸、不暴晒；若不想一大早赶 9:00 AM（船上时间 8:00 AM）接驳船，选 **12:00 PM 场次**（船上时间 11:00 AM）最从容舒适！",
+      "seniorNoteEn": "PezGato's wide catamaran gives a 60-year-old cushioned shade, restrooms, and smooth sailing. Tip: if 9:00 AM MST (8:00 AM Ship Time) feels early for morning tender lines, the **12:00 PM MST** departure (11:00 AM Ship Time) is super relaxed!",
       "highlightsZh": [
-        "步行即达接驳船码头，无需转车，省时省力",
-        "浅水池平台互动，不会游泳的 6 岁宝宝也能安全亲近海豚",
-        "设有遮阳休息观景区域，长辈不下水也能舒适陪伴"
+        "12/25 实测余位：PezGato（9点/12点，$255.50/4人）& Cabo Adventures（12/14/15点，$291.18/4人）",
+        "已核实 Sunrider & Viator 豪华双体船 12/25 售罄，避免白跑一趟",
+        "稳当大船顺游情人拱门 El Arco，老少安心不颠簸（牢记 MST = 船时 PST + 1 小时）"
       ],
       "highlightsEn": [
-        "5–10 min flat walk from the tender pier—zero transfer hassle",
-        "Shallow-water lagoon platform designed safely for 6-year-olds (no swimming needed)",
-        "Shaded viewing deck for grandma/grandpa to relax and cheer comfortably"
+        "Verified Dec 25 slots: PezGato (9am/12pm, $255.50/4) & Cabo Adventures (12/2/3pm, $291.18/4)",
+        "Sunrider & Viator Luxury Catamaran confirmed SOLD OUT on Dec 25",
+        "Stable vessels passing El Arco—remember Cabo MST is +1 hr ahead of Ship Time PST"
       ],
-      "duration": "约 1 小时（含行前讲解与更衣，实际水池互动约 30–40 分钟）",
-      "durationEn": "~1 hour total (~30–40 min in-water lagoon session)",
-      "priceHint": "约 $110 – $150 / 人（官方摄影照片另计）",
-      "priceHintEn": "~$110 – $150 / person (optional photo package extra)",
+      "duration": "约 2 – 2.5 小时",
+      "durationEn": "~2 – 2.5 hours",
+      "priceHint": "实测 4 人总价：PezGato $255.50 ｜ Cabo Adventures $291.18",
+      "priceHintEn": "Verified total for 4: PezGato $255.50 | Cabo Adventures $291.18",
       "effortLevel": 1,
       "kidRating": 5,
       "seniorRating": 5,
       "tags": [
-        "小朋友梦想",
-        "码头步行达",
-        "浅水安全",
-        "圣诞抢手"
+        "圣诞实测可订",
+        "PezGato $255.5",
+        "双体大船更稳",
+        "注意1h时差"
       ],
       "tagsEn": [
-        "Kid Dream",
-        "Walk from Pier",
-        "Shallow & Safe",
-        "Books Fast"
+        "Dec 25 Verified",
+        "PezGato $255.50",
+        "Smooth Catamaran",
+        "MST = PST+1h"
       ],
-      "imageKey": "cabo-dolphin",
+      "imageKey": "cabo-whales-arch",
       "links": [
         {
-          "label": "Cabo Adventures 海豚浅水互动官网",
-          "labelEn": "Cabo Adventures Dolphin Encounter",
-          "url": "https://www.cabo-adventures.com/en/tour/dolphin-encounter-cabo",
+          "label": "PezGato 双体船观鲸（9am / 12pm · $255.50）",
+          "labelEn": "PezGato Whale Watch (9am / 12pm · $255.50)",
+          "url": "https://www.pezgato.com/en/tours/whale-watching",
+          "source": "PezGato"
+        },
+        {
+          "label": "Cabo Adventures 观鲸（12/2/3pm · $291.18）",
+          "labelEn": "Cabo Adventures Whale Watch (12/2/3pm · $291.18)",
+          "url": "https://www.cabo-adventures.com/en/tour/whale-watching-in-cabo",
           "source": "Cabo Adventures"
         },
         {
-          "label": "皇家加勒比官方 Cabo 海豚行程入口",
-          "labelEn": "Royal Caribbean Cabo Excursions",
+          "label": "皇家加勒比官方 Cabo 岸上游参考",
+          "labelEn": "Royal Caribbean Cabo Shore Excursions",
           "url": "https://www.royalcaribbean.com/shore-excursions/port/sjd/cabosanlucas-mexico/",
-          "source": "Royal Caribbean"
-        },
-        {
-          "label": "皇家加勒比 Cabo 亲子玩法灵感",
-          "labelEn": "Royal Caribbean Cabo Family Guide",
-          "url": "https://www.royalcaribbean.com/inspire/mexico-cabo-san-lucas-shore-excursions",
           "source": "Royal Caribbean"
         }
       ]
@@ -508,123 +642,207 @@ const TRIP_DATA = {
       "id": "cabo-medano-resort-daypass",
       "port": "cabo",
       "isTopPick": true,
+      "availabilityStatus": "verified",
+      "availabilityBadgeZh": "✅ 12/25 首选日票：Medano Hotel & Spa（$262）",
+      "availabilityBadgeEn": "✅ Dec 25 Pick: Medano Hotel & Spa ($262)",
+      "availabilityNoteZh": "✅ 12月25日实测可订：ResortPass 上 Medano Hotel and Spa 3位成人 + 1位儿童总价 $262！❌ 原备选 Casa Dorada 12/25 家庭泳池/沙滩通票已售罄（仅余 18+ 成人 Spa）。注意卡波 MST 比船上 PST 快 1 小时。",
+      "availabilityNoteEn": "✅ Confirmed Dec 25 Day Pass: Medano Hotel and Spa on ResortPass ($262 total for 3 adults + 1 child)! ❌ Casa Dorada is SOLD OUT for families on Dec 25 (18+ spa only). Note: Cabo MST = Ship Time PST + 1 hr.",
       "recommendedDay": "12月25日 圣诞节全天",
-      "recommendedDayEn": "Dec 25 · Christmas Full Day",
-      "titleZh": "梅达诺海滩度假村一日通票",
-      "titleEn": "Medano Beach Resort Day Pass",
-      "subtitleEn": "Medano Beach Resort Day Pass",
+      "recommendedDayEn": "Fri Dec 25 · Christmas Full Day",
+      "titleZh": "梅达诺海滩酒店度假村一日通票",
+      "titleEn": "Medano Hotel & Spa Resort Day Pass",
+      "subtitleEn": "Medano Hotel and Spa Day Pass via ResortPass (Dec 25 Pick)",
       "emoji": "🏖️",
-      "kidPitchZh": "圣诞节不用穿厚棉袄啦！我们要在暖暖的金色沙滩上堆超级大城堡，跳进温温的蓝色游泳池里打水仗，累了就和爷爷奶奶躺在椰子树下的大太阳伞下喝芒果汁！",
-      "kidPitchEn": "No winter coats this Christmas! Build giant sandcastles on sunny golden sand, splash in a warm sparkling pool, and sip sweet mango smoothies under a big shady palm umbrella with Grandma!",
-      "summaryZh": "卡波大多数海滩浪大不能下水，而梅达诺海滩（Médano Beach）是全城最平缓、最适合亲子戏水的安全海湾！12月25日圣诞节非常适合买一张度假村一日通票（Day Pass），享用恒温泳池、沙滩遮阳躺椅、干净冲淋更衣室与餐饮抵用券。在线平台 ResortPass 可直接预订梅达诺海滩边的 Casa Dorada 等酒店日票；若心仪同在梅达诺海滩的 Pueblo Bonito Rosé 或 Villa del Palmar，因两家偏度假会员制，建议提前发邮件/致电酒店确认圣诞当日是否开放直购日票或 Spa 通行证。",
-      "summaryEn": "Unlike Cabo's rough Pacific beaches, Médano Beach is a calm, swimmable bay—perfect for a laid-back sunny Christmas Day! A resort Day Pass gives the family heated pools, shaded loungers, clean showers/restrooms, and food-and-beverage credits. Book confirmed online day passes at Medano beachfront resorts like Casa Dorada via ResortPass; for nearby Pueblo Bonito Rosé or Villa del Palmar (often guest/member-focused), contact the resorts directly in advance to ask about Christmas day or spa passes.",
-      "kidNoteZh": "恒温泳池 + 细软白沙 + 温和海浪，6岁小朋友带个小挖沙桶就能开心玩一下午，还能遥望停在海湾里的海洋赞礼号大邮轮！",
-      "kidNoteEn": "Heated resort pools, soft golden sand, and gentle bay waves keep a 6-year-old happily building sandcastles for hours—with Ovation of the Seas anchored right in view!",
-      "seniorNoteZh": "全场最治愈放松的方案！有遮阳伞、柔软沙滩躺椅、空调餐厅和干净洗手间，60岁长辈晒晒暖冬太阳、看看海景、随时回遮阴处午休，零赶路压力。从码头打车仅 8–10 分钟。",
-      "seniorNoteEn": "The single most restful option of the entire cruise: shaded cushioned loungers, heated pools, beachfront dining, spotless restrooms, and just an 8–10 minute taxi ride from the Marina.",
+      "kidPitchZh": "圣诞节不用穿厚棉袄啦！我们要在暖暖的阳光泳池里打水仗、去梅达诺金色沙滩堆大城堡，累了就和爷爷奶奶躺在遮阳大躺椅上喝甜滋滋的芒果汁！",
+      "kidPitchEn": "No winter coats this Christmas! Splash in a sunny resort pool, build sandcastles near golden Médano Beach, and sip sweet mango smoothies with Grandma under a big shady poolside umbrella!",
+      "summaryZh": "圣诞节最省心舒适的暖冬躺平方案！经实时核查，梅达诺海滩的 **Casa Dorada 12月25日家庭日票已售罄（仅余 18+ 成人 Spa）**；现将圣诞节头号推荐更新为 **ResortPass 上的 Medano Hotel and Spa（3 位成人 + 1 位儿童总价 $262）**！坐拥梅达诺海滩核心区位，步行数分钟即达可游泳海湾，酒店内配有明亮温水泳池、舒适遮阳躺椅、干净冲淋更衣室与餐厅酒吧，全家观完早场鲸鱼后过来吃圣诞午餐泡泳池超级完美。（Pueblo Bonito Rosé 与 Villa del Palmar 仍偏会员制，需直接致电酒店询问。）",
+      "summaryEn": "Our #1 relaxing warm-weather Christmas plan! Live check shows **Casa Dorada is SOLD OUT for families on Dec 25 (18+ spa passes only)**—so **Medano Hotel and Spa on ResortPass ($262 total for 3 adults + 1 child)** is now our verified Christmas Day winner! Located right in the Médano Beach district steps from Cabo's calm swimmable bay, it includes pool access, shaded loungers, spotless showers, and poolside dining—easy to pair with morning whale watching or enjoy all day. (Pueblo Bonito Rosé & Villa del Palmar remain guest/member-focused; inquire directly if desired.)",
+      "kidNoteZh": "阳光泳池 + 近在咫尺的平缓梅达诺海滩，6岁小女孩带个挖沙桶和泳圈就能开心泡一下午，比直接去无遮阴的公共海滩舒服安全得多！",
+      "kidNoteEn": "Sparkling resort pool plus easy access to calm Médano Beach—bring a sand bucket and floaties for hours of splashy Christmas fun with proper restrooms and shade.",
+      "seniorNoteZh": "全场最治愈放松的安排！有遮阳伞躺椅、空调休息空间、干净洗手间和热乎餐食，60岁长辈完全不用暴走晒太阳，从码头打车仅约 8 分钟即达，随时可回船休息。",
+      "seniorNoteEn": "The single most restful choice of the trip: shaded loungers, spotless restrooms, easy dining, and just an ~8-minute taxi from the Marina—zero rushing or long walking.",
       "highlightsZh": [
-        "卡波少数可安全下水游泳的平静海湾，远眺自家大邮轮拍照超美",
-        "恒温泳池 + 遮阳躺椅 + 冲淋洗手间，比公共海滩舒适十倍",
-        "ResortPass 可直接锁单 Casa Dorada 等梅达诺海滩酒店日票"
+        "12/25 实测可订：Medano Hotel & Spa（ResortPass 3大1小总价 $262）",
+        "已剔除售罄的 Casa Dorada（12/25 仅余 18+ Spa），避免踩坑",
+        "泳池 + 遮阳躺椅 + 邻近梅达诺平静海湾，距码头车程仅 8 分钟"
       ],
       "highlightsEn": [
-        "Calm, swimmable Médano Bay with postcard views of Ovation of the Seas",
-        "Heated pools, shaded loungers, showers & full poolside dining service",
-        "Instant online Day Pass booking via ResortPass (e.g. Casa Dorada) + resort inquiries"
+        "Verified Dec 25 booking: Medano Hotel & Spa ($262 total for 3 adults + 1 child)",
+        "Replaces sold-out Casa Dorada (18+ spa only on Christmas Day)",
+        "Sunny pool, shaded loungers & Médano Beach access just 8 min from the Marina"
       ],
       "duration": "全天灵活（约 4 – 6 小时，随心进出）",
       "durationEn": "Flexible full day (~4 – 6 hours at your own pace)",
-      "priceHint": "约 $75 – $140 / 成人（多数含高额餐饮抵用券，儿童半价或优惠）",
-      "priceHintEn": "~$75 – $140 / adult (often includes generous food/drink credit; child rates lower)",
+      "priceHint": "实测 3 大 1 小总价 $262（ResortPass · Medano Hotel & Spa）",
+      "priceHintEn": "Verified $262 total for 3 adults + 1 child (ResortPass)",
       "effortLevel": 1,
       "kidRating": 5,
       "seniorRating": 5,
       "tags": [
         "圣诞节首推",
+        "实测$262/4人",
         "长辈超轻松",
-        "恒温泳池",
-        "可游泳海滩"
+        "替代Casa Dorada"
       ],
       "tagsEn": [
         "Christmas Pick",
+        "$262 for 4",
         "Ultra Relaxing",
-        "Heated Pool",
-        "Swimmable Beach"
+        "Dec 25 Verified"
       ],
       "imageKey": "cabo-beach-resort",
       "links": [
         {
-          "label": "ResortPass 卡波度假村日票总览",
-          "labelEn": "ResortPass · Cabo Day Passes",
+          "label": "ResortPass · Medano Hotel & Spa 预订（$262）",
+          "labelEn": "ResortPass · Medano Hotel & Spa ($262)",
+          "url": "https://www.resortpass.com/hotels/medano-hotel-and-spa",
+          "source": "ResortPass"
+        },
+        {
+          "label": "Medano Hotel & Spa 酒店官网",
+          "labelEn": "Medano Hotel & Spa Official Site",
+          "url": "https://www.medanocabo.com/",
+          "source": "Medano Hotel & Spa"
+        },
+        {
+          "label": "ResortPass 卡波其他日票比价",
+          "labelEn": "ResortPass · All Cabo Day Passes",
           "url": "https://www.resortpass.com/s/mx/bcs/hotel-day-passes",
           "source": "ResortPass"
         },
         {
-          "label": "ResortPass · Casa Dorada 梅达诺日票",
-          "labelEn": "ResortPass · Casa Dorada (Medano)",
-          "url": "https://www.resortpass.com/hotels/casa-dorada-los-cabos",
-          "source": "ResortPass"
-        },
-        {
-          "label": "Pueblo Bonito Rosé 度假村官网",
-          "labelEn": "Pueblo Bonito Rosé Official Site",
+          "label": "Pueblo Bonito Rosé 官网（需直询）",
+          "labelEn": "Pueblo Bonito Rosé (Direct Inquiry)",
           "url": "https://www.pueblobonito.com/resorts/rose",
           "source": "Pueblo Bonito"
         },
         {
-          "label": "Villa del Palmar Los Cabos 官网",
-          "labelEn": "Villa del Palmar Los Cabos Official Site",
+          "label": "Villa del Palmar Los Cabos 官网（需直询）",
+          "labelEn": "Villa del Palmar Los Cabos (Direct Inquiry)",
           "url": "https://cabo.villadelpalmar.com/",
           "source": "Villa del Palmar"
         }
       ]
     },
     {
-      "id": "cabo-glass-factory-sjc",
+      "id": "cabo-dolphin-encounter",
       "port": "cabo",
       "isTopPick": false,
-      "recommendedDay": "12月26日 上午",
-      "recommendedDayEn": "Dec 26 · Saturday Morning",
-      "titleZh": "吹玻璃工坊 + 圣何塞艺术小镇",
-      "titleEn": "The Glass Factory + San José Art District",
-      "subtitleEn": "The Glass Factory + San José del Cabo Art District",
-      "emoji": "🎨",
-      "kidPitchZh": "快看呀！魔术师一样的叔叔把火红亮晶晶的玻璃吹成了一只蓝色小鱼！看完魔法玻璃，我们再去挂满彩色剪纸小旗子的童话广场拍照片，就像走进电影《寻梦环游记》里一样！",
-      "kidPitchEn": "Look! Real-life glass magicians blow glowing fiery glass into sparkling blue fish right before your eyes! Then we'll wander under rainbow paper flags in a storybook plaza straight out of Coco!",
-      "summaryZh": "非常适合 12月26日离港前的半日文化漫游！先去卡波老牌手工吹玻璃工坊（The Glass Factory，1990年创立），免费近距离观看匠人将环保再生玻璃熔化吹制成海豚、小鱼、花瓶和彩杯（工坊通常下午2点前最活跃，上午去最佳）；随后乘车约 35–40 分钟前往充满西班牙殖民风情的圣何塞历史艺术区（San José del Cabo Art District），在挂满墨西哥彩色镂空剪纸旗（Papel Picado）的米哈雷斯广场（Plaza Mijares）周边逛画廊、吃一份手工雪糕。",
-      "summaryEn": "A wonderful dry-land cultural morning before departing Cabo on Dec 26! Start at Cabo's historic Glass Factory (founded 1990) to watch artisans transform glowing recycled glass into colorful fish, dolphins, and glassware—best visited before 2:00 PM while the furnaces are active. Continue 35–40 minutes up the coast to San José del Cabo's Historic Art District for cobblestone galleries, shaded courtyards, and festive papel picado flags around Plaza Mijares.",
-      "kidNoteZh": "小朋友看炽热玻璃从火炉里变成可爱小海龟或海豚时眼睛都会发亮！观摩时站在安全围栏外即可，结束后可以让小朋友在展厅挑一件小小的蓝色玻璃小鱼留作纪念。",
-      "kidNoteEn": "Kids are mesmerized watching glowing molten glass turn into tiny turtles and blue fish! Viewing happens safely behind a barrier, and the showroom is great for picking out a tiny glass souvenir.",
-      "seniorNoteZh": "艺术小镇节奏舒缓文艺，色彩缤纷超级出片。广场周边有树荫长椅和精致庭院咖啡馆，但石板路略微不平，给长辈穿防滑平底运动鞋更舒服。注意 12/26 约 17:00 离港，建议包车或跟上午半日团，最晚 14:30 从小镇返程回码头。",
-      "seniorNoteEn": "Unhurried, picturesque, and full of shaded courtyard cafés and benches around Plaza Mijares. Cobblestones can be slightly uneven, so wear supportive sneakers. Since the ship departs ~5:00 PM on Dec 26, head back toward the Marina by 2:30 PM.",
+      "availabilityStatus": "caution",
+      "availabilityBadgeZh": "⚠️ 12/25 码头已售罄 · 仅余圣何塞 11:00 AM",
+      "availabilityBadgeEn": "⚠️ Dec 25 Marina Sold Out · SJC 11am Only",
+      "availabilityNoteZh": "⚠️ 重要实时变动：12月25日卡波码头（Cabo Marina）海豚互动已售罄！目前仅剩圣何塞（San José del Cabo）分馆 11:00 AM 场次，单程需 35–45 分钟车程，且直接与圣诞观鲸时段冲突。建议优先观鲸 + 度假村，或改查 12/24 下午/12/26 早场余位。（注：卡波 MST 比船上 PST 快 1 小时）",
+      "availabilityNoteEn": "⚠️ Live Availability Caution: Cabo Marina is SOLD OUT on Dec 25! Only an 11:00 AM slot in San José del Cabo remains open, requiring a 35–45 min drive each way and conflicting directly with Dec 25 Whale Watching. Removed from our primary Christmas Day combo. (Note: Cabo MST = Ship Time PST + 1 hr.)",
+      "recommendedDay": "12月25日（码头售罄，慎选备选）",
+      "recommendedDayEn": "Fri Dec 25 (Marina Sold Out — Caution)",
+      "titleZh": "海豚浅水亲密互动（12/25 码头已满）",
+      "titleEn": "Dolphin Encounter (Dec 25 Marina Sold Out)",
+      "subtitleEn": "Cabo Adventures Dolphin Encounter (Only 11am San José Open Dec 25)",
+      "emoji": "🐬",
+      "kidPitchZh": "聪明的小海豚会在浅水池边眨着眼睛跟你握手、亲亲脸颊！不过圣诞节码头边的小海豚已经约满啦，想去摸海豚的话要坐比较久的车去另一个小镇，可能会和大鲸鱼时间撞车哦。",
+      "kidPitchEn": "Friendly dolphins love giving gentle high-fives in a shallow pool—but their Marina pool is all booked up on Christmas Day! Visiting the other town takes a longer car ride and bumps into whale-watching time.",
+      "summaryZh": "Cabo Adventures 浅水海豚互动（Dolphin Encounter）原本是离接驳码头步行 5–10 分钟的王牌亲子项目，但经实时查询：**12月25日 Cabo Marina 码头场馆已全面售罄**，仅余圣何塞（San José del Cabo）馆 **11:00 AM** 时段。往返车程各需 35–45 分钟，且会与圣诞节观鲸（9:00 AM 或 12:00 PM）正面时间冲突，因此已将其从 12/25 首推组合中移出；除非小朋友极度执念海豚并愿意放弃圣诞观鲸，否则建议优先把时间留给观鲸与梅达诺度假村。",
+      "summaryEn": "Cabo Adventures' shallow-water Dolphin Encounter is wonderful for 6-year-olds (no swimming needed), **however Cabo Marina is SOLD OUT on Dec 25**. Only an **11:00 AM session in San José del Cabo** remains available—adding a 35–45 minute drive each way and clashing with Dec 25 Whale Watching (9:00 AM / 12:00 PM). We've moved this off our primary Christmas recommendation unless dolphins are your #1 must-do over whale watching.",
+      "kidNoteZh": "浅水平台对 6 岁小朋友本身很安全有趣（无需会游泳，入池不可带手机），但 12/25 往返圣何塞车程较长，如果还想看大鲸鱼，时间会非常局促。",
+      "kidNoteEn": "The shallow-water lagoon itself is super safe and memorable for a 6-year-old, but the 70–90 minute roundtrip drive to San José on Dec 25 makes it tough to pair with whale watching.",
+      "seniorNoteZh": "由于 12/25 码头步行馆已售罄，改去圣何塞馆需额外坐车往返约 1.5 小时，轻松度明显下降；若仍决定前往，圣何塞馆同样有遮阳休息区供长辈观礼。",
+      "seniorNoteEn": "Because the walkable Marina facility is sold out on Dec 25, going to San José adds ~1.5 hours of roundtrip driving—much less relaxed for a 60-year-old than staying near Cabo Marina.",
       "highlightsZh": [
-        "上午现场直击匠人吹制彩色环保玻璃，寓教于乐且免费参观",
-        "漫步圣何塞老城广场与彩色剪纸旗街区，满满墨西哥人文风情",
-        "避开水上游玩，正好适合 12/26 上午离港前干爽轻松地逛拍"
+        "⚠️ 12/25 Cabo Marina 码头馆已售罄，仅剩圣何塞馆 11:00 AM",
+        "前往圣何塞单程 35–45 分钟，会与 12/25 观鲸（9点/12点）时间冲突",
+        "若坚持体验，建议先核查 12/24 下午或 12/26 早场是否有临退余位"
       ],
       "highlightsEn": [
-        "Free live glassblowing demo during peak morning furnace hours",
-        "Festive papel picado banners, colonial plaza & charming local galleries",
-        "Clean, dry-clothes half-day outing ideal before Saturday's 5:00 PM sail-away"
+        "⚠️ Cabo Marina SOLD OUT Dec 25—only 11:00 AM in San José del Cabo open",
+        "35–45 min drive each way conflicts directly with Dec 25 Whale Watching",
+        "Only choose if prioritizing dolphins over whales, or check Dec 24/26 waitlist"
       ],
-      "duration": "约 3.5 – 4 小时（含往返车程）",
-      "durationEn": "~3.5 – 4 hours (including roundtrip drive)",
-      "priceHint": "吹玻璃工坊免费参观；包车/半日文化团约 $45 – $85 / 人",
-      "priceHintEn": "Glass Factory entry free; half-day tour / driver ~$45 – $85 / person",
+      "duration": "互动约 1 小时 + 12/25 往返圣何塞车程 1.5 小时",
+      "durationEn": "~1 hr program + ~1.5 hr roundtrip drive to San José on Dec 25",
+      "priceHint": "约 $110 – $150 / 人（另含往返交通成本与摄影加购）",
+      "priceHintEn": "~$110 – $150 / person (plus San José transport & optional photos)",
+      "effortLevel": 2,
+      "kidRating": 5,
+      "seniorRating": 4,
+      "tags": [
+        "12/25码头售罄",
+        "仅圣何塞11点",
+        "与观鲸冲突",
+        "慎选备选"
+      ],
+      "tagsEn": [
+        "Marina Sold Out",
+        "SJC 11am Only",
+        "Clashes w/ Whales",
+        "Caution"
+      ],
+      "imageKey": "cabo-dolphin",
+      "links": [
+        {
+          "label": "Cabo Adventures 海豚浅水互动官网（核查余位）",
+          "labelEn": "Cabo Adventures Dolphin Encounter (Check Slots)",
+          "url": "https://www.cabo-adventures.com/en/tour/dolphin-encounter-cabo",
+          "source": "Cabo Adventures"
+        },
+        {
+          "label": "皇家加勒比官方 Cabo 岸上项目查询",
+          "labelEn": "Royal Caribbean Cabo Excursions",
+          "url": "https://www.royalcaribbean.com/shore-excursions/port/sjd/cabosanlucas-mexico/",
+          "source": "Royal Caribbean"
+        }
+      ]
+    },
+    {
+      "id": "cabo-glass-factory-sjc",
+      "port": "cabo",
+      "isTopPick": true,
+      "availabilityStatus": "verified",
+      "availabilityBadgeZh": "✅ 12/26 上午佳选 · 务必 14:00 前返程",
+      "availabilityBadgeEn": "✅ Dec 26 AM Pick · Leave SJC by 2:00 PM",
+      "availabilityNoteZh": "12月26日周六约 17:00 开船，末班接驳船为 15:00！上午轻松逛吹玻璃工坊 + 圣何塞广场画廊，务必 14:00 前从圣何塞发车回码头。另注：著名的 Art Walk 夜市仅在每周四晚举办，周六上午是宁静悠闲的画廊与老城漫步。",
+      "availabilityNoteEn": "Sat Dec 26 sail-away is ~5:00 PM with a 3:00 PM final tender! Keep the morning light and **depart San José del Cabo by 2:00 PM** sharp. Note: San José's famous Art Walk is **Thursdays only**—Saturday morning offers a peaceful gallery & plaza visit.",
+      "recommendedDay": "12月26日 周六上午（14:00 前返程）",
+      "recommendedDayEn": "Sat Dec 26 · Morning (Depart SJC by 2:00 PM)",
+      "titleZh": "吹玻璃工坊 + 圣何塞艺术小镇",
+      "titleEn": "The Glass Factory + San José Art District",
+      "subtitleEn": "The Glass Factory + San José del Cabo Peaceful Saturday Plaza",
+      "emoji": "🎨",
+      "kidPitchZh": "快看呀！魔术师一样的叔叔把火红亮晶晶的玻璃吹成了一只蓝色小鱼！看完魔法玻璃，我们再去挂满彩色剪纸小旗子的童话广场拍照片，就像走进电影《寻梦环游记》里一样！",
+      "kidPitchEn": "Look! Real-life glass magicians blow glowing fiery glass into sparkling blue fish right before your eyes! Then we'll wander under rainbow paper flags in a quiet storybook plaza straight out of Coco!",
+      "summaryZh": "12月26日周六离港前最从容的半日文化漫游！先去卡波老牌手工吹玻璃工坊（The Glass Factory，1990年创立），免费近距离观看匠人上午在活跃炉火旁将再生玻璃吹制成海豚、小鱼和彩杯；随后乘车约 35–40 分钟前往圣何塞历史艺术区（San José del Cabo）。注意：著名的 **Art Walk 夜市仅每周四举办**，周六上午人少清静，非常适合慢悠悠逛画廊、在挂满墨西哥剪纸彩旗（Papel Picado）的米哈雷斯广场吃雪糕拍照。**切记 14:00 前从圣何塞动身回码头**，稳稳赶上 **15:00 末班接驳船**！",
+      "summaryEn": "The ideal light, dry-clothes Saturday morning before Cabo sail-away (~5:00 PM)! Visit Cabo's historic Glass Factory (founded 1990) while morning furnaces are glowing to watch artisans hand-blow blue fish and turtles for free. Continue 35–40 minutes to San José del Cabo's Historic Art District—note that **Art Walk happens Thursdays only**, making Saturday morning a wonderfully peaceful time to browse galleries and stroll Plaza Mijares under colorful papel picado banners. **Depart San José by 2:00 PM** to easily catch the **3:00 PM final tender**!",
+      "kidNoteZh": "小朋友看炽热玻璃从火炉里变成可爱蓝色小鱼和海龟时眼睛都会发亮！观摩时站在安全围栏外即可，结束后可以在展厅给小朋友挑一件小小的玻璃纪念品。",
+      "kidNoteEn": "Kids are mesmerized watching glowing molten glass transform into tiny turtles and blue fish! Safe barrier viewing, plus a fun showroom to pick a tiny handmade glass fish souvenir.",
+      "seniorNoteZh": "周六上午的圣何塞老城宁静文艺、不拥挤，广场周边树荫长椅和庭院咖啡馆很多；穿防滑平底运动鞋走石板路更舒服。强烈建议包私家车控制节奏，**14:00 准时返程**绝不赶 15:00 末班接驳船。",
+      "seniorNoteEn": "Saturday morning in San José is unhurried and crowd-free with plenty of shaded plaza benches and courtyard cafés. Wear comfy sneakers for cobblestones and hire a private driver so you **leave promptly by 2:00 PM** for the 3:00 PM final tender.",
+      "highlightsZh": [
+        "上午炉火最旺，免费直击匠人吹制环保玻璃小鱼与海豚",
+        "周六上午宁静逛拍圣何塞彩色老城广场（注：Art Walk 仅周四举办）",
+        "节奏轻快，14:00 前从圣何塞发车稳赶 15:00 末班接驳船"
+      ],
+      "highlightsEn": [
+        "Free live morning glassblowing demo while furnaces are most active",
+        "Peaceful Saturday gallery & plaza stroll (note: Art Walk is Thursdays only)",
+        "Light half-day loop—depart San José by 2:00 PM to catch the 3:00 PM final tender"
+      ],
+      "duration": "约 3.5 – 4 小时（9:30 出发，14:00 前从圣何塞返程）",
+      "durationEn": "~3.5 – 4 hrs (depart ~9:30 AM, leave San José by 2:00 PM)",
+      "priceHint": "吹玻璃工坊免费参观；4 人包车或半日团约 $45 – $85 / 人",
+      "priceHintEn": "Glass Factory entry free; half-day driver/tour ~$45 – $85 / person",
       "effortLevel": 2,
       "kidRating": 4,
       "seniorRating": 4,
       "tags": [
-        "12/26上午佳选",
-        "寻梦环游记风",
-        "手工魔法",
-        "文艺拍照"
+        "12/26上午首推",
+        "14点前返程",
+        "ArtWalk仅周四",
+        "手工魔法"
       ],
       "tagsEn": [
         "Dec 26 AM Pick",
-        "Coco Vibes",
-        "Glass Magic",
-        "Photo Spot"
+        "Leave by 2 PM",
+        "Art Walk Thu Only",
+        "Glass Magic"
       ],
       "imageKey": "cabo-culture-camel",
       "links": [
@@ -641,8 +859,8 @@ const TRIP_DATA = {
           "source": "Visit Los Cabos"
         },
         {
-          "label": "圣何塞历史中心与 Art Walk 官网",
-          "labelEn": "San José Historic Center & Art Walk",
+          "label": "圣何塞历史中心官网（Art Walk 仅周四）",
+          "labelEn": "San José Historic Center (Art Walk: Thu Only)",
           "url": "https://centrohistoricosanjosedelcabo.com/en/eventos/art-walk",
           "source": "Centro Histórico SJC"
         }
@@ -652,68 +870,68 @@ const TRIP_DATA = {
       "id": "cabo-camel-safari",
       "port": "cabo",
       "isTopPick": false,
-      "recommendedDay": "12月25日 或 12月26日（备选）",
-      "recommendedDayEn": "Dec 25 or Dec 26 (Optional)",
-      "titleZh": "沙漠海滩骑骆驼奇遇记",
-      "titleEn": "Outback & Beach Camel Safari",
-      "subtitleEn": "Cabo Adventures Outback & Camel Safari",
+      "notRecommended": true,
+      "availabilityStatus": "avoid",
+      "availabilityBadgeZh": "⛔ 12/26 建议跳过 · 易误 15:00 末班船 + 车程颠簸",
+      "availabilityBadgeEn": "⛔ Skip on Dec 26 · Risks 3 PM Final Tender + Bumpy 4×4",
+      "availabilityNoteZh": "⛔ 12月26日不推荐：11:00 AM 及之后出发的骑骆驼团全程需 4–4.5 小时，极易错过 15:00 末班接驳船！再加上往返牧场乘坐军用 4×4 Unimog 越野车土路颠簸剧烈，对 60 岁长辈腰膝非常不友好，强烈建议跳过本项目。",
+      "availabilityNoteEn": "⛔ Not Recommended on Dec 26: 11:00 AM+ departures run 4–4.5 hours and seriously risk missing the 3:00 PM final tender—PLUS the bumpy dirt-road 4×4 Unimog ride is rough for a 60-year-old senior. Strongly recommend skipping.",
+      "recommendedDay": "12月26日（不推荐，建议跳过）",
+      "recommendedDayEn": "Sat Dec 26 (Not Recommended — Skip)",
+      "titleZh": "沙漠海滩骑骆驼（12/26 建议跳过）",
+      "titleEn": "Outback & Beach Camel Safari (Skip Dec 26)",
+      "subtitleEn": "Cabo Adventures Outback & Camel Safari (Too Tight & Bumpy)",
       "emoji": "🐪",
-      "kidPitchZh": "在仙人掌沙漠和大海边骑上温顺的大骆驼咯噔咯噔散步，还会学着拍出香喷喷的墨西哥玉米饼，摸摸大骆驼毛茸茸的脖子跟它做好朋友！",
-      "kidPitchEn": "Clip-clop along a golden ocean beach on a gentle, fluffy camel beside tall desert cactuses, then press your own warm handmade Mexican tortillas for lunch!",
-      "summaryZh": "卡波非常有特色的陆地备选体验！由 Cabo Adventures 在太平洋沿岸的 Tierra Sagrada 生态牧场运营，包含沙漠生态徒步认识巨型仙人掌、乘坐越野卡车（Unimog）进入牧场、沿着绝美太平洋海滩温柔骑乘骆驼约 20 分钟，最后还能体验手工现做墨西哥玉米饼（Tortilla）和地道墨西哥午餐。",
-      "summaryEn": "A unique Baja outback optional adventure operated by Cabo Adventures at Tierra Sagrada ranch on the Pacific coast. Includes a guided cactus nature walk, an open-air Unimog 4×4 desert ride, a gentle 20-minute beach camel walk led by handlers, handmade tortilla-making, and a traditional Mexican buffet lunch.",
-      "kidNoteZh": "最低年龄限制为 5 岁，6 岁小女孩刚好达标！骆驼性格温顺、由专人牵行沿着平缓沙滩慢走，安全感满满；骑完还能自己动手压墨西哥薄饼吃，趣味性十足。",
-      "kidNoteEn": "Minimum age is 5+, so a 6-year-old qualifies smoothly! Friendly camels are guided slowly along flat sand, and kids love petting them and making fresh tortillas afterward.",
-      "seniorNoteZh": "⚠️ 长辈须知：往返牧场途中有一段约 15–20 分钟乘坐军用越野卡车（Unimog）穿越土路的颠簸路段，且上下骆驼需要抬腿跨坐。如果 60 岁长辈腰椎或膝盖怕颠簸，建议慎选本项目，优先选择观鲸、海豚或度假村一日通票。",
-      "seniorNoteEn": "⚠️ Senior Note: Getting to the ranch includes a bumpy ~15–20 min dirt-road Unimog 4×4 transfer, and mounting a camel requires stepping onto a saddle. Skip this if your 60-year-old has back or knee sensitivity—whale watching, dolphins, or Medano Beach are much gentler.",
+      "kidPitchZh": "虽然大海边毛茸茸的大骆驼很可爱，但坐大卡车去牧场路太颠啦，奶奶会不舒服，而且玩完回来可能会来不及赶上大邮轮的最后一班接驳小船，这次我们就不去啦！",
+      "kidPitchEn": "Fluffy beach camels sound fun, but the bouncy desert truck is too bumpy for Grandma—and coming back late might miss the last shuttle boat to our cruise ship, so let's skip this one!",
+      "summaryZh": "虽然 Cabo Adventures 的沙漠海滩骑骆驼名气很大（5岁起可参加，含沙滩骑骆驼和手作玉米饼），但针对我们 **12月26日（约 17:00 离港、15:00 末班接驳船）+ 60岁长辈同行** 的具体情况，本项目存在两大硬伤：① **11:00 AM+ 场次耗时 4–4.5 小时**，返程极易卡点甚至误船；② 往返 Tierra Sagrada 牧场需乘军用 Unimog 4×4 卡车穿越颠簸沙漠土路，对 60 岁长辈极不友好。仅保留信息供避坑参考，建议改选轻松安全的吹玻璃工坊 + 圣何塞小镇。",
+      "summaryEn": "While Cabo Adventures' beach camel safari (ages 5+, with tortilla making) looks tempting, it's a poor fit for our **Dec 26 sail-away (~5:00 PM, 3:00 PM final tender)** and **60-year-old senior**: (1) **11:00 AM+ departures take 4–4.5 hours**, putting you in real danger of missing the 3:00 PM final tender; and (2) the **bumpy 4×4 Unimog dirt-road transfer** is tough on senior backs and knees. Kept here as a caution reference—choose the Glass Factory + San José morning instead.",
+      "kidNoteZh": "虽然 6 岁满足 5 岁+ 年龄要求，但整趟行程含往返超 4 小时较晒较累，且 12/26 赶末班船风险过高。",
+      "kidNoteEn": "Although a 6-year-old meets the 5+ age rule, the 4–4.5 hr trip is long and carries too much missed-tender risk on departure day.",
+      "seniorNoteZh": "⛔ 强烈不建议 60 岁长辈参加：敞篷 Unimog 4×4 越野卡车在土路和干河床剧烈颠簸，且上下骆驼需要抬腿跨坐，腰椎、颈椎或膝盖敏感的长辈会非常不适。",
+      "seniorNoteEn": "⛔ Strongly discouraged for a 60-year-old senior: open-air 4×4 Unimog vehicles bounce hard across desert dirt trails, and mounting a camel strains knees and backs.",
       "highlightsZh": [
-        "5岁起可参加，6岁小朋友体验独一无二的“左手沙漠、右手大海”骑骆驼",
-        "附带仙人掌自然科普、手工压玉米饼与墨西哥自助午餐",
-        "适合体能不错的家庭作为卡波第 2–3 天备选冒险项目"
+        "⛔ 11:00 AM+ 班次耗时 4–4.5 小时，12/26 有错过 15:00 末班接驳船风险",
+        "⛔ 军用 4×4 Unimog 土路颠簸剧烈，不适合 60 岁长辈同行",
+        "已自动从“长辈轻松”筛选及“一键经典 5 日心愿单”中排除"
       ],
       "highlightsEn": [
-        "Ages 5+ welcome—memorable desert-meets-ocean camel walk along the beach",
-        "Includes cactus ecology walk, tortilla-making & authentic Mexican buffet",
-        "Fun optional adventure for active families (note bumpy Unimog desert ride)"
+        "⛔ 11:00 AM+ tours run 4–4.5 hrs—high risk of missing the 3:00 PM final tender",
+        "⛔ Bumpy 4×4 Unimog dirt-road transfer is hard on a 60-year-old senior",
+        "Excluded from Senior-Easy filter and Classic 5-Day Family Combo preset"
       ],
-      "duration": "约 4 – 4.5 小时（含码头往返接送）",
-      "durationEn": "~4 – 4.5 hours (with Marina transfers)",
-      "priceHint": "约 $119 – $145 / 人（含餐与往返交通）",
-      "priceHintEn": "~$119 – $145 / person (includes lunch & transfers)",
+      "duration": "约 4 – 4.5 小时（12/26 时间过紧！）",
+      "durationEn": "~4 – 4.5 hours (too tight for Dec 26 3 PM final tender!)",
+      "priceHint": "约 $119 – $145 / 人（不建议 12/26 预订）",
+      "priceHintEn": "~$119 – $145 / person (skip on Dec 26)",
       "effortLevel": 3,
       "kidRating": 5,
-      "seniorRating": 3,
+      "seniorRating": 2,
       "tags": [
-        "备选冒险",
-        "5岁以上可玩",
-        "含手作玉米饼",
-        "长辈注意颠簸"
+        "12/26不推荐",
+        "易误末班船",
+        "4x4颠簸",
+        "仅避坑参考"
       ],
       "tagsEn": [
-        "Optional Adventure",
-        "Ages 5+",
-        "Tortilla Making",
-        "Bumpy Ride Note"
+        "Skip Dec 26",
+        "Tender Risk",
+        "Bumpy 4×4",
+        "Avoid"
       ],
       "imageKey": "cabo-culture-camel",
       "links": [
         {
-          "label": "Cabo Adventures 沙漠骑骆驼官网",
-          "labelEn": "Cabo Adventures Outback & Camel Safari",
+          "label": "Cabo Adventures 沙漠骑骆驼官网（仅供参考）",
+          "labelEn": "Cabo Adventures Camel Safari (Info Only)",
           "url": "https://www.cabo-adventures.com/en/tour/outback-and-camel-safari",
           "source": "Cabo Adventures"
         },
         {
-          "label": "洛斯卡沃斯旅游局：骑骆驼官方介绍",
-          "labelEn": "Visit Los Cabos · Camel Ride Tours",
+          "label": "洛斯卡沃斯旅游局：骑骆驼介绍",
+          "labelEn": "Visit Los Cabos · Camel Ride Info",
           "url": "https://www.visitloscabos.travel/things-to-do/outdoor-adventures/camel-ride-tours/",
           "source": "Visit Los Cabos"
-        },
-        {
-          "label": "皇家加勒比 Cabo 官方岸上项目",
-          "labelEn": "Royal Caribbean Cabo Excursions",
-          "url": "https://www.royalcaribbean.com/shore-excursions/port/sjd/cabosanlucas-mexico/",
-          "source": "Royal Caribbean"
         }
       ]
     },
@@ -721,54 +939,59 @@ const TRIP_DATA = {
       "id": "ensenada-paipai-bufadora",
       "port": "ensenada",
       "isTopPick": true,
-      "recommendedDay": "12月28日 恩塞纳达首选",
-      "recommendedDayEn": "Dec 28 · Ensenada Top Pick",
+      "availabilityStatus": "verified",
+      "availabilityBadgeZh": "✅ 12/28 首选 · 推荐 8:30–9:00 AM 团（6岁+成人价）",
+      "availabilityBadgeEn": "✅ Dec 28 Top Pick · Book 8:30–9:00 AM (Ages 6+ Adult Rate)",
+      "availabilityNoteZh": "12月28日周一 8:00 AM – 4:00 PM 直接靠岸（同为 PST 无时差）；强烈推荐预订 **8:30–9:00 AM** 出发的 4 人私家包车或邮轮官方团，约 14:00 前稳稳回船。⚠️ 费用提示：PaiPai 动物园 **6 岁及以上按成人票价计费**，预算按 4 位成人计算。",
+      "availabilityNoteEn": "Docked Mon Dec 28, 8:00 AM – 4:00 PM (PST, no time change). Book an **8:30–9:00 AM** private 4-person van or official ship tour to return comfortably before 2:00 PM. ⚠️ Pricing note: **ages 6+ pay the adult rate** at PaiPai Park (budget for 4 adult tickets).",
+      "recommendedDay": "12月28日 周一 8:30–9:00 AM 首选",
+      "recommendedDayEn": "Mon Dec 28 · 8:30–9:00 AM Top Pick",
       "titleZh": "PaiPai 生态动物园 + 海蚀喷泉组合",
       "titleEn": "PaiPai Ecotourism Park + La Bufadora",
-      "subtitleEn": "PaiPai Ecotourism Park + La Bufadora (Top Pick)",
+      "subtitleEn": "PaiPai Conservation Center + La Bufadora Blowhole (Top Pick)",
       "emoji": "🐒",
-      "kidPitchZh": "今天要当小小动物饲养员啦！去 PaiPai 动物园近距离认识松鼠猴、小羊驼和毛茸茸的小浣熊，再去海边看大石头“打喷嚏”喷出十层楼高的彩虹水柱，买一根热乎乎的肉桂吉事果！",
-      "kidPitchEn": "Be a junior zookeeper today! Meet adorable squirrel monkeys and fluffy animals at PaiPai Park, watch the ocean cliff 'sneeze' a giant rainbow water spout at La Bufadora, and share warm cinnamon churros!",
-      "summaryZh": "恩塞纳达一家四口头号首选！将距离港口约 35–45 分钟车程的南部两条明星景点无缝串联：先逛口碑极佳的 PaiPai 生态保护动物园（PAIPAI Conservation Center），小朋友可体验近距离动物科普互动、喂食温和动物；再去北美著名的自然奇观海蚀喷泉（La Bufadora），看巨浪撞击海蚀洞冲出高达数十米的水柱，顺路逛逛喷泉入口热热闹闹的墨西哥手工艺集市，尝刚出锅的香脆吉事果（Churros）。强烈建议包一辆 4 人私家商务车（带“准时回船保障”）或直接预订皇家加勒比官方行程！",
-      "summaryEn": "Our #1 Ensenada pick for a family of four! Both highlights sit along the same scenic Punta Banda peninsula (~35–45 min south of the cruise pier). Spend the morning with hands-on animal encounters at PAIPAI Conservation Center, then visit North America's famous marine blowhole, La Bufadora, lined with colorful souvenir stalls and fresh hot churros. Strongly recommend booking a private 4-person van (with Back-to-Ship guarantee) or an official Royal Caribbean excursion.",
-      "kidNoteZh": "6岁女孩绝对会爱疯的组合！PaiPai 动物园可以近距离互动萌宠（部分特色互动票需提前选好套餐）；看海蚀喷泉时牵好小朋友，记得给相机和衣服做好防海雾水花准备。",
-      "kidNoteEn": "Pure magic for a 6-year-old! Pre-select your preferred animal interaction package at PaiPai Park, hold hands along the cliffside viewing rail at La Bufadora, and enjoy the sparkly sea mist.",
-      "seniorNoteZh": "强烈推荐 4 人私家包车（不要拼大巴赶集合），司机直接在恩塞纳达港口接送，想坐下歇脚或拍照都能自己定节奏！海蚀喷泉集市有小幅缓坡，12月底海边约 16–19°C 风较大，给长辈备好防风外套和围巾。",
-      "seniorNoteEn": "A private 4-person van is much nicer for a 60-year-old than a crowded tour bus—door-to-door pickup right outside the port with total flexibility to rest anytime. The market walkway to La Bufadora has a gentle incline and crisp 61–66°F ocean wind, so bring a warm jacket.",
+      "kidPitchZh": "今天要当小小动物饲养员啦！早早出发去 PaiPai 动物园认识松鼠猴、小羊驼和毛茸茸的小浣熊，再去海边看大石头“打喷嚏”喷出十层楼高的彩虹水柱，买一根热乎乎的肉桂吉事果！",
+      "kidPitchEn": "Be a junior zookeeper today! Head out early to meet adorable squirrel monkeys and fluffy animals at PaiPai Park, watch the ocean cliff 'sneeze' a giant rainbow water spout at La Bufadora, and share warm cinnamon churros!",
+      "summaryZh": "恩塞纳达一家四口头号首选！恩塞纳达直接靠岸无需等接驳船，强烈建议预订 **8:30–9:00 AM 出发**的 4 人私家包车（带“准时回船保障”）或皇家加勒比官方行程，串联顺路的南部两大明星景点：① 口碑极佳的 PaiPai 生态动物园（PAIPAI Conservation Center）近距离动物科普与互动（⚠️ **注意 6 岁及以上按成人价收费**）；② 北美自然奇观海蚀喷泉（La Bufadora）看巨浪冲天并逛入口集市吃现炸吉事果（Churros），下午 14:00 左右即可轻松回到邮轮码头！",
+      "summaryEn": "Our #1 Ensenada pick for a family of four! Since Ovation docks directly, book an **8:30–9:00 AM** private 4-person van (with Back-to-Ship guarantee) or official Royal Caribbean tour combining two scenic Punta Banda highlights (~35–45 min south): hands-on animal encounters at PAIPAI Conservation Center (**note: ages 6+ pay the adult ticket rate**) plus North America's famous marine blowhole, La Bufadora, with hot churros stalls—returning smoothly around 2:00 PM.",
+      "kidNoteZh": "6岁女孩会爱疯的组合！注意 PaiPai 动物园 **6岁及以上即按成人票计费**（可在官网提前挑好含互动的套票）；海蚀喷泉观景台牵好小朋友并防海雾水花。",
+      "kidNoteEn": "Pure joy for a 6-year-old! Just note **ages 6+ pay the adult rate** at PaiPai Park (pre-select your animal encounter tier online), and hold hands along the cliffside rail at La Bufadora.",
+      "seniorNoteZh": "预订 **8:30–9:00 AM 4人私家包车** 最舒适——港口门外直接上车、中途随时休息拍照、避开中午大巴团高峰！12 月底海边 16–19°C 风较大，给长辈穿防风外套和舒适运动鞋走集市缓坡。",
+      "seniorNoteEn": "An **8:30–9:00 AM private 4-person van** beats crowded buses hands-down—door-to-door pickup, flexible rest breaks, and cooler crowds before noon. Bring a warm windbreaker for the 61–66°F coastal breeze and gentle market slope.",
       "highlightsZh": [
-        "动物互动 + 世界级自然海蚀喷泉 + 墨西哥集市吉事果，老少皆宜",
-        "两个景点同在恩塞纳达南部 Punta Banda 方向，顺路不绕远",
-        "建议预订 4 人私家包车或邮轮官方团，14:30 前轻松回到码头不赶船"
+        "推荐 8:30–9:00 AM 出发，避开大巴高峰且 14:00 左右从容回船",
+        "⚠️ 预算贴士：PaiPai 动物园 6 岁及以上按成人价计费，提前按 4 成人核价",
+        "动物园互动 + 海蚀喷泉 + 现炸肉桂吉事果，同在南部顺路不绕远"
       ],
       "highlightsEn": [
-        "Hands-on wildlife encounters + dramatic ocean blowhole + warm churros market",
-        "Both stops share the same Punta Banda coastal route—easy half-day loop",
-        "Private 4-person van or official ship tour guarantees relaxed return before 2:30 PM"
+        "Book the 8:30–9:00 AM slot to beat tour buses and return smoothly by ~2:00 PM",
+        "⚠️ Budget note: PaiPai Park charges the **adult rate for ages 6+**",
+        "Wildlife encounters + dramatic ocean blowhole + hot churros on one easy loop"
       ],
-      "duration": "约 4.5 – 5.5 小时（8:30 出发，约 14:00 返回港口）",
-      "durationEn": "~4.5 – 5.5 hours (depart ~8:30 AM, return ~2:00 PM)",
-      "priceHint": "私家包车约 $160 – $260 / 车（4人平摊很划算）；动物园门票/互动套餐另计约 $25 – $65 / 人",
-      "priceHintEn": "Private van ~$160 – $260 total (split 4 ways); PaiPai park packages ~$25 – $65 / person",
+      "duration": "约 4.5 – 5.5 小时（8:30–9:00 AM 出发，约 14:00 回港）",
+      "durationEn": "~4.5 – 5.5 hrs (8:30–9:00 AM start, back ~2:00 PM)",
+      "priceHint": "私家包车约 $160 – $260 / 车；PaiPai 套票约 $25 – $65 / 人（6岁+按成人价）",
+      "priceHintEn": "Private van ~$160 – $260 total; PaiPai packages ~$25 – $65/person (ages 6+ = adult rate)",
       "effortLevel": 2,
       "kidRating": 5,
       "seniorRating": 4,
       "tags": [
         "恩塞纳达首选",
-        "小朋友超爱",
-        "建议4人包车",
-        "自然奇观"
+        "选8:30-9点场",
+        "6岁+成人价",
+        "建议4人包车"
       ],
       "tagsEn": [
         "Ensenada #1",
-        "Kid Favorite",
-        "Private Van Ideal",
-        "Natural Wonder"
+        "8:30–9 AM Slot",
+        "Ages 6+ Adult Rate",
+        "Private Van"
       ],
       "imageKey": "ensenada-paipai-bufadora",
       "links": [
         {
-          "label": "PaiPai 生态动物园官网与互动套票",
-          "labelEn": "PaiPai Park Official Packages",
+          "label": "PaiPai 生态动物园官网与套票（6岁+成人价）",
+          "labelEn": "PaiPai Park Official Packages (Ages 6+ Adult)",
           "url": "https://paipaipark.com/en/packages",
           "source": "PAIPAI Conservation Center"
         },
@@ -802,60 +1025,59 @@ const TRIP_DATA = {
       "id": "ensenada-valle-wineries",
       "port": "ensenada",
       "isTopPick": false,
-      "recommendedDay": "12月28日 恩塞纳达备选",
-      "recommendedDayEn": "Dec 28 · Ensenada Alternative",
-      "titleZh": "瓜达卢佩山谷酒庄轻松游",
-      "titleEn": "Valle de Guadalupe Family Wineries",
-      "subtitleEn": "Valle de Guadalupe Family-Friendly Wineries",
+      "availabilityStatus": "verified",
+      "availabilityBadgeZh": "✅ 周一开放：Adobe Guadalupe（10:00–16:30）",
+      "availabilityBadgeEn": "✅ Open Mon: Adobe Guadalupe (10 AM–4:30 PM)",
+      "availabilityNoteZh": "✅ 周一核实开放：**Adobe Guadalupe 酒庄与马场周一 10:00 AM – 4:30 PM 正常营业**！❌ 注意：网红餐厅 Finca Altozano 每周一歇业，已从本次周一行程链接中移除。",
+      "availabilityNoteEn": "✅ Verified Monday Hours: **Adobe Guadalupe Winery & Stables is OPEN Mon 10:00 AM – 4:30 PM**! ❌ Note: Finca Altozano is **closed Mondays** and has been removed from this Monday itinerary.",
+      "recommendedDay": "12月28日 周一备选（10:00 AM 后）",
+      "recommendedDayEn": "Mon Dec 28 · Alternative (10:00 AM+)",
+      "titleZh": "瓜达卢佩山谷酒庄轻松游（Adobe Guadalupe）",
+      "titleEn": "Valle de Guadalupe Winery (Adobe Guadalupe)",
+      "subtitleEn": "Adobe Guadalupe Winery & Horses — Verified Open Mondays",
       "emoji": "🍇",
-      "kidPitchZh": "我们去阳光照耀的葡萄山谷野餐吧！那里有超级大的草坪可以奔跑，有漂亮的小骏马在马厩里吃草，还有像大木桶一样的有趣屋子和香喷喷的烤面包！",
-      "kidPitchEn": "Let's picnic in a sunny vineyard valley! Run across big open lawns, wave hello to handsome Azteca horses in the stables, climb a giant wooden wine-barrel deck, and taste warm country bread!",
-      "summaryZh": "素有“墨西哥纳帕谷”美誉的瓜达卢佩山谷（Valle de Guadalupe）距恩塞纳达港口仅约 35–45 分钟车程，盛产墨西哥九成以上的精品葡萄酒！如果爸爸妈妈和长辈喜欢美食美酒、想避开景区人潮，可以精选亲子友好型酒庄：如名厨 Javier Plascencia 打造的露天葡萄园烤肉餐厅 Finca Altozano（大草坪、田园风景超惬意），或拥有西班牙庄园风情与阿兹特克骏马马场的 Adobe Guadalupe 酒庄，享受慢节奏 Farm-to-Table 田园午餐。",
-      "summaryEn": "Known as 'Mexico's Napa Valley,' Valle de Guadalupe sits just 35–45 minutes northeast of the Ensenada cruise port. Ideal for parents and seniors craving scenery and gourmet food: pick open-air, family-friendly estates like Chef Javier Plascencia's rustic vineyard grill Finca Altozano (wide outdoor grounds & giant barrel deck) or Adobe Guadalupe Winery & Estates (hacienda architecture and friendly Azteca horses).",
-      "kidNoteZh": "选择带开阔庭院和马场的酒庄（如 Adobe Guadalupe 可以看漂亮的骏马，Finca Altozano 有木质大酒桶观景台和开阔空地），小朋友既能亲近自然又不无聊；不过相比动物园，小朋友趣味度略低一筹。",
-      "kidNoteEn": "Open lawns at Finca Altozano and Azteca horses at Adobe Guadalupe keep a 6-year-old entertained outdoors, though animal-loving kids will usually prefer PaiPai Park.",
-      "seniorNoteZh": "60岁长辈会非常喜欢！山谷风景开阔宁静、空气清新，品一杯地道 Baja 红酒配农家新鲜烤菜，全程坐私家车点对点接送，走路很少、完全不累。注意 12月底山谷清晨偏凉，带件暖外套。",
-      "seniorNoteEn": "A top favorite for seniors! Peaceful rolling hills, crisp vineyard air, farm-to-table cuisine, and door-to-door private transport with minimal walking. Bring a cozy sweater for cool December valley breezes.",
+      "kidPitchZh": "我们去阳光照耀的葡萄山谷城堡庄园吧！那里有毛发亮晶晶的阿兹特克大骏马在马厩里吃草，还有开阔的花园庭院和香喷喷的酒庄餐车美食！",
+      "kidPitchEn": "Visit a sunny vineyard hacienda! Say hello to handsome Azteca horses in the stables, run around spacious sunny gardens, and enjoy tasty vineyard food-truck bites!",
+      "summaryZh": "“墨西哥纳帕谷”瓜达卢佩山谷（Valle de Guadalupe）距恩塞纳达码头仅 35–45 分钟车程。由于 12月28日是**周一**（不少名厨餐厅如 **Finca Altozano 周一休业**），经核实最值得全家前往的是 **周一 10:00 AM – 4:30 PM 正常开放的 Adobe Guadalupe 酒庄**！既有西班牙风情拱廊庄园、精品 Baja 葡萄酒品鉴，更有著名的阿兹特克骏马马场和庄园轻食餐车，非常适合爸爸妈妈和 60 岁长辈慢悠悠度假。",
+      "summaryEn": "Valle de Guadalupe ('Mexico's Napa Valley') sits just 35–45 minutes from the Ensenada cruise pier. Because Dec 28 falls on a **Monday** (**Finca Altozano is closed Mondays**), our verified Monday star is **Adobe Guadalupe Winery & Estates (open Mon 10:00 AM – 4:30 PM)**! Enjoy hacienda architecture, boutique Baja wine tastings, famous Azteca horse stables, and relaxed vineyard bites—perfect for parents and seniors.",
+      "kidNoteZh": "Adobe Guadalupe 庄园里可以看到温顺帅气的阿兹特克骏马并在庭院里自由活动，比纯喝酒的酒庄有趣很多；不过相比 PaiPai 动物园，6 岁小朋友还是更偏爱动物园。",
+      "kidNoteEn": "Meeting the Azteca horses and wandering Adobe Guadalupe's sunny hacienda courtyard keeps a 6-year-old happy, though animal-loving kids generally prefer PaiPai Park.",
+      "seniorNoteZh": "60岁长辈会超级喜欢！周一山谷格外静谧、风景开阔，私家车点对点直达几乎零步行，品一杯红酒晒暖阳太惬意。12 月底山谷清晨凉，备件暖外套，14:15 前出发回码头即可。",
+      "seniorNoteEn": "A dream day for seniors! Peaceful Monday vineyard views, minimal walking with private door-to-door transport, and wonderful wine & scenery. Bring a cozy sweater and head back to port by 2:15 PM.",
       "highlightsZh": [
-        "墨西哥最负盛名的美食美酒山谷，田园建筑与葡萄园风景绝美",
-        "Finca Altozano 露天乡野餐桌 + Adobe Guadalupe 庄园骏马，亲子皆友好",
-        "私家包车慢节奏 1–2 家酒庄即可，轻松保证 14:30 前回船"
+        "✅ 周一实测营业：Adobe Guadalupe（Mon 10:00 AM – 4:30 PM）",
+        "❌ 已排除周一休业的 Finca Altozano，绝不吃闭门羹",
+        "阿兹特克骏马马场 + 精品美酒 + 庭院慢游，距码头 35–45 分钟"
       ],
       "highlightsEn": [
-        "Mexico's premier wine & culinary valley just 35–45 min from the port",
-        "Open-air lawns at Finca Altozano & hacienda horses at Adobe Guadalupe",
-        "Unhurried private driver for 1–2 estates ensures an easy return by 2:30 PM"
+        "✅ Confirmed open Monday: Adobe Guadalupe (10:00 AM – 4:30 PM)",
+        "❌ Finca Altozano removed (closed Mondays—no wasted drive!)",
+        "Azteca horse stables, boutique wine & serene valley 35–45 min from port"
       ],
-      "duration": "约 4.5 – 5 小时（建议精选 1–2 家酒庄 + 午餐）",
-      "durationEn": "~4.5 – 5 hours (1–2 estates + leisurely lunch)",
-      "priceHint": "私家包车约 $180 – $280 / 车；品酒与田园午餐另计约 $30 – $65 / 人",
-      "priceHintEn": "Private driver ~$180 – $280 / van; tastings & lunch ~$30 – $65 / person",
+      "duration": "约 4 – 4.5 小时（9:30 出发，14:15 返程）",
+      "durationEn": "~4 – 4.5 hrs (depart ~9:30 AM, head back by 2:15 PM)",
+      "priceHint": "私家包车约 $180 – $260 / 车；品酒与轻食约 $25 – $55 / 人",
+      "priceHintEn": "Private driver ~$180 – $260 / van; tastings & bites ~$25 – $55 / person",
       "effortLevel": 1,
       "kidRating": 3,
       "seniorRating": 5,
       "tags": [
+        "周一营业核实",
         "长辈超爱",
-        "美食美酒",
-        "田园风光",
-        "慢节奏"
+        "庄园骏马",
+        "避开周一休业"
       ],
       "tagsEn": [
+        "Open Monday",
         "Senior Favorite",
-        "Wine & Dining",
-        "Scenic Valley",
-        "Slow Pace"
+        "Azteca Horses",
+        "No Mon Closures"
       ],
       "imageKey": "ensenada-valley-tacos",
       "links": [
         {
-          "label": "Finca Altozano 葡萄园烤肉餐厅官网",
-          "labelEn": "Finca Altozano Official Site",
-          "url": "https://fincaltozano.com/",
-          "source": "Finca Altozano"
-        },
-        {
-          "label": "Adobe Guadalupe 酒庄与马场官网",
-          "labelEn": "Adobe Guadalupe Winery & Horses",
+          "label": "Adobe Guadalupe 酒庄官网（周一 10:00–16:30）",
+          "labelEn": "Adobe Guadalupe Winery (Open Mon 10am–4:30pm)",
           "url": "https://adobeguadalupe.com/en/",
           "source": "Adobe Guadalupe"
         },
@@ -877,29 +1099,34 @@ const TRIP_DATA = {
       "id": "ensenada-downtown-ship",
       "port": "ensenada",
       "isTopPick": false,
-      "recommendedDay": "12月28日 上午逛吃 + 下午回船",
-      "recommendedDayEn": "Dec 28 · Morning Stroll + Early Ship Fun",
+      "availabilityStatus": "verified",
+      "availabilityBadgeZh": "✅ 周一营业核实：Tacos Fenix 8:00–20:30 · El Güero 10:00–18:00",
+      "availabilityBadgeEn": "✅ Mon Hours: Tacos Fenix 8am–8:30pm · El Güero 10am–6pm",
+      "availabilityNoteZh": "✅ 12/28 周一营业核实：Tacos Fenix（周一 8:00 AM – 8:30 PM）、Mariscos El Güero（周一 10:00 AM – 6:00 PM）均正常营业！ℹ️ 里维埃拉文化中心内的 Bar Andaluz 酒吧周一歇业，但历史白墙建筑外围与免费花园正常开放逛拍。",
+      "availabilityNoteEn": "✅ Verified Mon Dec 28 Hours: **Tacos Fenix (8:00 AM–8:30 PM)** and **Mariscos El Güero (10:00 AM–6:00 PM)** are OPEN! ℹ️ Note: **Bar Andaluz at Riviera del Pacífico is closed Mondays**, while the historic grounds & gardens remain open to stroll.",
+      "recommendedDay": "12月28日 周一上午逛吃 + 下午回船",
+      "recommendedDayEn": "Mon Dec 28 · Morning Tacos + Early Ship Fun",
       "titleZh": "港口老街逛吃 + 回船错峰玩爆赞礼号",
       "titleEn": "Downtown Fish Tacos + Riviera + Ovation Ship Fun",
-      "subtitleEn": "First Street Fish Tacos + Riviera del Pacífico + Ovation Ship Fun",
+      "subtitleEn": "Tacos Fenix + Mariscos El Güero + Riviera Gardens + North Star / SeaPlex",
       "emoji": "🌮",
       "kidPitchZh": "上午在海边逛逛白墙花园城堡、吃外酥里嫩的炸鱼小卷饼，中午早早跑回我们的大邮轮！趁大家还没回来，不用排队就能坐“北极星”大玻璃球飞上天空，再去玩碰碰车啦！",
-      "kidPitchEn": "Stroll a white arched garden palace and munch crispy fish tacos in the morning, then dash back to our big ship early—zoom up to the sky in the North Star glass pod and drive SeaPlex bumper cars with almost no line!",
-      "summaryZh": "高性价比、零舟车劳顿的聪明玩法！恩塞纳达是直接靠岸港，上午 9:30 不慌不忙走下邮轮，沿着海滨步道看看巨型国旗广场，去 1930 年建成的复古白墙拱廊地标“太平洋里维埃拉文化中心（Centro Cultural Riviera）”逛花园拍照；顺路打卡米其林指南推荐的传奇巴哈炸鱼塔可老店 Tacos Fenix（Tacos Mi Ranchito El Fenix）或码头附近人气海鲜餐车 Mariscos El Güero。中午 12:30–13:00 提前回船，趁大部分游客还在岸上，几乎零排队畅玩海洋赞礼号招牌的“北极星”高空玻璃舱（North Star）和 SeaPlex 室内碰碰车！",
-      "summaryEn": "A budget-friendly, zero-fatigue strategy! Since Ensenada is directly docked, stroll ashore around 9:30 AM to admire the whitewashed 1930s gardens of Riviera del Pacífico Cultural Center and taste iconic Baja fish tacos at Michelin-recognized Tacos Fenix (Tacos Mi Ranchito El Fenix) or harbor seafood cart Mariscos El Güero. Return onboard by 12:30–1:00 PM while crowds are still ashore to enjoy Ovation's signature North Star glass capsule and SeaPlex bumper cars with super short lines!",
-      "kidNoteZh": "上午吃不辣的酥脆炸鱼塔可（告诉老板不放辣酱），下午回到温暖的船上，6岁女孩在 SeaPlex 室内馆玩碰碰车、坐北极星俯瞰整艘大邮轮和海岸线，体验值直接拉满！（提示：SeaPlex 碰碰车和北极星有身高要求，上船前在 Royal App 核对当日场次并提前预约免费港口时段。）",
-      "kidNoteEn": "Order mild crispy fish tacos (no salsa) for lunch, then enjoy warm indoor fun onboard! Check height requirements and reserve complimentary port-day North Star & SeaPlex bumper car sessions early in the Royal Caribbean App.",
-      "seniorNoteZh": "全程最省力零晕车！港口出来可花几美金坐接驳小巴或出租车 5 分钟直达第一街与文化中心，路面平坦开阔；中午早早回船吃熟悉温暖的邮轮自助餐/正餐，下午还能在全景落地窗 Two70 休息看海。",
-      "seniorNoteEn": "Zero long bus rides and effortless pacing! Take a quick 5-minute port shuttle or taxi straight to First Street and Riviera's flat garden courtyards, then enjoy a cozy onboard lunch and panoramic ocean lounging at Two70.",
+      "kidPitchEn": "Stroll a sunny white arched garden palace and munch crispy fish tacos in the morning, then dash back to our big ship early—zoom up to the sky in the North Star glass pod and drive SeaPlex bumper cars with almost no line!",
+      "summaryZh": "高性价比、零舟车劳顿的周一聪明玩法！上午 9:30 从码头轻松步出，先逛 1930 年代白墙拱廊地标“太平洋里维埃拉文化中心（Centro Cultural Riviera）”的免费历史花园（ℹ️ 内部 **Bar Andaluz 酒吧周一休业**，但历史建筑与花园照常开放拍照）；接着直奔周一正常营业的两大传奇美味：**Tacos Fenix 炸鱼塔可（周一 8:00 AM – 8:30 PM，米其林指南推荐）**和 **Mariscos El Güero 海鲜餐车（周一 10:00 AM – 6:00 PM）**。中午 12:30–13:00 提前回船，趁游客还在岸上，免排队畅玩北极星（North Star）和 SeaPlex 室内碰碰车！",
+      "summaryEn": "A budget-friendly, zero-fatigue Monday plan! Walk off the ship around 9:30 AM to admire the sunlit 1930s arches and open gardens of Riviera del Pacífico (**Bar Andaluz is closed Mondays**, while the historic grounds & gardens stay open). Then feast at two verified Monday-open legends: Michelin-selected **Tacos Fenix (open Mon 8:00 AM–8:30 PM)** and **Mariscos El Güero (open Mon 10:00 AM–6:00 PM)**. Head back onboard by 12:30–1:00 PM to ride Ovation's North Star glass capsule and SeaPlex bumper cars with super short port-day lines!",
+      "kidNoteZh": "上午吃不辣的酥脆炸鱼塔可（告诉老板不放辣酱），下午回到温暖的船上，6岁女孩在 SeaPlex 室内馆玩碰碰车、坐北极星俯瞰海岸线！（提醒：在 Royal App 核对身高要求并提前预约免费港口时段。）",
+      "kidNoteEn": "Order mild crispy fish tacos (no salsa) for lunch, then enjoy warm indoor fun onboard! Check height rules and reserve complimentary port-day North Star & SeaPlex bumper car slots in the Royal Caribbean App.",
+      "seniorNoteZh": "全程最省力零晕车！港口出来花几美金乘接驳小巴或出租车 5 分钟直达第一街与里维埃拉平坦花园；中午早回船吃热乎邮轮餐，下午在全景落地窗 Two70 休息看海超舒心。",
+      "seniorNoteEn": "Zero long rides and super gentle pacing! Take a 5-minute port shuttle or taxi straight to First Street and Riviera's flat gardens, then enjoy a cozy onboard lunch and panoramic ocean lounging at Two70.",
       "highlightsZh": [
-        "打卡米其林推荐传奇炸鱼塔可 Tacos Fenix 与海鲜老字号 Mariscos El Güero",
-        "免费漫步 1930 年代好莱坞风情白墙花园地标 Riviera del Pacífico",
-        "黄金“错峰秘籍”：下午提前回船免排队玩北极星 & SeaPlex 碰碰车"
+        "✅ 周一实测营业：Tacos Fenix（8:00–20:30）& Mariscos El Güero（10:00–18:00）",
+        "免费逛拍里维埃拉历史花园（注：馆内 Bar Andaluz 周一休业）",
+        "黄金错峰秘籍：中午提前回船免排队玩北极星 & SeaPlex 碰碰车"
       ],
       "highlightsEn": [
-        "Michelin-selected Baja fish tacos at Tacos Fenix & fresh seafood at Mariscos El Güero",
-        "Free stroll through historic 1930s Riviera del Pacífico white arches & gardens",
-        "Smart port-day hack: return early for short lines on North Star & SeaPlex bumper cars"
+        "✅ Verified Monday hours: Tacos Fenix (8am–8:30pm) & Mariscos El Güero (10am–6pm)",
+        "Riviera del Pacífico historic gardens open free (Bar Andaluz closed Mondays)",
+        "Smart port-day hack: return early for short lines on North Star & bumper cars"
       ],
       "duration": "岸上逛吃 2.5 – 3 小时 + 下午回船错峰玩 2 – 3 小时",
       "durationEn": "2.5 – 3 hrs downtown + 2 – 3 hrs short-line ship fun",
@@ -909,22 +1136,22 @@ const TRIP_DATA = {
       "kidRating": 5,
       "seniorRating": 5,
       "tags": [
-        "超省力",
-        "米其林街头美食",
+        "周一营业核实",
+        "米其林塔可",
         "错峰玩邮轮",
-        "高性价比"
+        "超省力"
       ],
       "tagsEn": [
-        "Zero Rush",
+        "Open Monday",
         "Michelin Tacos",
         "Short Ship Lines",
-        "Great Value"
+        "Zero Rush"
       ],
       "imageKey": "ensenada-valley-tacos",
       "links": [
         {
-          "label": "Tacos Fenix 传奇炸鱼塔可官网",
-          "labelEn": "Tacos Fenix Official Site",
+          "label": "Tacos Fenix 官网（周一 8:00–20:30）",
+          "labelEn": "Tacos Fenix (Open Mon 8:00 AM–8:30 PM)",
           "url": "https://tacosfenix.com/",
           "source": "Tacos Fenix"
         },
@@ -935,14 +1162,14 @@ const TRIP_DATA = {
           "source": "MICHELIN Guide"
         },
         {
-          "label": "Mariscos El Güero 海鲜餐车地图位置",
-          "labelEn": "Mariscos El Güero (Google Maps)",
+          "label": "Mariscos El Güero 地图（周一 10:00–18:00）",
+          "labelEn": "Mariscos El Güero Map (Open Mon 10am–6pm)",
           "url": "https://www.google.com/maps/search/?api=1&query=Mariscos+El+Guero+Ensenada+Mexico",
           "source": "Google Maps"
         },
         {
-          "label": "太平洋里维埃拉文化中心官网",
-          "labelEn": "Riviera del Pacífico Cultural Center",
+          "label": "里维埃拉文化中心官网（花园开放，酒吧周一休）",
+          "labelEn": "Riviera Cultural Center (Grounds Open; Bar Closed Mon)",
           "url": "https://rivieradeensenada.com.mx/",
           "source": "Centro Cultural Riviera"
         },
@@ -962,14 +1189,34 @@ const IMAGES_DATA = {
     "path": "./images/hero-cruise.jpg",
     "filename": "hero-cruise.jpg",
     "alt": "温暖童话绘本风插画：挂着节日彩旗与金色星星的白色大邮轮航行在墨西哥晴朗碧蓝的海面上，可爱的座头鲸和微笑的海豚跃出水面，远方是卡波金色情人拱门岩石、棕榈树海滩和微笑的暖阳。",
+    "altEn": "Warm storybook watercolor illustration of a cheerful white cruise ship decorated with festive bunting and golden stars sailing across sunny turquoise waters, greeted by a breaching humpback whale and smiling dolphin with Cabo's golden El Arco rock arch, palm trees, and a smiling sun.",
     "width": 1344,
     "height": 756,
     "aspectRatio": "16/9"
+  },
+  "catalina-undersea-boat": {
+    "path": "./images/catalina-undersea-boat.jpg",
+    "filename": "catalina-undersea-boat.jpg",
+    "alt": "童话水彩绘本插画：一艘明黄色的半潜式海底探险船正平稳航行在卡塔利娜岛阿瓦隆湾清澈碧蓝的海面上，远方是标志性的圆形卡塔利娜会堂建筑；船底透明观景舱里，6岁小女孩、爸爸妈妈和笑眯眯的奶奶惊喜地指着窗外海藻林间游弋的鲜亮橙色加里波第鱼与小海星。",
+    "altEn": "Warm storybook watercolor cross-section illustration of a yellow semi-submersible undersea expedition boat gliding across Avalon Bay on Catalina Island with the iconic round Catalina Casino rotunda behind; inside the underwater viewing cabin, a 6-year-old girl, her parents, and smiling grandma point excitedly at bright orange Garibaldi fish and starfish swimming through a glowing turquoise kelp forest.",
+    "width": 1152,
+    "height": 864,
+    "aspectRatio": "4/3"
+  },
+  "catalina-golfcart-avalon": {
+    "path": "./images/catalina-golfcart-avalon.jpg",
+    "filename": "catalina-golfcart-avalon.jpg",
+    "alt": "温暖水彩绘本插画：卡塔利娜岛阿瓦隆海滨观景大道上停着一辆可爱的薄荷绿电动高尔夫球车，戴草帽、手拿粉色冰淇淋的6岁小女孩和爸爸妈妈、笑眯眯的奶奶在石栏杆前温馨合影，身后是点缀着白帆的碧蓝港湾、棕榈树海滨步道和色彩缤纷的山坡红顶小屋。",
+    "altEn": "Warm storybook watercolor illustration of a pastel-mint electric golf cart parked along Avalon's palm-lined coastal overlook balustrade on Catalina Island, where a smiling 6-year-old girl in a sun hat holding a pink ice cream cone poses warmly with her parents and silver-haired grandma overlooking turquoise harbor sailboats and terracotta hillside cottages.",
+    "width": 1152,
+    "height": 864,
+    "aspectRatio": "4/3"
   },
   "cabo-whales-arch": {
     "path": "./images/cabo-whales-arch.jpg",
     "filename": "cabo-whales-arch.jpg",
     "alt": "童话水彩插画：巨大的座头鲸在卡波金色情人拱门（El Arco）旁欢快跃出碧蓝海面溅起闪亮水花，宽敞平稳的白色双体帆船上，6岁小女孩、爸爸妈妈和笑眯眯的长辈一起挥手欢呼。",
+    "altEn": "Playful storybook watercolor illustration of a breaching humpback whale splashing beside Cabo San Lucas's golden El Arco rock arch while a 6-year-old girl, her parents, and smiling grandmother wave happily from a stable white catamaran.",
     "width": 1152,
     "height": 864,
     "aspectRatio": "4/3"
@@ -978,6 +1225,7 @@ const IMAGES_DATA = {
     "path": "./images/cabo-glass-boat.jpg",
     "filename": "cabo-glass-boat.jpg",
     "alt": "绘本水彩插画：一艘色彩缤纷的玻璃底观光船漂浮在清澈见底的碧蓝海水上，身穿救生衣的一家人惊喜地俯身观看船底游弋的黄色、橙色和蓝色热带鱼，远处金色礁石上躺着悠闲晒太阳的可爱海狮。",
+    "altEn": "Joyful storybook watercolor illustration of a colorful glass-bottom boat floating on crystal-clear turquoise water as a family in life vests peers down at bright yellow, orange, and blue tropical fish, with cute sea lions sunbathing on golden rocks nearby.",
     "width": 1152,
     "height": 864,
     "aspectRatio": "4/3"
@@ -986,6 +1234,7 @@ const IMAGES_DATA = {
     "path": "./images/cabo-dolphin.jpg",
     "filename": "cabo-dolphin.jpg",
     "alt": "温馨水彩绘本插画：身穿粉色救生衣的6岁小女孩开心站在清澈的浅水木平台上，轻轻抚摸一只友好微笑的海豚，奶奶、妈妈和拿着相机的爸爸在旁边的茅草遮阳木露台上笑着加油合影。",
+    "altEn": "Heartwarming storybook watercolor illustration of a 6-year-old girl in a pink life vest standing on a shallow wooden platform gently petting a smiling dolphin in turquoise lagoon water while her grandma, mom, and dad with a camera cheer from a shaded thatched wooden deck.",
     "width": 1152,
     "height": 864,
     "aspectRatio": "4/3"
@@ -994,6 +1243,7 @@ const IMAGES_DATA = {
     "path": "./images/cabo-beach-resort.jpg",
     "filename": "cabo-beach-resort.jpg",
     "alt": "明快童话绘本插画：阳光明媚的梅达诺海滩与碧蓝度假村泳池旁，6岁小女孩拿着粉色小桶和铲子专心堆城堡，奶奶和爸爸妈妈在条纹遮阳伞下的沙滩躺椅上端着热带果汁惬意休息，远眺情人拱门海岸。",
+    "altEn": "Bright storybook watercolor illustration of sunny Medano Beach and a sparkling resort pool, where a 6-year-old girl builds a sandcastle with a pink bucket while her grandma and parents relax on shaded beach loungers with tropical drinks overlooking El Arco.",
     "width": 1152,
     "height": 864,
     "aspectRatio": "4/3"
@@ -1002,6 +1252,7 @@ const IMAGES_DATA = {
     "path": "./images/cabo-culture-camel.jpg",
     "filename": "cabo-culture-camel.jpg",
     "alt": "墨西哥风情水彩绘本插画：挂满五彩镂空剪纸彩旗（Papel Picado）的暖陶色艺术小镇街角，木桌上摆着晶莹剔透的手工吹制彩色玻璃小鱼，一旁金色海岸边走着一只披着绚丽花毯、微笑漫步的可爱骆驼。",
+    "altEn": "Charming Mexican storybook watercolor scene featuring terracotta colonial arches strung with colorful papel picado flags, a glowing hand-blown rainbow glass fish on a woven table runner, and a friendly smiling camel strolling gently along a golden palm-lined beach.",
     "width": 1152,
     "height": 864,
     "aspectRatio": "4/3"
@@ -1010,6 +1261,7 @@ const IMAGES_DATA = {
     "path": "./images/ensenada-paipai-bufadora.jpg",
     "filename": "ensenada-paipai-bufadora.jpg",
     "alt": "恩塞纳达海岸童话水彩插画：左侧翠绿的生态动物园草地上，戴草帽的6岁小女孩正温柔喂食枝头的可爱松鼠猴，身旁还有毛茸茸的小白兔与摆着金黄吉拿棒的野餐篮；右侧金色海崖边，著名的拉布法多拉海蚀喷泉喷出壮观水柱并折射出绚丽彩虹。",
+    "altEn": "Playful Ensenada storybook watercolor scene combining a sunny ecotourism park where a 6-year-old girl feeds a cute squirrel monkey beside a fluffy bunny and a basket of golden churros with dramatic coastal cliffs where La Bufadora ocean blowhole sprays a shimmering rainbow mist.",
     "width": 1152,
     "height": 864,
     "aspectRatio": "4/3"
@@ -1018,6 +1270,7 @@ const IMAGES_DATA = {
     "path": "./images/ensenada-valley-tacos.jpg",
     "filename": "ensenada-valley-tacos.jpg",
     "alt": "温暖绘本水彩插画：恩塞纳达阳光海滨步道的粉彩条纹小木摊上摆满美味的墨西哥炸鱼塔可、青柠和金黄吉拿棒，旁边是盛开三角梅的白色拱廊历史文化中心喷泉庭院，远方连绵着绿意盎然的瓜达卢佩山谷葡萄园山丘。",
+    "altEn": "Cozy storybook watercolor illustration of an Ensenada seaside fish taco and golden churros stand beside the white arched courtyard fountain of Riviera del Pacífico, framed by sailboats on blue water and lush green rolling vineyard hills of Valle de Guadalupe.",
     "width": 1152,
     "height": 864,
     "aspectRatio": "4/3"
@@ -1025,7 +1278,8 @@ const IMAGES_DATA = {
 };
 
 /* ==========================================================================
-   海洋赞礼号 · 墨西哥圣诞奇幻大冒险 (Ovation of the Seas Mexico Guide)
+   海洋赞礼号 · 卡塔利娜 & 墨西哥圣诞奇幻大冒险
+   Ovation of the Seas Catalina & Mexico Holiday Guide
    Offline-safe & file:// compatible interactive bilingual app.
    Modern Web Guidance: native <dialog> top-layer exit fallback, light-dismiss
    fallback, polite live announcer, accessible toggles, and zero runtime fetch.
@@ -1036,26 +1290,19 @@ const IMAGES_DATA = {
 
   const STORAGE_WISHLIST_KEY = 'ovation_mexico_wishlist_v1';
   const STORAGE_LANG_KEY = 'ovation_mexico_lang_v1';
-  const CLASSIC_COMBO_IDS = [
-    'cabo-glass-boat',
-    'cabo-whale-watching',
-    'cabo-dolphin-encounter',
-    'cabo-glass-factory-sjc',
-    'ensenada-paipai-bufadora',
-  ];
+  const CLASSIC_COMBO_IDS = Array.isArray(TRIP_DATA.trip.classicComboIds)
+    ? TRIP_DATA.trip.classicComboIds
+    : [
+        'catalina-undersea-boat',
+        'catalina-golfcart-avalon',
+        'cabo-glass-boat',
+        'cabo-whale-watching',
+        'cabo-medano-resort-daypass',
+        'cabo-glass-factory-sjc',
+        'ensenada-paipai-bufadora',
+      ];
 
-  const IMAGE_ALT_EN = {
-    'hero-cruise': 'Storybook watercolor illustration of a friendly white cruise ship sailing into sunny turquoise Mexican waters with a breaching humpback whale, smiling dolphin, golden rock arch, and festive Christmas stars.',
-    'cabo-whales-arch': 'Storybook watercolor illustration of a humpback whale breaching beside golden El Arco while a 6-year-old girl, parents, and grandma wave joyfully from a steady white catamaran.',
-    'cabo-glass-boat': 'Children\'s picture-book illustration of a colorful glass-bottom boat on crystal-clear turquoise water revealing bright yellow and orange reef fish underneath, with sea lions sunbathing on golden rocks.',
-    'cabo-dolphin': 'Heartwarming gouache illustration of a happy 6-year-old girl in a pink life vest gently petting a smiling dolphin at a shallow turquoise lagoon platform while grandma and parents cheer from a shaded deck.',
-    'cabo-beach-resort': 'Bright storybook illustration of calm Medano Beach and a sparkling resort pool where a 6-year-old builds a sandcastle while grandma relaxes on a shaded lounger with tropical juice.',
-    'cabo-culture-camel': 'Festive Mexican watercolor scene with colorful papel picado paper flags over a terracotta plaza, a sparkling blue glass-blown fish souvenir, and a friendly smiling camel strolling along the golden beach.',
-    'ensenada-paipai-bufadora': 'Sunny coastal storybook scene showing a 6-year-old feeding a cute squirrel monkey beside fluffy animals and a churros basket at PaiPai Park, next to La Bufadora blowhole spraying a rainbow mist.',
-    'ensenada-valley-tacos': 'Warm storybook seaside scene featuring a colorful Baja fish taco and churros stand, the white arched Riviera del Pacífico garden courtyard, and rolling green Valle de Guadalupe vineyard hills.',
-  };
-
-  const OFFICIAL_ICONS = ['🚢', '🎢', '🧭', '🐳', '🦭', '🏖️'];
+  const OFFICIAL_ICONS = ['🚢', '🎢', '🧭', '🏝️', '🐳', '🦭', '🏖️', '☀️'];
 
   const state = {
     filter: 'all',
@@ -1123,29 +1370,65 @@ const IMAGES_DATA = {
       .replaceAll("'", '&#39;');
   }
 
+  // XSS-safe inline emphasis converter for **bold** markers in curated copy
+  function formatText(str) {
+    return esc(str).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  }
+
+  function stripMarkdownBold(str) {
+    return String(str ?? '').replace(/\*\*(.+?)\*\*/g, '$1');
+  }
+
   function biBlock(zh, en, divider = false) {
     const cls = divider ? 'bilingual-block bilingual-block--divider' : 'bilingual-block';
-    return `<span class="${cls}"><span class="t-zh">${esc(zh)}</span><span class="t-en" lang="en">${esc(en)}</span></span>`;
+    return `<span class="${cls}"><span class="t-zh">${formatText(zh)}</span><span class="t-en" lang="en">${formatText(en)}</span></span>`;
   }
 
   function biInline(zh, en, sep = ' · ') {
-    return `<span class="bilingual-inline"><span class="t-zh">${esc(zh)}</span><span class="t-sep" aria-hidden="true">${esc(sep)}</span><span class="t-en" lang="en">${esc(en)}</span></span>`;
+    return `<span class="bilingual-inline"><span class="t-zh">${formatText(zh)}</span><span class="t-sep" aria-hidden="true">${esc(sep)}</span><span class="t-en" lang="en">${formatText(en)}</span></span>`;
   }
 
   function biStack(zh, en) {
-    return `<span class="bilingual-stack-compact"><span class="t-zh">${esc(zh)}</span><span class="t-en" lang="en">${esc(en)}</span></span>`;
+    return `<span class="bilingual-stack-compact"><span class="t-zh">${formatText(zh)}</span><span class="t-en" lang="en">${formatText(en)}</span></span>`;
   }
 
   function getImageInfo(imageKey) {
     const info = IMAGES_DATA[imageKey] || IMAGES_DATA['hero-cruise'];
-    const altEn = IMAGE_ALT_EN[imageKey] || '';
-    const combinedAlt = altEn ? `${info.alt} ${altEn}` : info.alt;
+    const combinedAlt = info.altEn ? `${info.alt} ${info.altEn}` : info.alt;
     return {
       src: info.path,
       width: info.width || 1152,
       height: info.height || 864,
       alt: combinedAlt,
     };
+  }
+
+  function getPortBadgeHtml(portId) {
+    if (portId === 'catalina') {
+      return { cls: 'sticker--catalina', html: biInline('🏝️ 卡塔利娜', 'Catalina', ' ') };
+    }
+    if (portId === 'cabo') {
+      return { cls: 'sticker--cabo', html: biInline('🐳 卡波', 'Cabo', ' ') };
+    }
+    return { cls: 'sticker--ensenada', html: biInline('🦭 恩塞纳达', 'Ensenada', ' ') };
+  }
+
+  function renderAvailabilityBanner(act) {
+    if (!act.availabilityNoteZh && !act.availabilityNoteEn) return '';
+    const status = act.availabilityStatus || 'verified';
+    let modCls = '';
+    if (status === 'caution') modCls = ' availability-banner--caution';
+    if (status === 'avoid' || act.notRecommended) modCls = ' availability-banner--avoid';
+
+    const headZh = act.availabilityBadgeZh || '✅ 实时余位与时间核查';
+    const headEn = act.availabilityBadgeEn || '✅ Live Availability Verified';
+
+    return `
+      <div class="availability-banner${modCls}">
+        <div class="availability-banner-head">${biBlock(headZh, headEn)}</div>
+        <p>${biBlock(act.availabilityNoteZh || '', act.availabilityNoteEn || '', true)}</p>
+      </div>
+    `;
   }
 
   function renderStarMeter(score) {
@@ -1163,34 +1446,39 @@ const IMAGES_DATA = {
   function getEffortLabels(level) {
     if (level <= 1) return { zh: '轻松省力', en: 'Easy & Relaxed' };
     if (level === 2) return { zh: '适中舒适', en: 'Moderate Pace' };
-    return { zh: '体力稍高（注意颠簸）', en: 'Active (Bumpy Note)' };
+    return { zh: '体力较高（路途颠簸）', en: 'Active (Bumpy 4×4)' };
   }
 
   function getDaySortRank(activity) {
     const day = activity.recommendedDay || '';
-    if (day.includes('12月24日')) return 1;
-    if (day.includes('12月25日') && day.includes('上午')) return 2;
-    if (day.includes('12月25日') && day.includes('全天')) return 3;
-    if (day.includes('12月25日') && day.includes('下午')) return 4;
+    if (day.includes('12月22日') && day.includes('上午')) return 0;
+    if (day.includes('12月22日')) return 1;
+    if (day.includes('12月24日')) return 2;
+    if (day.includes('12月25日') && activity.id === 'cabo-whale-watching') return 3;
+    if (day.includes('12月25日') && activity.id === 'cabo-medano-resort-daypass') return 4;
     if (day.includes('12月25日')) return 5;
-    if (day.includes('12月26日')) return 6;
-    if (day.includes('12月28日') && day.includes('首选')) return 7;
-    if (day.includes('12月28日')) return 8;
-    return 9;
+    if (day.includes('12月26日') && !activity.notRecommended) return 6;
+    if (day.includes('12月26日')) return 7;
+    if (day.includes('12月28日') && day.includes('首选')) return 8;
+    if (day.includes('12月28日')) return 9;
+    return 10;
   }
 
   function getDayGroupMeta(activity) {
     const day = activity.recommendedDay || '';
+    if (day.includes('12月22日')) {
+      return { key: 'dec22', zh: '🏝️ 12月22日 · 周二（卡塔利娜岛）', en: 'Tue Dec 22 · Catalina Island' };
+    }
     if (day.includes('12月24日')) {
-      return { key: 'dec24', zh: '📅 12月24日 · 平安夜下午（卡波）', en: 'Dec 24 · Christmas Eve PM (Cabo)' };
+      return { key: 'dec24', zh: '📅 12月24日 · 平安夜下午（卡波）', en: 'Thu Dec 24 · Christmas Eve PM (Cabo)' };
     }
     if (day.includes('12月25日')) {
-      return { key: 'dec25', zh: '🎄 12月25日 · 圣诞节（卡波）', en: 'Dec 25 · Christmas Day (Cabo)' };
+      return { key: 'dec25', zh: '🎄 12月25日 · 圣诞节（卡波）', en: 'Fri Dec 25 · Christmas Day (Cabo)' };
     }
     if (day.includes('12月26日')) {
-      return { key: 'dec26', zh: '🎨 12月26日 · 周六上午（卡波）', en: 'Dec 26 · Saturday AM (Cabo)' };
+      return { key: 'dec26', zh: '🎨 12月26日 · 周六上午（卡波）', en: 'Sat Dec 26 · Saturday AM (Cabo)' };
     }
-    return { key: 'dec28', zh: '🦭 12月28日 · 周一全天（恩塞纳达）', en: 'Dec 28 · Monday (Ensenada)' };
+    return { key: 'dec28', zh: '🦭 12月28日 · 周一（恩塞纳达）', en: 'Mon Dec 28 · Ensenada' };
   }
 
   function announce(message) {
@@ -1245,7 +1533,7 @@ const IMAGES_DATA = {
   }
 
   /* ------------------------------------------------------------------------
-     Hero Sub-Sections: Family Cast, 7-Stop Route Timeline & Ports Overview
+     Hero Sub-Sections: Family Cast, 7-Stop Route Timeline & 3 Ports Overview
      ------------------------------------------------------------------------ */
   function renderFamilyCast() {
     const container = document.getElementById('family-cast');
@@ -1272,14 +1560,28 @@ const IMAGES_DATA = {
     if (!container) return;
     container.innerHTML = TRIP_DATA.trip.routeTimeline
       .map((stop) => {
+        const isCatalina = stop.port.includes('卡塔利娜');
         const isCabo = stop.port.includes('卡波');
         const isEnsenada = stop.port.includes('恩塞纳达');
 
-        if (isCabo || isEnsenada) {
-          const targetPort = isCabo ? 'cabo' : 'ensenada';
-          const highlightCls = isCabo ? 'route-stop--highlight-cabo' : 'route-stop--highlight-ensenada';
-          const ctaZh = isCabo ? '点击查看卡波6项 →' : '点击查看恩塞纳达3项 →';
-          const ctaEn = isCabo ? 'View 6 Cabo picks →' : 'View 3 Ensenada picks →';
+        if (isCatalina || isCabo || isEnsenada) {
+          let targetPort = 'ensenada';
+          let highlightCls = 'route-stop--highlight-ensenada';
+          let ctaZh = '查看恩塞纳达3项 →';
+          let ctaEn = '3 Ensenada picks →';
+
+          if (isCatalina) {
+            targetPort = 'catalina';
+            highlightCls = 'route-stop--highlight-catalina';
+            ctaZh = '查看卡塔利娜2项 →';
+            ctaEn = '2 Catalina picks →';
+          } else if (isCabo) {
+            targetPort = 'cabo';
+            highlightCls = 'route-stop--highlight-cabo';
+            ctaZh = '查看卡波6项 →';
+            ctaEn = '6 Cabo picks →';
+          }
+
           return `
             <button type="button" class="route-stop ${highlightCls}" data-jump-port="${targetPort}">
               <span class="route-date">${biInline(stop.date, stop.dateEn, ' · ')}</span>
@@ -1304,8 +1606,22 @@ const IMAGES_DATA = {
     if (!container) return;
     container.innerHTML = TRIP_DATA.trip.ports
       .map((port) => {
-        const isEnsenada = port.id === 'ensenada';
-        const cls = isEnsenada ? 'port-postcard port-postcard--ensenada' : 'port-postcard';
+        let cls = 'port-postcard';
+        if (port.id === 'catalina') cls = 'port-postcard port-postcard--catalina';
+        if (port.id === 'ensenada') cls = 'port-postcard port-postcard--ensenada';
+
+        const tzAlertHtml = port.id === 'cabo'
+          ? `
+            <div class="port-tz-callout">
+              <span aria-hidden="true">⏰</span>
+              ${biBlock(
+                '重要时差：卡波当地时间（MST）比船上时间（PST）快 1 小时！',
+                'Time Zone Alert: Cabo (MST) is 1 hour AHEAD of Ship Time (PST)!'
+              )}
+            </div>
+          `
+          : '';
+
         return `
           <article class="${cls}">
             <div class="port-postcard-head">
@@ -1318,6 +1634,7 @@ const IMAGES_DATA = {
                 ${biInline(port.weatherTempZh, port.weatherTempEn, ' / ')}
               </span>
             </div>
+            ${tzAlertHtml}
             <p>${biBlock(port.datesZh, port.datesEn)}</p>
             <p>${biBlock(port.dockNoteZh, port.dockNoteEn)}</p>
             <p>${biBlock(port.vibeZh, port.vibeEn)}</p>
@@ -1328,19 +1645,21 @@ const IMAGES_DATA = {
   }
 
   /* ------------------------------------------------------------------------
-     4-Day Recommended Schedule Strip
+     5-Day Recommended Schedule Strip
      ------------------------------------------------------------------------ */
   function renderSchedule() {
     const container = document.getElementById('schedule-grid');
     if (!container) return;
     container.innerHTML = TRIP_DATA.trip.recommendedSchedule
-      .map((slot, index) => {
+      .map((slot) => {
         let cardMod = 'day-card--cabo';
-        if (index === 1) cardMod = 'day-card--christmas';
+        if (slot.port === 'catalina') cardMod = 'day-card--catalina';
+        if (slot.dayLabel.includes('12/25')) cardMod = 'day-card--christmas';
         if (slot.port === 'ensenada') cardMod = 'day-card--ensenada';
-        const portLabel = slot.port === 'cabo'
-          ? biInline('🐳 卡波', 'Cabo', ' ')
-          : biInline('🦭 恩塞纳达', 'Ensenada', ' ');
+
+        let portLabel = biInline('🐳 卡波', 'Cabo', ' ');
+        if (slot.port === 'catalina') portLabel = biInline('🏝️ 卡塔利娜', 'Catalina', ' ');
+        if (slot.port === 'ensenada') portLabel = biInline('🦭 恩塞纳达', 'Ensenada', ' ');
 
         return `
           <article class="day-card ${cardMod}">
@@ -1368,14 +1687,16 @@ const IMAGES_DATA = {
   function getFilteredActivities(filterKey) {
     const list = TRIP_DATA.activities;
     switch (filterKey) {
+      case 'catalina':
+        return list.filter((a) => a.port === 'catalina');
       case 'cabo':
         return list.filter((a) => a.port === 'cabo');
       case 'ensenada':
         return list.filter((a) => a.port === 'ensenada');
       case 'kid-fav':
-        return list.filter((a) => a.kidRating === 5);
+        return list.filter((a) => a.kidRating === 5 && !a.notRecommended);
       case 'senior-easy':
-        return list.filter((a) => a.seniorRating === 5);
+        return list.filter((a) => a.seniorRating === 5 && !a.notRecommended);
       case 'wishlist':
         return list.filter((a) => state.wishlist.has(a.id));
       case 'all':
@@ -1385,7 +1706,7 @@ const IMAGES_DATA = {
   }
 
   function updateFilterCounts() {
-    const keys = ['all', 'cabo', 'ensenada', 'kid-fav', 'senior-easy', 'wishlist'];
+    const keys = ['all', 'catalina', 'cabo', 'ensenada', 'kid-fav', 'senior-easy', 'wishlist'];
     keys.forEach((key) => {
       const badge = document.querySelector(`[data-count-for="${key}"]`);
       if (badge) {
@@ -1435,15 +1756,15 @@ const IMAGES_DATA = {
           <div class="empty-state-emoji" aria-hidden="true">🌟</div>
           <h3>${biBlock('心愿单还是空的哦！', 'Your Family Wishlist is Empty!')}</h3>
           <p>${biBlock(
-            '点击任意活动卡片底部的「加入心愿单 ❤️」，或者直接一键填入我们为一家四口搭配好的 4 天经典亲子组合吧！',
-            'Tap "Save to Wishlist ❤️" on any activity card, or load our classic 4-day family combo in one click!'
+            '点击任意活动卡片底部的「加入心愿单 ❤️」，或者直接一键填入我们为一家四口核对好的 5 天经典亲子组合吧！',
+            'Tap "Save to Wishlist ❤️" on any activity card, or load our verified classic 5-day family combo in one click!'
           )}</p>
           <div class="hero-actions">
             <button type="button" class="btn btn-primary" data-apply-filter="all">
-              ${biInline('浏览全部 9 个项目', 'Browse All 9 Activities', ' / ')}
+              ${biInline(`浏览全部 ${TRIP_DATA.activities.length} 个项目`, `Browse All ${TRIP_DATA.activities.length} Activities`, ' / ')}
             </button>
             <button type="button" class="btn btn-secondary" data-load-preset="true">
-              ${biInline('🌟 一键填入经典4天推荐', 'Load Classic 4-Day Combo', ' / ')}
+              ${biInline('🌟 一键填入经典5天推荐', 'Load Classic 5-Day Combo', ' / ')}
             </button>
           </div>
         </div>
@@ -1455,11 +1776,24 @@ const IMAGES_DATA = {
       .map((act) => {
         const img = getImageInfo(act.imageKey);
         const isSaved = state.wishlist.has(act.id);
-        const portCls = act.port === 'cabo' ? 'sticker--cabo' : 'sticker--ensenada';
-        const portBadge = act.port === 'cabo'
-          ? biInline('🐳 卡波', 'Cabo', ' ')
-          : biInline('🦭 恩塞纳达', 'Ensenada', ' ');
+        const portMeta = getPortBadgeHtml(act.port);
         const effort = getEffortLabels(act.effortLevel);
+        const status = act.availabilityStatus || 'verified';
+
+        let cardExtraCls = '';
+        if (isSaved) cardExtraCls += ' activity-card--saved';
+        if (status === 'caution') cardExtraCls += ' activity-card--caution';
+        if (status === 'avoid' || act.notRecommended) cardExtraCls += ' activity-card--avoid';
+
+        let rightBottomSticker = '';
+        if (status === 'avoid' || act.notRecommended) {
+          rightBottomSticker = `<span class="sticker sticker--avoid"><span aria-hidden="true">⚠️</span> ${biInline('12/26 建议跳过', 'Skip Dec 26', ' · ')}</span>`;
+        } else if (status === 'caution') {
+          rightBottomSticker = `<span class="sticker sticker--caution"><span aria-hidden="true">⚠️</span> ${biInline('码头已满', 'Caution', ' · ')}</span>`;
+        } else if (act.isTopPick) {
+          rightBottomSticker = `<span class="sticker sticker--top"><span aria-hidden="true">👑</span> ${biInline('人气首推', 'Top Pick', ' · ')}</span>`;
+        }
+
         const tagsHtml = (act.tags || [])
           .map((tagZh, idx) => {
             const tagEn = (act.tagsEn && act.tagsEn[idx]) || '';
@@ -1468,7 +1802,7 @@ const IMAGES_DATA = {
           .join('');
 
         return `
-          <article class="activity-card ${isSaved ? 'activity-card--saved' : ''}" data-activity-id="${esc(act.id)}">
+          <article class="activity-card${cardExtraCls}" data-activity-id="${esc(act.id)}">
             <div class="card-media">
               <img
                 src="${esc(img.src)}"
@@ -1478,16 +1812,16 @@ const IMAGES_DATA = {
                 alt="${esc(img.alt)}"
               >
               <div class="card-stickers">
-                <span class="sticker ${portCls}">${portBadge}</span>
+                <span class="sticker ${portMeta.cls}">${portMeta.html}</span>
                 <span class="sticker sticker--day">
                   <span aria-hidden="true">📅</span>
                   ${biStack(act.recommendedDay, act.recommendedDayEn)}
                 </span>
               </div>
-              ${(act.isTopPick || isSaved) ? `
+              ${(rightBottomSticker || isSaved) ? `
                 <div class="card-stickers-bottom">
                   ${isSaved ? `<span class="sticker sticker--saved"><span aria-hidden="true">❤️</span> ${biInline('已收藏', 'Saved', ' · ')}</span>` : ''}
-                  ${act.isTopPick ? `<span class="sticker sticker--top"><span aria-hidden="true">👑</span> ${biInline('人气首推', 'Top Pick', ' · ')}</span>` : ''}
+                  ${rightBottomSticker}
                 </div>
               ` : ''}
             </div>
@@ -1500,6 +1834,8 @@ const IMAGES_DATA = {
                 </div>
                 <ul class="card-tags" role="list">${tagsHtml}</ul>
               </header>
+
+              ${renderAvailabilityBanner(act)}
 
               <div class="kid-bubble">
                 <div class="kid-bubble-label">
@@ -1691,7 +2027,7 @@ const IMAGES_DATA = {
       )
       .join('');
     el.innerHTML = `
-      <h2 style="margin:0 0 0.5rem;">❤️ 一家四口已选墨西哥心愿单 / Selected Family Wishlist (${saved.length})</h2>
+      <h2 style="margin:0 0 0.5rem;">❤️ 一家四口已选圣诞航次心愿单 / Selected Family Wishlist (${saved.length})</h2>
       <ul style="margin:0;padding-inline-start:1.25rem;line-height:1.6;">${rows}</ul>
     `;
   }
@@ -1728,6 +2064,7 @@ const IMAGES_DATA = {
   }
 
   function loadClassicCombo() {
+    state.wishlist.clear();
     CLASSIC_COMBO_IDS.forEach((id) => state.wishlist.add(id));
     saveWishlist();
     updateWishlistUI();
@@ -1738,8 +2075,11 @@ const IMAGES_DATA = {
       renderWishlistDialogContent();
     }
 
-    showToast('🌟 已填入 4 天经典亲子推荐组合（5项）！', '🌟 Loaded Classic 4-Day Family Combo (5 picks)!');
-    announce('已填入4天经典亲子推荐组合 Loaded classic 4-day family combo');
+    showToast(
+      `🌟 已填入 5 天实测无冲突经典组合（${CLASSIC_COMBO_IDS.length} 项）！`,
+      `🌟 Loaded Verified 5-Day Family Combo (${CLASSIC_COMBO_IDS.length} picks)!`
+    );
+    announce('已填入5天经典亲子推荐组合 Loaded classic 5-day family combo');
   }
 
   function clearWishlist() {
@@ -1758,9 +2098,9 @@ const IMAGES_DATA = {
   function buildPlainTextSummary() {
     const saved = getSavedActivitiesSorted();
     const lines = [
-      '🚢 海洋赞礼号 · 墨西哥圣诞奇幻大冒险 (Dec 21–29, 2026)',
-      'Ovation of the Seas · Family of 4 Mexico Shore Wishlist',
-      '========================================',
+      '🚢 海洋赞礼号 · 卡塔利娜 & 墨西哥圣诞奇幻大冒险 (Dec 21–29, 2026)',
+      'Ovation of the Seas · Family of 4 Catalina & Mexico Shore Wishlist',
+      '==================================================================',
     ];
     saved.forEach((act, idx) => {
       lines.push('');
@@ -1768,6 +2108,10 @@ const IMAGES_DATA = {
       lines.push(`   📅 ${act.recommendedDay} / ${act.recommendedDayEn}`);
       lines.push(`   ⏱️ ${act.duration} / ${act.durationEn}`);
       lines.push(`   💰 ${act.priceHint} / ${act.priceHintEn}`);
+      if (act.availabilityNoteZh) {
+        lines.push(`   ℹ️ ${stripMarkdownBold(act.availabilityNoteZh)}`);
+        lines.push(`      ${stripMarkdownBold(act.availabilityNoteEn || '')}`);
+      }
       act.links.forEach((link) => {
         lines.push(`   🔗 ${link.label} (${link.labelEn}): ${link.url}`);
       });
@@ -1850,7 +2194,6 @@ const IMAGES_DATA = {
   function enhanceDialog(dialog) {
     if (!dialog) return;
 
-    // Reset returnValue on close per Modern Web Guidance
     dialog.addEventListener('close', () => {
       dialog.returnValue = '';
       if (dialog.id === 'activity-dialog') {
@@ -1858,7 +2201,6 @@ const IMAGES_DATA = {
       }
     });
 
-    // Route native Esc/cancel through smooth exit helper when browser lacks overlay/display transition
     dialog.addEventListener('cancel', (event) => {
       if (!supportsTopLayerExit()) {
         event.preventDefault();
@@ -1866,7 +2208,6 @@ const IMAGES_DATA = {
       }
     });
 
-    // Light-dismiss fallback for browsers without <dialog closedby="any"> (e.g. Safari)
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       const isOutside = (e) => {
         const rect = dialog.getBoundingClientRect();
@@ -1900,9 +2241,7 @@ const IMAGES_DATA = {
     const img = getImageInfo(act.imageKey);
     const isSaved = state.wishlist.has(act.id);
     const effort = getEffortLabels(act.effortLevel);
-    const portLabel = act.port === 'cabo'
-      ? biInline('🐳 卡波圣卢卡斯', 'Cabo San Lucas', ' · ')
-      : biInline('🦭 恩塞纳达', 'Ensenada', ' · ');
+    const portMeta = getPortBadgeHtml(act.port);
 
     titleEl.innerHTML = `<span aria-hidden="true">${esc(act.emoji)}</span> ${biBlock(act.titleZh, act.titleEn)}`;
     subEl.innerHTML = biInline(act.recommendedDay, act.recommendedDayEn, ' · ');
@@ -1910,7 +2249,7 @@ const IMAGES_DATA = {
     const highlightsHtml = (act.highlightsZh || [])
       .map((hlZh, idx) => {
         const hlEn = (act.highlightsEn && act.highlightsEn[idx]) || '';
-        return `<li>${hlEn ? biBlock(hlZh, hlEn) : esc(hlZh)}</li>`;
+        return `<li>${hlEn ? biBlock(hlZh, hlEn) : formatText(hlZh)}</li>`;
       })
       .join('');
 
@@ -1924,11 +2263,13 @@ const IMAGES_DATA = {
       >
 
       <div class="dialog-badges">
-        <span class="sticker ${act.port === 'cabo' ? 'sticker--cabo' : 'sticker--ensenada'}">${portLabel}</span>
+        <span class="sticker ${portMeta.cls}">${portMeta.html}</span>
         <span class="spec-chip"><span aria-hidden="true">⏱️</span> ${biInline(act.duration, act.durationEn, ' / ')}</span>
         <span class="spec-chip"><span aria-hidden="true">👟</span> ${biInline(`体力：${effort.zh}`, `Effort: ${effort.en}`, ' · ')}</span>
         <span class="spec-chip"><span aria-hidden="true">💰</span> ${biInline(act.priceHint, act.priceHintEn, ' / ')}</span>
       </div>
+
+      ${renderAvailabilityBanner(act)}
 
       <div class="kid-bubble">
         <div class="kid-bubble-label">
@@ -2020,11 +2361,11 @@ const IMAGES_DATA = {
           <div class="empty-state-emoji" aria-hidden="true">🗺️</div>
           <h3>${biBlock('还没有收藏任何岸上项目', 'No Activities Saved Yet')}</h3>
           <p>${biBlock(
-            '可以先试试「一键填入4天经典亲子组合」，看看卡波 3 天 + 恩塞纳达 1 天的黄金搭配，再按全家喜好自由增减！',
-            'Try loading our Classic 4-Day Family Combo first to see a balanced Cabo + Ensenada itinerary, then customize freely!'
+            '可以先试试「一键填入5天经典亲子组合」，看看卡塔利娜 + 卡波 3 天 + 恩塞纳达 1 天的实测无冲突黄金搭配，再按全家喜好自由增减！',
+            'Try loading our verified Classic 5-Day Family Combo first for a non-conflicting Catalina + Cabo + Ensenada itinerary, then customize freely!'
           )}</p>
           <button type="button" class="btn btn-primary" data-load-preset="true">
-            ${biInline('🌟 一键填入4天经典亲子组合', 'Load Classic 4-Day Combo', ' / ')}
+            ${biInline('🌟 一键填入5天经典亲子组合', 'Load Classic 5-Day Combo', ' / ')}
           </button>
         </div>
       `;
