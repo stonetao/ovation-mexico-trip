@@ -14,7 +14,7 @@ const TRIP_DATA = {
     "departurePortZh": "美国洛杉矶港（San Pedro / Los Angeles）",
     "departurePortEn": "Los Angeles (San Pedro), California",
     "classicComboIds": [
-      "catalina-undersea-boat",
+      "catalina-front-street-walk",
       "catalina-golfcart-avalon",
       "cabo-glass-boat",
       "cabo-whale-watching",
@@ -122,8 +122,8 @@ const TRIP_DATA = {
         "weatherTempZh": "16–19°C 加州暖冬晴朗微凉（海风偏凉，备防风外套）",
         "weatherTempEn": "61–66°F (16–19°C) mild coastal winter—bring a light windbreaker",
         "weatherIcon": "⛅",
-        "vibeZh": "地中海风情彩色海湾小镇 + 橙色加里波第鱼海带森林 + 高尔夫球车环山看海，开启悠闲第一站！",
-        "vibeEn": "Mediterranean-style seaside village, bright orange Garibaldi fish over kelp forests & breezy hillside golf cart loops!"
+        "vibeZh": "地中海风情彩色海湾小镇 + Front Street 零爬坡逛吃买太妃糖 + 高尔夫球车环山俯瞰邮轮（不坐游船也超好玩！附专属互动地图）",
+        "vibeEn": "Mediterranean-style walkable village, Front Street taffy & waterfront dining, plus a 2-hr hillside golf cart loop—no boat tour needed! Includes dedicated interactive route map."
       },
       {
         "id": "cabo",
@@ -164,10 +164,10 @@ const TRIP_DATA = {
         "dayLabelEn": "Tue Dec 22 · Catalina Island",
         "port": "catalina",
         "emoji": "🏝️",
-        "titleZh": "玻璃底船/半潜海底船 + 高尔夫球车海景环游",
-        "titleEn": "Glass-Bottom / Undersea Sub + Avalon Golf Cart Loop",
-        "summaryZh": "7:00–18:00 超充裕停靠！上午乘 45–60 分钟玻璃底船或半潜艇看海带森林与亮橙色加里波第鱼；下午租电瓶高尔夫球车自驾 1–2 小时看海湾全景，再沿着月牙大道散步拍照买太妃糖。",
-        "summaryEn": "Unhurried 7:00 AM–6:00 PM port day! Morning glass-bottom boat or semi-sub over Lover's Cove kelp forests & orange Garibaldi fish; afternoon 1–2 hr scenic golf cart loop + flat Crescent Ave waterfront stroll & ice cream."
+        "titleZh": "Front Street 步行逛吃买太妃糖 + 可选 2 小时高尔夫球车环山游",
+        "titleEn": "Front Street Stroll & Local Eats + Optional 2-Hr Golf Cart Loop",
+        "summaryZh": "7:00–18:00 超充裕停靠且决定不坐船！方案A：从接驳码头平路逛 Front Street、绿栈桥免费看橙色加里波第鱼、Lloyd's 现拉太妃糖与海景午餐；方案B：租 2 小时高尔夫球车环山拍邮轮全景再下楼逛吃！详见专属「卡塔利娜双路线地图」页面。",
+        "summaryEn": "Unhurried 7:00 AM–6:00 PM port day with NO boat tour needed! Plan A: 100% flat stroll from Cabrillo Mole along Front Street for pier fish-spotting, Lloyd's live taffy & waterfront lunch; Plan B: 2-hr hillside golf cart scenic loop + Front Street eats! See our dedicated Catalina Route & Map page."
       },
       {
         "dayLabel": "12/24 平安夜下午 · 卡波",
@@ -237,10 +237,35 @@ const TRIP_DATA = {
       "source": "Royal Caribbean"
     },
     {
-      "label": "皇家加勒比 · 卡塔利娜岛岸上项目",
-      "labelEn": "Royal Caribbean · Catalina Island Excursions",
-      "description": "浏览 12/22 阿瓦隆官方海底半潜船与环岛观光",
-      "descriptionEn": "Official Dec 22 Catalina Island undersea sub & scenic tours",
+      "label": "🗺️ 卡塔利娜岛双路线互动地图（站内专属页）",
+      "labelEn": "🗺️ Catalina Walk & Golf Cart Route Map (Interactive Guide)",
+      "description": "步行逛吃 + 2小时高尔夫球车双方案地图、7家周二美食与每站 Google Maps 导航",
+      "descriptionEn": "Dedicated bilingual interactive map, storybook route diagram, 7 Tue-open food spots & Google Maps links",
+      "url": "./catalina-map.html",
+      "source": "Catalina Map",
+      "internal": true
+    },
+    {
+      "label": "Love Catalina · 阿瓦隆餐厅实时营业时间表",
+      "labelEn": "Love Catalina · Restaurant Operating Hours",
+      "description": "核对 12/22 周二 Front Street 海鲜餐厅、糖果屋与咖啡馆营业时段",
+      "descriptionEn": "Check live Tuesday winter hours for Avalon waterfront dining & sweet shops",
+      "url": "https://www.lovecatalina.com/where-to-eat/catalina-island-restaurants/restaurant-operating-hours/",
+      "source": "Love Catalina"
+    },
+    {
+      "label": "Catalina 高尔夫球车租赁（Cartopia & Island Rentals）",
+      "labelEn": "Catalina Island Golf Cart Rentals (Cartopia Guide)",
+      "description": "查看 12/22 阿瓦隆 2 小时球车租金、押金与儿童安全座椅须知",
+      "descriptionEn": "Official Love Catalina listing for Avalon golf cart reservations, rates & child seats",
+      "url": "https://www.lovecatalina.com/listing/catalina-island-golf-cart/51/",
+      "source": "Love Catalina"
+    },
+    {
+      "label": "皇家加勒比 · 卡塔利娜岛官方信息",
+      "labelEn": "Royal Caribbean · Catalina Island Port Info",
+      "description": "查看 12/22 阿瓦隆官方港口提示与备选陆地行程",
+      "descriptionEn": "Official Dec 22 Catalina Island port info & optional shore tours",
       "url": "https://www.royalcaribbean.com/shore-excursions/port/cat/catalinaisland-california/",
       "source": "Royal Caribbean"
     },
@@ -331,76 +356,89 @@ const TRIP_DATA = {
   ],
   "activities": [
     {
-      "id": "catalina-undersea-boat",
+      "id": "catalina-front-street-walk",
       "port": "catalina",
       "isTopPick": true,
       "availabilityStatus": "verified",
-      "availabilityBadgeZh": "✅ 12/22 轻松首推 · 零步行压力",
-      "availabilityBadgeEn": "✅ Dec 22 Top Pick · Zero Walking Strain",
-      "availabilityNoteZh": "12月22日 7:00 AM – 6:00 PM 停靠阿瓦隆（与洛杉矶同为 PST 无时差）；从接驳码头平路步行 3 分钟即达 Green Pleasure Pier 登船点，强烈建议提前在官网预订上午场次。",
-      "availabilityNoteEn": "In port Tue Dec 22, 7:00 AM – 6:00 PM (PST, no time change). Departs from Green Pleasure Pier—a flat 3-minute walk from the cruise tender landing. Reserve a morning sailing online in advance.",
-      "recommendedDay": "12月22日 周二上午",
-      "recommendedDayEn": "Tue Dec 22 · Morning",
-      "titleZh": "阿瓦隆玻璃底船 / 半潜式海底探险船",
-      "titleEn": "Avalon Glass-Bottom Boat & Undersea Sub",
-      "subtitleEn": "Glass-Bottom Boat Voyage / Semi-Submersible Undersea Expedition",
-      "emoji": "🐠",
-      "kidPitchZh": "不用弄湿头发就能钻进蓝色大海里啦！透过大圆窗往下看，亮橙色的加里波第小金鱼正躲在摇摇摆摆的大海带森林里捉迷藏，还能按按钮给鱼儿投喂鱼食哦！",
-      "kidPitchEn": "Dive underwater without getting wet! Peek through your very own submarine window to spot bright orange Garibaldi fish playing hide-and-seek in swaying kelp forests—and even feed them fish food!",
-      "summaryZh": "卡塔利娜岛最具代表性的百年经典亲子项目！从阿瓦隆标志性的绿色欢乐码头（Green Pleasure Pier）出发，驶入受保护的恋人湾海洋保护区（Lover's Cove Marine Preserve）。全家可选 45 分钟经典玻璃底船（Glass Bottom Boat Voyage，开放甲板吹海风往下看鱼），或 1 小时半潜式海底探险船（Undersea Sub Expedition，步入水面下 5 英尺的空调观景舱，每人专属大圆窗平视海带森林与加州州鱼亮橙色加里波第鱼、海鲈鱼和海胆）。",
-      "summaryEn": "Catalina Island's signature family classic departing right from Avalon's Green Pleasure Pier into the crystal-clear Lover's Cove Marine Preserve! Choose the 45-minute open-air Glass Bottom Boat Voyage or the 1-hour Undersea Sub Expedition (climate-controlled cabin 5 feet below the surface with individual portholes) to watch bright orange California Garibaldi fish, calico bass, and swaying giant kelp forests.",
-      "kidNoteZh": "对 6 岁小朋友简直像真实版《海底总动员》！半潜艇里每人都有专属舷窗、视野近在咫尺且可体验投喂按钮；船舱干燥恒温，12 月海风大也不冷。",
-      "kidNoteEn": "Feels like stepping straight into Finding Nemo for a 6-year-old! The semi-sub has individual kid-height portholes, optional fish-feeding torpedoes, and a cozy climate-controlled cabin on cool December mornings.",
-      "seniorNoteZh": "对 60 岁长辈零步行负担！从邮轮接驳码头走平路 3 分钟即到登船点，海湾内水面极其平静几乎不颠簸，全程坐着舒舒服服赏景。注：半潜艇进入下层舱室需走几级扶手短台阶，若不想走台阶可选平层玻璃底船。",
-      "seniorNoteEn": "Zero walking strain for a 60-year-old senior—just a flat 3-minute stroll from the tender landing, sailing inside a super calm protected cove. Note: the Undersea Sub has a short staircase into the lower cabin; choose the Glass Bottom Boat for single-level boarding.",
+      "availabilityBadgeZh": "✅ 12/22 不坐船首推 · 全程 0 爬坡 + 专属互动地图",
+      "availabilityBadgeEn": "✅ Dec 22 No-Boat Pick · 100% Flat + Interactive Map",
+      "availabilityNoteZh": "12月22日周二 7:00 AM – 6:00 PM（与洛杉矶同为 PST 无时差）；不坐游船也能玩超开心！全程平坦海滨步道约 1.5–2 公里，涵盖绿栈桥免费看橙色鱼、Lloyd's 百年拉糖屋、Scoops 冰淇淋与周二正常营业的海景餐厅（注：Avalon Grille 冬季周一/周二休业，已避坑！）。点下方打开专属「卡塔利娜互动地图页」查看每站导航！",
+      "availabilityNoteEn": "Tue Dec 22, 7:00 AM – 6:00 PM (PST, no time change)—no boat tour needed! 100% flat ~1.5–2 km waterfront stroll covering pier fish-spotting, Lloyd's live taffy puller, Scoops gelato & reliable Tuesday-open restaurants (Avalon Grille is closed Mon/Tue in winter). Tap below for our dedicated Interactive Route & Map page!",
+      "recommendedDay": "12月22日 周二（方案A：全程平路逛吃）",
+      "recommendedDayEn": "Tue Dec 22 (Plan A · Flat Waterfront Walk)",
+      "titleZh": "阿瓦隆码头 → Front Street 零爬坡步行逛吃 + 百年糖果屋",
+      "titleEn": "Avalon Pier to Front Street Walk, Shopping & Local Eats",
+      "subtitleEn": "100% Flat Crescent Ave Promenade · Pier Fish Spotting · Taffy & Seaside Lunch",
+      "emoji": "🚶",
+      "kidPitchZh": "不坐摇摇晃晃的小船也超好玩！我们沿着彩色海滨街漫步，站在绿栈桥栏杆边直接就能看到亮橙色的加里波第小金鱼，再去百年糖果屋看魔法机器拉盐水太妃糖、吃大球手工冰淇淋！",
+      "kidPitchEn": "No boat ride needed! Stroll the sunny pastel boardwalk, spot bright orange Garibaldi fish right from the green wooden pier, watch a vintage machine stretch rainbow saltwater taffy at Lloyd's, and grab homemade ice cream!",
+      "summaryZh": "为全家量身定制的“不上游船、零爬坡”卡塔利娜岛惬意慢游！从 Cabrillo Mole 接驳码头平路出发，沿着几乎无机动车的 Crescent Ave（当地人称 Front Street）彩色海滨步行街一路逛吃：在 **Green Pleasure Pier** 栈桥直接低头看清澈海水里的亮橙色加里波第鱼；到 1941 年老字号 **Lloyd's of Avalon** 围观复古橱窗拉糖机并打卡 **Scoops** 冰淇淋与 **Catalina Coffee & Cookie Co.**；午餐任选周二稳妥营业的 **Bluewater Avalon**、**The Lobster Trap**、**El Galleon** 或栈桥快餐 **Eric's on the Pier**；体力充裕还可平走 10 分钟到 **Catalina Casino** 复古圆顶剧院拍照。",
+      "summaryEn": "Our relaxed, zero-hill, no-boat-tour day in Avalon! Start flat from Cabrillo Mole along pedestrian-friendly Crescent Ave (Front Street): peer off **Green Pleasure Pier** to spot bright orange Garibaldi fish without boarding a boat, watch the 1940s saltwater taffy puller at **Lloyd's of Avalon**, grab treats at **Scoops** or **Catalina Coffee & Cookie Co.**, and enjoy a reliable Tuesday lunch at **Bluewater Avalon**, **The Lobster Trap** (open 7 days!), **El Galleon**, or **Eric's on the Pier**—with an optional flat 10-minute stroll out to iconic **Catalina Casino**.",
+      "kidNoteZh": "绿栈桥栏杆边免费找橙色加里波第鱼 + Lloyd's 橱窗看拉糖机 + 巨型现烤曲奇与蛋筒冰淇淋，6 岁小女孩全程眼睛发亮，走累了随时坐海边长椅吃甜点！",
+      "kidNoteEn": "Free Garibaldi fish spotting from the pier + watching Lloyd's live taffy puller + giant warm cookies and waffle cones keep a 6-year-old beaming from start to finish!",
+      "seniorNoteZh": "100% 零爬坡平路！往返仅约 1.5–2 公里，海滨长椅、温暖室内咖啡馆和干净公共洗手间密集分布（码头、Metropole 广场、餐厅均有），60 岁长辈随时歇脚完全无压力；去 Catalina Casino 也是全平路且完全可选。",
+      "seniorNoteEn": "100% flat paved promenade (~1.5–2 km roundtrip) with oceanfront benches, warm cafés, and clean restrooms at Cabrillo Mole and Metropole Marketplace. The 10-minute walk to Catalina Casino is completely flat and totally optional.",
       "highlightsZh": [
-        "零转车、平路步行 3 分钟登船，阿瓦隆保护区海水清澈平静",
-        "近距离欣赏加州标志性亮橙色加里波第鱼与巨型海带森林",
-        "玻璃底船（45分钟）与恒温半潜艇（60分钟）两种船型随心选"
+        "不坐游船也看鱼：Green Pleasure Pier 栈桥栏杆边直接看亮橙色加里波第鱼",
+        "Front Street 逛街买太妃糖 + 7 家周二实测营业美食（已避坑周二休业的 Avalon Grille）",
+        "附专属双语互动地图页（catalina-map.html）+ 全程 Google Maps 步行导航"
       ],
       "highlightsEn": [
-        "3-minute flat walk from tender pier into calm Lover's Cove Marine Preserve",
-        "Up-close views of vibrant orange Garibaldi fish, bass & giant kelp forests",
-        "Choose 45-min Glass Bottom Boat or climate-controlled 60-min Undersea Sub"
+        "Spot bright orange Garibaldi fish straight off Green Pleasure Pier—no boat tour!",
+        "Front Street boutiques, Lloyd's live taffy puller & 7 Tuesday-open dining spots",
+        "Paired with our dedicated Interactive Route Map & 1-tap Google Maps walking route"
       ],
-      "duration": "约 45 – 60 分钟",
-      "durationEn": "~45 – 60 minutes",
-      "priceHint": "约 $30 – $65 / 人（儿童有优惠价）",
-      "priceHintEn": "~$30 – $65 / person (child discounts available)",
+      "duration": "约 3 – 4 小时（自由漫步，含午餐甜品）",
+      "durationEn": "~3 – 4 hours (unhurried pace with lunch & treats)",
+      "priceHint": "步行免费，仅餐食糖果消费约 $60 – $120 / 全家",
+      "priceHintEn": "Free walk; food & treats ~$60 – $120 for the family",
       "effortLevel": 1,
       "kidRating": 5,
       "seniorRating": 5,
       "tags": [
-        "卡塔利娜必玩",
-        "小朋友超爱",
-        "长辈零负担",
-        "海底世界"
+        "不坐船首推",
+        "全程零爬坡",
+        "百年糖果屋",
+        "含专属地图"
       ],
       "tagsEn": [
-        "Catalina Classic",
-        "Kid Favorite",
-        "Senior-Easy",
-        "Undersea Views"
+        "No-Boat Pick",
+        "100% Flat",
+        "Taffy & Eats",
+        "Interactive Map"
       ],
-      "imageKey": "catalina-undersea-boat",
+      "imageKey": "catalina-front-street-walk",
       "links": [
         {
-          "label": "Catalina Island Co. · 玻璃底船官网",
-          "labelEn": "Catalina Island Co. · Glass Bottom Boat",
-          "url": "https://www.visitcatalinaisland.com/things-to-do/glass-bottom-boat-voyage",
-          "source": "Catalina Island Co."
+          "label": "🗺️ 打开卡塔利娜步行路线 & 互动地图",
+          "labelEn": "🗺️ Open Catalina Walking Route & Map",
+          "url": "./catalina-map.html#plan-walk",
+          "source": "Catalina Map",
+          "internal": true
         },
         {
-          "label": "Catalina Island Co. · 半潜式海底船官网",
-          "labelEn": "Catalina Island Co. · Undersea Sub Expedition",
-          "url": "https://www.visitcatalinaisland.com/things-to-do/undersea-sub-expedition",
-          "source": "Catalina Island Co."
+          "label": "📍 Google Maps 一键步行全程导航",
+          "labelEn": "📍 Google Maps Full Walking Route",
+          "url": "https://www.google.com/maps/dir/?api=1&origin=Cabrillo+Mole,+Avalon,+CA+90704&destination=Catalina+Casino,+1+Casino+Way,+Avalon,+CA+90704&waypoints=Green+Pleasure+Pier,+Avalon,+CA+90704%7C315+Crescent+Ave,+Avalon,+CA+90704%7C205+Crescent+Ave,+Avalon,+CA+90704&travelmode=walking",
+          "source": "Google Maps"
         },
         {
-          "label": "皇家加勒比 · 卡塔利娜岛官方岸上游",
-          "labelEn": "Royal Caribbean · Catalina Island Excursions",
-          "url": "https://www.royalcaribbean.com/shore-excursions/port/cat/catalinaisland-california/",
-          "source": "Royal Caribbean"
+          "label": "Love Catalina · 阿瓦隆餐厅营业时间表",
+          "labelEn": "Love Catalina · Dining Hours Guide",
+          "url": "https://www.lovecatalina.com/where-to-eat/catalina-island-restaurants/restaurant-operating-hours/",
+          "source": "Love Catalina"
+        },
+        {
+          "label": "Lloyd's of Avalon 百年糖果屋介绍",
+          "labelEn": "Lloyd's of Avalon Confectionery",
+          "url": "https://www.lovecatalina.com/listing/lloyds-of-avalon/87/",
+          "source": "Love Catalina"
+        },
+        {
+          "label": "Bluewater Avalon 海景海鲜餐厅官网",
+          "labelEn": "Bluewater Avalon Waterfront Dining",
+          "url": "https://www.bluewatergrill.com/location/catalina-island/",
+          "source": "Bluewater Avalon"
         }
       ]
     },
@@ -409,78 +447,85 @@ const TRIP_DATA = {
       "port": "catalina",
       "isTopPick": true,
       "availabilityStatus": "verified",
-      "availabilityBadgeZh": "✅ 12/22 悠闲必体验 · 4座代步不爬坡",
-      "availabilityBadgeEn": "✅ Dec 22 Highlight · Scenic No-Climb Ride",
-      "availabilityNoteZh": "4人刚好租一辆电瓶高尔夫球车（1–2小时，按小时计费）；驾驶人需年满 25 岁并持有效驾照，租车行可免费提供儿童安全座椅（加州法律要求 6 岁以下/60磅以下使用）。建议提前 24 小时以上预约。",
-      "availabilityNoteEn": "A 4-seat golf cart fits the whole family for a 1–2 hr loop! Drivers must be 25+ with a valid license; complimentary child car seats are available per CA law (under 6 or under 60 lbs). Book 24+ hrs ahead when possible.",
-      "recommendedDay": "12月22日 周二下午",
-      "recommendedDayEn": "Tue Dec 22 · Afternoon",
-      "titleZh": "阿瓦隆海景高尔夫球车自驾 + 海滨悠闲漫步",
-      "titleEn": "Avalon Golf Cart Loop & Waterfront Stroll",
-      "subtitleEn": "Avalon Golf Cart Rental & Crescent Avenue Waterfront Walk",
+      "availabilityBadgeZh": "✅ 12/22 备选/组合王牌 · 2小时环山看邮轮（~$70/时）",
+      "availabilityBadgeEn": "✅ Dec 22 Scenic Drive · 2-Hr Loop (~$70/hr)",
+      "availabilityNoteZh": "实测租金与规则：约 $70/小时、封顶 2 小时（$120–$135 总价）+ 约 $60–$65 可退现金押金（Island Rentals 2小时押金共收 $130 现金）；驾驶人须 25 岁+ 带驾照与车险证明；加州规定 6 岁以下或不足 60 磅儿童需用安全座椅/增高垫（租车场免费借 1 个，先到先得）。开上山风凉务必带防风外套！点下方看专属球车路线地图。",
+      "availabilityNoteEn": "Verified pricing & rules: ~$70/hr, 2-hr max (~$120–$135) + ~$60–$65 refundable cash deposit; driver 25+ w/ license & proof of insurance; CA law requires car seat/booster under age 6 OR under 60 lbs (lots lend 1 seat free, first-come first-served). Pack windbreakers for hillside breezes & open our interactive route map below!",
+      "recommendedDay": "12月22日 周二（方案B：2小时环山球车自驾）",
+      "recommendedDayEn": "Tue Dec 22 (Plan B · 2-Hr Golf Cart Loop)",
+      "titleZh": "阿瓦隆 2 小时海景高尔夫球车环山自驾",
+      "titleEn": "2-Hr Avalon Scenic Hillside Golf Cart Loop",
+      "subtitleEn": "Cabrillo Mole → Buena Vista Overlook → Wrigley Canyon → Chimes Tower → Front St Lunch",
       "emoji": "⛳",
-      "kidPitchZh": "嘟嘟！我们一家四口要坐进可爱的小小高尔夫观光车，沿着山坡海景路开去俯瞰我们的白色大邮轮，开完车再去海边彩色小街吃盐水太妃糖和甜筒冰淇淋！",
-      "kidPitchEn": "Beep-beep! Hop into a cute little open-air golf cart to zip up sunny hillside viewpoints and spot our big white cruise ship in the bay, then stroll the seaside boardwalk for ice cream and saltwater taffy!",
-      "summaryZh": "阿瓦隆小镇禁止大多数私家汽车，当地人出行全靠可爱的高尔夫球车！租一辆 4 座电瓶高尔夫球车按官方景观点地图自驾 1–2 小时，轻松开上环山海景公路，一路俯瞰碧蓝月牙湾、海洋赞礼号停泊海面与经典圆顶建筑卡塔利娜赌场剧院（Catalina Casino）。还车后沿着平坦优美的月牙大道（Crescent Avenue）海滨步行街慢慢逛小店、在卡塔利娜赌场外墙拍复古大片，尝一口岛上老字号冰淇淋和手工盐水太妃糖。",
-      "summaryEn": "Avalon is famous for its nearly car-free streets where golf carts rule! Rent a 4-passenger cart for 1–2 hours with a scenic self-guided map to cruise breezy hillside overlooks framing Avalon Bay, Ovation of the Seas, and the iconic Art Deco Catalina Casino. Afterward, enjoy an effortless flat stroll along Crescent Avenue for beachfront photos, boutiques, ice cream, and fresh saltwater taffy.",
-      "kidNoteZh": "6岁小朋友坐敞篷高尔夫球车吹风看海会觉得超级新奇有趣！还车后月牙大道上随处可见手工糖果店、冰淇淋店和小沙滩，吃吃逛逛完全不会无聊。",
-      "kidNoteEn": "Riding an open-air golf cart feels like a real-life storybook car ride for a 6-year-old! Afterward, Crescent Avenue's saltwater taffy shops, ice cream parlors, and tiny pebble beach keep little feet smiling.",
-      "seniorNoteZh": "高尔夫球车完美解决阿瓦隆山坡观景点的爬坡难题！60岁长辈稳坐后排舒舒服服饱览全岛山海明信片视角，想停就停拍照；月牙大道全平路且海滨长椅密集，随时歇脚看海。12 月开球车兜风记得穿防风外套。",
-      "seniorNoteEn": "A golf cart lets a 60-year-old enjoy every dramatic hillside overlook with zero uphill walking! Pull over at scenic turnouts anytime, then stroll flat, bench-lined Crescent Avenue. Bring a light windbreaker for breezy hillside stretches.",
+      "kidPitchZh": "嘟嘟！我们一家四口坐进可爱的小小高尔夫观光车，一口气开上山顶俯瞰像玩具船一样的白色大邮轮，穿过长满大仙人掌的绿色峡谷、听百年钟楼叮咚响，还车马上去吃炸鱼薯条和太妃糖！",
+      "kidPitchEn": "Beep-beep! Hop into a cute 4-seat golf cart to climb sunny coastal overlooks above our giant cruise ship, zoom through green cactus canyons, hear the 1925 Chimes Tower ring, then drop off the cart right at Front Street for lunch & taffy!",
+      "summaryZh": "专注 2 小时精华环山观景路线，与方案 A 步行逛吃无缝互补！从 Cabrillo Mole 接驳码头平走 2–5 分钟即可抵达租车场（**Cartopia** 625 Crescent Ave 支持提前 24h+ 网约；**Island Rentals** 125 Pebbly Beach Rd 距码头最近纯现场取车）。拿到官方黄色环线地图后依次打卡：**Buena Vista Point / Wrigley Terrace**（俯拍阿瓦隆湾与海洋赞礼号全景）→ **Wrigley Memorial & 植物园峡谷**（1400 Avalon Canyon Rd）→ **Chimes Tower 钟楼观景台**（俯瞰 Catalina Casino 与 Descanso 海湾）→ 回到 Crescent Ave 入口还车，出门一步即达 Front Street 吃海鲜午餐与买太妃糖！",
+      "summaryEn": "A pure 2-hour hillside scenic driving loop that pairs seamlessly with Front Street eats! Walk 2–5 flat minutes from Cabrillo Mole to **Cartopia** (625 Crescent Ave, online reservations 24h+ ahead) or **Island Rentals** (125 Pebbly Beach Rd, walk-up only, closest to pier). Follow the yellow scenic map past **Buena Vista Point / Wrigley Terrace** (bird's-eye view of Ovation of the Seas!), **Wrigley Memorial & Botanic Garden Canyon** (1400 Avalon Canyon Rd), and **Chimes Tower Overlook** (above Catalina Casino & Descanso Beach), then drop off right at Crescent Ave for lunch & taffy!",
+      "kidNoteZh": "加州法规要求 6 岁以下或体重不足 60 磅须用安全座椅/增高垫，两家车行均可免费借出 1 个（先到先得，下船早去或网约备注）。坐敞篷小车看山海和邮轮对 6 岁女孩超级新鲜！",
+      "kidNoteEn": "CA law requires a child seat/booster for kids under age 6 OR under 60 lbs—rental lots lend 1 free first-come, first-served (reserve ahead or arrive early!). Kids adore playing junior navigator from the cart.",
+      "seniorNoteZh": "完全不用爬山就能收集全阿瓦隆最壮丽的山海明信片视角！车行在平路码头边，低底盘上下车轻松；观景台均设路边平缓停靠点无需爬楼梯。⚠️ 12 月开敞篷球车上山风大，务必给长辈穿防风外套并戴好带绳帽子。",
+      "seniorNoteEn": "Zero uphill walking for a 60-year-old while capturing every iconic mountain-and-bay panorama! Low step-in boarding and flat roadside overlooks—just bring a cozy windbreaker for breezy 61–66°F ridge roads.",
       "highlightsZh": [
-        "一家四口同乘 4 座高尔夫球车，不爬坡轻松打卡全岛山海全景",
-        "在标志性 Art Deco 建筑 Catalina Casino 外围与月牙湾拍全家福",
-        "平坦海滨步行街 Crescent Avenue 逛糖果屋、吃冰淇淋节奏超悠闲"
+        "2 小时黄金环线：Buena Vista 邮轮全景 → Wrigley 峡谷 → Chimes Tower 钟楼 → 还车开吃",
+        "实测费用透明：约 $70/时（2小时封顶 $120–$135）+ $60–$65 可退现金押金，25岁+持驾照车险",
+        "附专属互动地图页（catalina-map.html#plan-golfcart）+ Google Maps 多点自驾导航"
       ],
       "highlightsEn": [
-        "4-seater golf cart climbs Avalon's scenic hills effortlessly for the whole family",
-        "Postcard photo stops overlooking Ovation of the Seas & historic Catalina Casino",
-        "Flat Crescent Avenue boardwalk for ice cream, saltwater taffy & relaxed browsing"
+        "Iconic 2-hr loop: Buena Vista cruise overlook → Wrigley Canyon → Chimes Tower → Front St",
+        "Verified rates: ~$70/hr (2-hr max $120–$135) + $60–$65 refundable cash deposit; 25+ w/ license & insurance",
+        "Includes dedicated Interactive Route Map & 1-tap Google Maps multi-stop driving route"
       ],
-      "duration": "球车自驾 1 – 2 小时 + 海滨漫步 1.5 小时",
-      "durationEn": "1–2 hr golf cart loop + 1.5 hr waterfront stroll",
-      "priceHint": "4 座高尔夫球车约 $60 – $70 / 小时（一家四口共租一辆超划算）",
-      "priceHintEn": "~$60 – $70 / hour per 4-seat cart (one cart covers all 4)",
+      "duration": "球车环线 2 小时（还车无缝衔接 Front St 午餐 1.5 小时）",
+      "durationEn": "2-hr scenic drive (+ seamless 1.5 hr Front St lunch after drop-off)",
+      "priceHint": "约 $70/小时，2 小时封顶 $120 – $135（+ $60–$65 可退现金押金）",
+      "priceHintEn": "~$70/hr, 2-hr max $120 – $135 (+ $60–$65 refundable cash deposit)",
       "effortLevel": 1,
       "kidRating": 5,
       "seniorRating": 5,
       "tags": [
-        "卡塔利娜特色",
-        "全家同车",
-        "长辈超轻松",
-        "童话海湾"
+        "2小时环山线",
+        "俯瞰大邮轮",
+        "零爬坡自驾",
+        "含专属地图"
       ],
       "tagsEn": [
-        "Catalina Signature",
-        "Family Cart",
+        "2-Hr Scenic Loop",
+        "Cruise Overlook",
         "Zero Climbing",
-        "Harbor Stroll"
+        "Interactive Map"
       ],
       "imageKey": "catalina-golfcart-avalon",
       "links": [
         {
-          "label": "Love Catalina · Cartopia 高尔夫球车租赁",
-          "labelEn": "Love Catalina · Catalina Golf Cart (Cartopia)",
+          "label": "🗺️ 打开高尔夫球车环线 & 互动地图",
+          "labelEn": "🗺️ Open Golf Cart Loop & Interactive Map",
+          "url": "./catalina-map.html#plan-golfcart",
+          "source": "Catalina Map",
+          "internal": true
+        },
+        {
+          "label": "📍 Google Maps 球车环山多点导航",
+          "labelEn": "📍 Google Maps Golf Cart Scenic Loop",
+          "url": "https://www.google.com/maps/dir/?api=1&origin=625+Crescent+Ave,+Avalon,+CA+90704&destination=306+Crescent+Ave,+Avalon,+CA+90704&waypoints=398+Wrigley+Terrace+Rd,+Avalon,+CA+90704%7C1400+Avalon+Canyon+Rd,+Avalon,+CA+90704%7CChimes+Tower+Rd,+Avalon,+CA+90704&travelmode=driving",
+          "source": "Google Maps"
+        },
+        {
+          "label": "Cartopia 球车租赁信息（625 Crescent Ave）",
+          "labelEn": "Catalina Golf Cart · Cartopia (Reservations)",
           "url": "https://www.lovecatalina.com/listing/catalina-island-golf-cart/51/",
           "source": "Love Catalina"
         },
         {
-          "label": "Love Catalina · Island Rentals 码头旁球车",
-          "labelEn": "Love Catalina · Island Rentals (Walk-Up)",
-          "url": "https://www.lovecatalina.com/listing/island-rentals/39/",
-          "source": "Love Catalina"
+          "label": "Island Rentals 码头旁球车官网（125 Pebbly Beach Rd）",
+          "labelEn": "Island Rentals Official Site (Walk-Up)",
+          "url": "https://catalinagolfcartrentals.com/",
+          "source": "Island Rentals"
         },
         {
-          "label": "Catalina Casino 复古地标官方介绍",
-          "labelEn": "Catalina Casino & Waterfront Guide",
-          "url": "https://www.visitcatalinaisland.com/things-to-do/catalina-casino/",
-          "source": "Catalina Island Co."
-        },
-        {
-          "label": "Love Catalina 阿瓦隆官方旅游指南",
-          "labelEn": "Love Catalina Official Visitor Guide",
-          "url": "https://www.lovecatalina.com/",
-          "source": "Love Catalina"
+          "label": "Wrigley Memorial & 植物园官网介绍",
+          "labelEn": "Wrigley Memorial & Botanic Garden",
+          "url": "https://catalinaconservancy.org/recreation/wrigley-memorial-and-botanic-garden/",
+          "source": "Catalina Conservancy"
         }
       ]
     },
@@ -1194,11 +1239,11 @@ const IMAGES_DATA = {
     "height": 756,
     "aspectRatio": "16/9"
   },
-  "catalina-undersea-boat": {
-    "path": "./images/catalina-undersea-boat.jpg",
-    "filename": "catalina-undersea-boat.jpg",
-    "alt": "童话水彩绘本插画：一艘明黄色的半潜式海底探险船正平稳航行在卡塔利娜岛阿瓦隆湾清澈碧蓝的海面上，远方是标志性的圆形卡塔利娜会堂建筑；船底透明观景舱里，6岁小女孩、爸爸妈妈和笑眯眯的奶奶惊喜地指着窗外海藻林间游弋的鲜亮橙色加里波第鱼与小海星。",
-    "altEn": "Warm storybook watercolor cross-section illustration of a yellow semi-submersible undersea expedition boat gliding across Avalon Bay on Catalina Island with the iconic round Catalina Casino rotunda behind; inside the underwater viewing cabin, a 6-year-old girl, her parents, and smiling grandma point excitedly at bright orange Garibaldi fish and starfish swimming through a glowing turquoise kelp forest.",
+  "catalina-front-street-walk": {
+    "path": "./images/catalina-front-street-walk.jpg",
+    "filename": "catalina-front-street-walk.jpg",
+    "alt": "温暖水彩绘本插画：卡塔利娜岛阿瓦隆平坦明媚的Front Street海滨步道上，手拎粉色蝴蝶结彩色太妃糖袋的6岁小女孩与爸爸妈妈、戴草帽的奶奶手牵手欢快漫步；一侧是挂着条纹遮阳篷、橱窗摆满棒棒糖与糖果罐的百年糖果小屋，另一侧是碧蓝阿瓦隆湾、绿色休闲木栈桥、圆形卡塔利娜会堂与远方海面上的白色大邮轮。",
+    "altEn": "Warm storybook watercolor illustration of the family of four holding hands along Avalon's flat, sunlit Front Street waterfront promenade on Catalina Island—the delighted 6-year-old girl carries a ribbon-tied bag of colorful saltwater taffy beside pastel candy shops filled with lollipops and jars, overlooking turquoise Avalon Bay, Green Pleasure Pier, the iconic round Catalina Casino, and a white cruise ship anchored offshore.",
     "width": 1152,
     "height": 864,
     "aspectRatio": "4/3"
@@ -1311,7 +1356,7 @@ const IMAGES_DATA = {
   const CLASSIC_COMBO_IDS = Array.isArray(TRIP_DATA.trip.classicComboIds)
     ? TRIP_DATA.trip.classicComboIds
     : [
-        'catalina-undersea-boat',
+        'catalina-front-street-walk',
         'catalina-golfcart-avalon',
         'cabo-glass-boat',
         'cabo-whale-watching',
@@ -1320,7 +1365,7 @@ const IMAGES_DATA = {
         'ensenada-paipai-bufadora',
       ];
 
-  const OFFICIAL_ICONS = ['🚢', '🎢', '🧭', '🏝️', '🐳', '🦭', '🏖️', '☀️'];
+  const OFFICIAL_ICONS = ['🚢', '🎢', '🧭', '🗺️', '🍽️', '⛳', '🏝️', '🐳', '🦭', '🏖️', '☀️'];
 
   const state = {
     filter: 'all',
@@ -1469,7 +1514,7 @@ const IMAGES_DATA = {
 
   function getDaySortRank(activity) {
     const day = activity.recommendedDay || '';
-    if (day.includes('12月22日') && day.includes('上午')) return 0;
+    if (activity.id === 'catalina-front-street-walk' || (day.includes('12月22日') && day.includes('方案A'))) return 0;
     if (day.includes('12月22日')) return 1;
     if (day.includes('12月24日')) return 2;
     if (day.includes('12月25日') && activity.id === 'cabo-whale-watching') return 3;
@@ -1640,6 +1685,15 @@ const IMAGES_DATA = {
           `
           : '';
 
+        const mapCtaHtml = port.id === 'catalina'
+          ? `
+            <a class="port-map-cta" href="./catalina-map.html">
+              <span aria-hidden="true">🗺️</span>
+              ${biInline('打开卡塔利娜双路线互动地图 →', 'Open Catalina Route & Map →', ' / ')}
+            </a>
+          `
+          : '';
+
         return `
           <article class="${cls}">
             <div class="port-postcard-head">
@@ -1656,6 +1710,7 @@ const IMAGES_DATA = {
             <p>${biBlock(port.datesZh, port.datesEn)}</p>
             <p>${biBlock(port.dockNoteZh, port.dockNoteEn)}</p>
             <p>${biBlock(port.vibeZh, port.vibeEn)}</p>
+            ${mapCtaHtml}
           </article>
         `;
       })
@@ -1690,9 +1745,14 @@ const IMAGES_DATA = {
             </div>
             <h3>${biBlock(slot.titleZh, slot.titleEn)}</h3>
             <p>${biBlock(slot.summaryZh, slot.summaryEn, true)}</p>
-            <button type="button" class="day-card-jump" data-jump-port="${esc(slot.port)}">
-              ${biInline('查看该港口活动 →', 'See port activities →', ' / ')}
-            </button>
+            <div class="day-card-actions">
+              <button type="button" class="day-card-jump" style="margin-block-start:0;padding-block-start:0;" data-jump-port="${esc(slot.port)}">
+                ${biInline('查看该港口活动 →', 'See port activities →', ' / ')}
+              </button>
+              ${slot.port === 'catalina'
+                ? `<a class="day-card-map-link" href="./catalina-map.html"><span aria-hidden="true">🗺️</span> ${biInline('双路线互动地图 →', 'Interactive Map →', ' / ')}</a>`
+                : ''}
+            </div>
           </article>
         `;
       })
@@ -1735,8 +1795,20 @@ const IMAGES_DATA = {
 
   function renderExternalLinksHtml(links) {
     return links
-      .map(
-        (link) => `
+      .map((link) => {
+        const isInternal = Boolean(link.internal || String(link.url || '').startsWith('./'));
+        if (isInternal) {
+          return `
+            <a
+              href="${esc(link.url)}"
+              class="ext-link-btn ext-link-btn--internal"
+            >
+              ${biStack(link.label, link.labelEn || link.source)}
+              <span class="ext-link-arrow" aria-hidden="true">→</span>
+            </a>
+          `;
+        }
+        return `
           <a
             href="${esc(link.url)}"
             target="_blank"
@@ -1746,8 +1818,8 @@ const IMAGES_DATA = {
             ${biStack(link.label, link.labelEn || link.source)}
             <span class="ext-link-arrow" aria-hidden="true">↗</span>
           </a>
-        `
-      )
+        `;
+      })
       .join('');
   }
 
@@ -1967,11 +2039,15 @@ const IMAGES_DATA = {
     grid.innerHTML = TRIP_DATA.officialLinks
       .map((item, idx) => {
         const icon = OFFICIAL_ICONS[idx] || '🔗';
+        const isInternal = Boolean(item.internal || String(item.url || '').startsWith('./'));
+        const attrs = isInternal ? '' : 'target="_blank" rel="noopener noreferrer"';
+        const cta = isInternal
+          ? biInline('打开专属互动地图页 →', 'Open Interactive Map Page →', ' · ')
+          : biInline('点击前往官网 ↗', 'Open Official Portal ↗', ' · ');
         return `
           <a
             href="${esc(item.url)}"
-            target="_blank"
-            rel="noopener noreferrer"
+            ${attrs}
             class="quick-link-card"
           >
             <div class="quick-link-top">
@@ -1980,7 +2056,7 @@ const IMAGES_DATA = {
             </div>
             <span class="quick-link-title">${biBlock(item.label, item.labelEn)}</span>
             <span class="quick-link-desc">${biBlock(item.description, item.descriptionEn)}</span>
-            <span class="quick-link-go">${biInline('点击前往官网 ↗', 'Open Official Portal ↗', ' · ')}</span>
+            <span class="quick-link-go">${cta}</span>
           </a>
         `;
       })

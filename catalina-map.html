@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang-mode="bilingual">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>卡塔利娜岛双路线互动地图 | Catalina Island Walk &amp; Golf Cart Route Map</title>
+  <meta name="description" content="2026年12月22日海洋赞礼号卡塔利娜岛阿瓦隆（不坐游船）中英文双语步行逛吃与2小时高尔夫球车环山路线互动地图、绘本路线图与7家周二地道美食指南。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏝️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="./catalina-map.js" defer></script>
+</head>
+<body class="cm-page">
+  <a href="#main-content" class="skip-link visually-hidden">
+    <span class="t-zh">跳到主要内容</span>
+    <span class="t-sep" aria-hidden="true"> / </span>
+    <span class="t-en" lang="en">Skip to main content</span>
+  </a>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner cm-header-inner">
+      <a href="./index.html" class="cm-back-link">
+        <span aria-hidden="true">←</span>
+        <span class="bilingual-stack-compact">
+          <span class="t-zh">返回总攻略</span>
+          <span class="t-en" lang="en">Back to Main Guide</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="卡塔利娜地图页导航 Catalina map navigation">
+        <ul>
+          <li>
+            <a class="nav-link" href="#compare-section">
+              <span class="t-zh">双方案对比</span>
+              <span class="t-en" lang="en">Compare</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#interactive-map">
+              <span class="t-zh">互动地图</span>
+              <span class="t-en" lang="en">Live Map</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#plan-walk">
+              <span class="t-zh">步行路线</span>
+              <span class="t-en" lang="en">Walk Plan</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#plan-golfcart">
+              <span class="t-zh">球车路线</span>
+              <span class="t-en" lang="en">Golf Cart</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#local-eats">
+              <span class="t-zh">地道美食</span>
+              <span class="t-en" lang="en">Local Eats</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-toggle" role="group" aria-label="语言显示模式 Language display mode">
+          <button type="button" class="lang-btn" data-lang-choice="bilingual" aria-pressed="true">中英</button>
+          <button type="button" class="lang-btn" data-lang-choice="zh" aria-pressed="false">中文</button>
+          <button type="button" class="lang-btn" data-lang-choice="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Hero Storybook Banner -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="cm-hero-banner">
+          <div class="festive-bunting">
+            <span class="sparkle" aria-hidden="true">🏝️</span>
+            <span class="festive-bunting-text">
+              <span class="t-zh">2026年12月22日 周二 · 7:00 AM – 6:00 PM · 卡塔利娜岛阿瓦隆（接驳港 · 同洛杉矶 PST 无时差 · 不坐游船专属指南）</span>
+              <span class="t-sep" aria-hidden="true"> · </span>
+              <span class="t-en" lang="en">Tue, Dec 22, 2026 · 7:00 AM – 6:00 PM · Avalon, Catalina Island (Tender · PST · No-Boat-Tour Guide)</span>
+            </span>
+            <span class="sparkle" aria-hidden="true">✨</span>
+          </div>
+
+          <div class="cm-hero-art-grid">
+            <div class="cm-hero-art-panel">
+              <img
+                src="./images/catalina-front-street-walk.jpg"
+                width="1152"
+                height="864"
+                fetchpriority="high"
+                alt="温暖水彩绘本插画：一家四口沿着卡塔利娜岛阿瓦隆阳光明媚的 Front Street 海滨步行街漫步逛街，路过彩色糖果屋与绿色木栈桥。Warm storybook watercolor illustration of the family of four strolling Avalon's sunny Front Street promenade beside colorful sweet shops and Green Pleasure Pier."
+              >
+              <span class="cm-hero-art-caption">
+                <span aria-hidden="true">🚶</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">方案 A · 零爬坡步行逛吃</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">Plan A · Flat Walk &amp; Eats</span>
+                </span>
+              </span>
+            </div>
+
+            <div class="cm-hero-art-panel">
+              <img
+                src="./images/catalina-golfcart-avalon.jpg"
+                width="1152"
+                height="864"
+                decoding="async"
+                alt="温暖水彩绘本插画：一家四口乘坐薄荷绿电动高尔夫球车在阿瓦隆山坡观景大道合影，俯瞰月牙港湾、白帆与海洋赞礼号。Warm storybook watercolor illustration of the family of four with a pastel-mint golf cart overlooking turquoise Avalon Bay and hillside cottages."
+              >
+              <span class="cm-hero-art-caption">
+                <span aria-hidden="true">⛳</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">方案 B · 2小时球车环山自驾</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">Plan B · 2-Hr Golf Cart Loop</span>
+                </span>
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-content">
+            <div class="hero-heading-group">
+              <div class="hero-kicker">
+                <span aria-hidden="true">🗺️</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">卡塔利娜岛专属路线与双模式互动地图</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">Dedicated Catalina Routes &amp; Dual Interactive Map</span>
+                </span>
+              </div>
+
+              <h1 class="hero-title">
+                <span class="t-zh">卡塔利娜岛 · 步行逛吃 &amp; 高尔夫球车双路线地图</span>
+                <span class="t-en" lang="en">Catalina Island · Walk &amp; Golf Cart Routes + Interactive Map</span>
+              </h1>
+
+              <p class="hero-subtitle bilingual-block">
+                <span class="t-zh">2026年12月22日（周二 7:00 AM – 6:00 PM）阿瓦隆不坐船专属攻略 · 含实时互动地图、绘本路线图与每站 Google Maps 一键导航</span>
+                <span class="t-en" lang="en">Tue, Dec 22, 2026 (7:00 AM – 6:00 PM) No-Boat-Tour Avalon Guide · Live Interactive Map, Storybook Diagram &amp; One-Tap Google Maps for Every Stop</span>
+              </p>
+            </div>
+
+            <div class="hero-actions" id="hero-gmaps-actions"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Side-by-Side Comparison Section -->
+    <section class="section-block" id="compare-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge">
+            <span aria-hidden="true">⚖️</span>
+            <span class="t-zh">双方案一目了然</span>
+            <span class="t-sep" aria-hidden="true">·</span>
+            <span class="t-en" lang="en">Side-by-Side Plan Comparison</span>
+          </span>
+          <h2>
+            <span class="t-zh">两种轻松玩法怎么选？（全家实测都不坐游船）</span>
+            <span class="t-en" lang="en">Compare Both No-Boat Plans at a Glance</span>
+          </h2>
+          <p class="bilingual-block" id="compare-hint"></p>
+        </div>
+
+        <div class="cm-compare-grid" id="cm-compare-grid"></div>
+      </div>
+    </section>
+
+    <!-- Dual-Mode Interactive Map Section (Leaflet OSM + Offline Storybook SVG) -->
+    <section class="section-block" id="interactive-map">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge">
+            <span aria-hidden="true">📍</span>
+            <span class="t-zh">真实 OSM 互动地图 + 离线绘本示意图</span>
+            <span class="t-sep" aria-hidden="true">·</span>
+            <span class="t-en" lang="en">Live OpenStreetMap + Offline Storybook SVG Diagram</span>
+          </span>
+          <h2>
+            <span class="t-zh">阿瓦隆双路线互动地图（点击任意地标导航）</span>
+            <span class="t-en" lang="en">Avalon Interactive Route &amp; Food Map</span>
+          </h2>
+          <p class="bilingual-block">
+            <span class="t-zh">可自由切换真实街景地图或离线绘本示意图，按图层筛选步行路线（W1–W6）、球车环线（G1–G5）与 7 家周二地道美食，点击任意图钉即可打开 Google Maps 导航！</span>
+            <span class="t-en" lang="en">Switch between the live OpenStreetMap and our offline storybook diagram, filter Walk (W1–W6), Golf Cart (G1–G5), or 7 Local Eats pins, and tap any marker for Google Maps!</span>
+          </p>
+        </div>
+
+        <div class="cm-map-shell">
+          <div class="cm-map-toolbar">
+            <div class="cm-tab-group" role="tablist" aria-label="地图视图切换 Map view mode">
+              <button
+                type="button"
+                class="cm-tab-btn"
+                role="tab"
+                id="tab-leaflet"
+                aria-selected="true"
+                aria-controls="panel-leaflet"
+                data-map-tab="leaflet"
+              >
+                <span aria-hidden="true">🗺️</span>
+                <span class="bilingual-stack-compact">
+                  <span class="t-zh">真实互动地图</span>
+                  <span class="t-en" lang="en">Live Map (OSM)</span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="cm-tab-btn"
+                role="tab"
+                id="tab-svg"
+                aria-selected="false"
+                aria-controls="panel-svg"
+                data-map-tab="svg"
+              >
+                <span aria-hidden="true">🎨</span>
+                <span class="bilingual-stack-compact">
+                  <span class="t-zh">绘本路线示意图</span>
+                  <span class="t-en" lang="en">Storybook SVG Map</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="cm-layer-group" role="group" aria-label="地图图层筛选 Map layer filter">
+              <button type="button" class="cm-layer-btn" data-layer="all" aria-pressed="true">
+                <span aria-hidden="true">✨</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">全部</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">All</span>
+                </span>
+              </button>
+              <button type="button" class="cm-layer-btn" data-layer="walk" aria-pressed="false">
+                <span aria-hidden="true">🚶</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">步行路线</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">Walk</span>
+                </span>
+              </button>
+              <button type="button" class="cm-layer-btn" data-layer="golfcart" aria-pressed="false">
+                <span aria-hidden="true">⛳</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">球车环线</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">Golf Cart</span>
+                </span>
+              </button>
+              <button type="button" class="cm-layer-btn" data-layer="eats" aria-pressed="false">
+                <span aria-hidden="true">🍽️</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">地道美食</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">Local Eats</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="cm-map-fallback-notice" id="map-fallback-notice" hidden></div>
+
+          <!-- Tab Panel 1: Live Leaflet Map -->
+          <div id="panel-leaflet" role="tabpanel" aria-labelledby="tab-leaflet">
+            <div id="leaflet-map" class="cm-leaflet-container" aria-label="卡塔利娜岛阿瓦隆实时互动地图 Avalon Catalina Island interactive map"></div>
+          </div>
+
+          <!-- Tab Panel 2: Self-Contained Offline Bilingual SVG Storybook Map -->
+          <div id="panel-svg" class="cm-svg-panel" role="tabpanel" aria-labelledby="tab-svg" hidden>
+            <div class="cm-svg-wrap" id="svg-map-container"></div>
+            <div class="cm-svg-inspector" id="svg-inspector"></div>
+          </div>
+
+          <div class="cm-map-legend">
+            <div class="cm-legend-badges">
+              <span class="cm-legend-dot">
+                <span class="cm-dot-swatch" style="background:#0f766e" aria-hidden="true"></span>
+                <span class="t-zh">W1–W6 步行路线（实线）</span>
+                <span class="t-sep" aria-hidden="true">·</span>
+                <span class="t-en" lang="en">Walk W1–W6 (Solid)</span>
+              </span>
+              <span class="cm-legend-dot">
+                <span class="cm-dot-swatch" style="background:#ea580c" aria-hidden="true"></span>
+                <span class="t-zh">G1–G5 高尔夫球车环线（虚线）</span>
+                <span class="t-sep" aria-hidden="true">·</span>
+                <span class="t-en" lang="en">Golf Cart G1–G5 (Dashed)</span>
+              </span>
+              <span class="cm-legend-dot">
+                <span class="cm-dot-swatch" style="background:#e11d48" aria-hidden="true"></span>
+                <span class="t-zh">🍽️ 周二地道美食 &amp; 甜品</span>
+                <span class="t-sep" aria-hidden="true">·</span>
+                <span class="t-en" lang="en">Tue Local Eats &amp; Sweets</span>
+              </span>
+            </div>
+            <span>
+              <span class="t-zh">小提示：点击下方任意站点卡片的「在地图上查看」可自动定位！</span>
+              <span class="t-sep" aria-hidden="true">·</span>
+              <span class="t-en" lang="en">Tip: Tap "Show on Map" on any card below to pan straight to it!</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plan A: Step-by-Step Walking Route -->
+    <section class="section-block" id="plan-walk">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge">
+            <span aria-hidden="true">🚶</span>
+            <span class="t-zh">方案 A · 全程零爬坡 1.5–2 公里</span>
+            <span class="t-sep" aria-hidden="true">·</span>
+            <span class="t-en" lang="en">Plan A · 100% Flat 1.5–2 km Roundtrip</span>
+          </span>
+          <h2 id="walk-section-title"></h2>
+          <p class="bilingual-block" id="walk-section-tagline"></p>
+          <div class="hero-actions" id="walk-route-cta" style="margin-block-start:0.6rem;"></div>
+        </div>
+
+        <ol class="cm-route-list" id="walk-stops-list"></ol>
+      </div>
+    </section>
+
+    <!-- Plan B: 2-Hr Golf Cart Scenic Drive -->
+    <section class="section-block tips-section" id="plan-golfcart">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge">
+            <span aria-hidden="true">⛳</span>
+            <span class="t-zh">方案 B · 2 小时环山观景自驾</span>
+            <span class="t-sep" aria-hidden="true">·</span>
+            <span class="t-en" lang="en">Plan B · 2-Hr Scenic Hillside Drive</span>
+          </span>
+          <h2 id="cart-section-title"></h2>
+          <p class="bilingual-block" id="cart-section-tagline"></p>
+          <div class="hero-actions" id="cart-route-cta" style="margin-block-start:0.6rem;"></div>
+        </div>
+
+        <div class="cm-rules-box" id="cart-rules-box"></div>
+        <ol class="cm-route-list" id="cart-stops-list"></ol>
+      </div>
+    </section>
+
+    <!-- Local Food & Sweets Guide (7 Tue-Open Spots) -->
+    <section class="section-block" id="local-eats">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge">
+            <span aria-hidden="true">🍽️</span>
+            <span class="t-zh">12月22日周二实测营业美食清单</span>
+            <span class="t-sep" aria-hidden="true">·</span>
+            <span class="t-en" lang="en">7 Reliable Tuesday-Open Dining &amp; Sweet Spots</span>
+          </span>
+          <h2>
+            <span class="t-zh">阿瓦隆地道海鲜餐厅、栈桥快餐 &amp; 百年甜品屋</span>
+            <span class="t-en" lang="en">Avalon Local Food, Waterfront Dining &amp; Sweets Guide</span>
+          </h2>
+          <p class="bilingual-block">
+            <span class="t-zh">已为您避开冬季周一/周二休业的 Avalon Grille！下方 7 家全部紧邻 Front Street 步行圈，点按钮即可打开 Google Maps 导航或官网菜单。</span>
+            <span class="t-en" lang="en">Skip winter Mon/Tue-closed Avalon Grille—all 7 picks below sit within easy flat walking distance of Front Street with verified Google Maps &amp; official links!</span>
+          </p>
+        </div>
+
+        <div class="cm-eats-filters" role="group" aria-label="按美食分类筛选 Filter local eats by category">
+          <button type="button" class="filter-pill" data-eat-filter="all" aria-pressed="true">
+            <span aria-hidden="true">✨</span>
+            <span class="bilingual-stack-compact">
+              <span class="t-zh">全部美食</span>
+              <span class="t-en" lang="en">All Eats</span>
+            </span>
+            <span class="filter-pill-count" data-eat-count="all">7</span>
+          </button>
+          <button type="button" class="filter-pill" data-eat-filter="seafood" aria-pressed="false">
+            <span aria-hidden="true">🐟</span>
+            <span class="bilingual-stack-compact">
+              <span class="t-zh">海景正餐</span>
+              <span class="t-en" lang="en">Seafood</span>
+            </span>
+            <span class="filter-pill-count" data-eat-count="seafood">3</span>
+          </button>
+          <button type="button" class="filter-pill" data-eat-filter="casual" aria-pressed="false">
+            <span aria-hidden="true">🍔</span>
+            <span class="bilingual-stack-compact">
+              <span class="t-zh">码头快餐</span>
+              <span class="t-en" lang="en">Pier Casual</span>
+            </span>
+            <span class="filter-pill-count" data-eat-count="casual">1</span>
+          </button>
+          <button type="button" class="filter-pill" data-eat-filter="sweet" aria-pressed="false">
+            <span aria-hidden="true">🍬</span>
+            <span class="bilingual-stack-compact">
+              <span class="t-zh">咖啡甜品</span>
+              <span class="t-en" lang="en">Sweets &amp; Coffee</span>
+            </span>
+            <span class="filter-pill-count" data-eat-count="sweet">3</span>
+          </button>
+        </div>
+
+        <div class="cm-eats-grid" id="local-eats-grid"></div>
+        <div class="cm-winter-note" id="winter-note-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" style="padding-block-end:3rem;">
+    <div class="container footer-inner">
+      <p class="footer-wish bilingual-block">
+        <span class="t-zh">🏝️ 祝一家四口在卡塔利娜岛阿瓦隆度过悠闲甜蜜的一天！🍦</span>
+        <span class="t-en" lang="en">Wishing our family of four a breezy, joyful Tuesday exploring Avalon on Catalina Island!</span>
+      </p>
+      <p class="footer-note bilingual-block">
+        <span class="t-zh">本页支持离线浏览（绘本路线示意图与全部地址信息均已内嵌）；在岛上连网时可点击任意 Google Maps 按钮直接导航。</span>
+        <span class="t-en" lang="en">Works locally offline with our built-in storybook SVG diagram and all addresses; tap any Google Maps button ashore for turn-by-turn directions!</span>
+      </p>
+      <a href="./index.html" class="btn btn-primary">
+        <span aria-hidden="true">←</span>
+        <span class="bilingual-inline">
+          <span class="t-zh">返回完整 8 晚邮轮总攻略</span>
+          <span class="t-sep" aria-hidden="true">/</span>
+          <span class="t-en" lang="en">Back to Full 8-Night Cruise Guide</span>
+        </span>
+      </a>
+    </div>
+  </footer>
+
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast" class="toast" aria-hidden="true"></div>
+</body>
+</html>
