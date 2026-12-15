@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang-mode="bilingual">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>卡波游艇码头步行 &amp; 免费沙滩互动地图 | Cabo Marina Walk &amp; Free Beaches Map</title>
+  <meta name="description" content="2026年12月24–26日海洋赞礼号卡波圣卢卡斯游艇码头0打车平路步行逛吃、2处附近免费公共沙滩（罐头厂与梅达诺）互动地图、离线绘本图与7家家庭美食指南。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛵</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="./cabo-marina-map.js" defer></script>
+</head>
+<body class="cm-page">
+  <a href="#main-content" class="skip-link visually-hidden">
+    <span class="t-zh">跳到主要内容</span>
+    <span class="t-sep" aria-hidden="true"> / </span>
+    <span class="t-en" lang="en">Skip to main content</span>
+  </a>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner cm-header-inner">
+      <a href="./index.html" class="cm-back-link">
+        <span aria-hidden="true">←</span>
+        <span class="bilingual-stack-compact">
+          <span class="t-zh">返回总攻略</span>
+          <span class="t-en" lang="en">Back to Main Guide</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="卡波码头地图页导航 Cabo Marina map navigation">
+        <ul>
+          <li>
+            <a class="nav-link" href="#compare-section">
+              <span class="t-zh">路线概览</span>
+              <span class="t-en" lang="en">Overview</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#interactive-map">
+              <span class="t-zh">互动地图</span>
+              <span class="t-en" lang="en">Live Map</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#plan-marina">
+              <span class="t-zh">码头步行</span>
+              <span class="t-en" lang="en">Core Walk</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#plan-beach">
+              <span class="t-zh">免费沙滩</span>
+              <span class="t-en" lang="en">Free Beaches</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#marina-eats">
+              <span class="t-zh">码头美食</span>
+              <span class="t-en" lang="en">Marina Eats</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-toggle" role="group" aria-label="语言显示模式 Language display mode">
+          <button type="button" class="lang-btn" data-lang-choice="bilingual" aria-pressed="true">中英</button>
+          <button type="button" class="lang-btn" data-lang-choice="zh" aria-pressed="false">中文</button>
+          <button type="button" class="lang-btn" data-lang-choice="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Hero Storybook Banner -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="cm-hero-banner">
+          <div class="festive-bunting">
+            <span class="sparkle" aria-hidden="true">🎄</span>
+            <span class="festive-bunting-text">
+              <span class="t-zh">2026年12月24–26日 · 卡波圣卢卡斯游艇码头（0 打车全平路 · 无需买日票 · 含 2 处免费公共沙滩 · ⏰ 卡波 MST = 船上时间 PST + 1 小时）</span>
+              <span class="t-sep" aria-hidden="true"> · </span>
+              <span class="t-en" lang="en">Dec 24–26, 2026 · Cabo San Lucas Marina (Zero-Taxi Flat Walk · 2 Free Beaches · ⏰ Cabo MST = Ship Time PST + 1 Hr)</span>
+            </span>
+            <span class="sparkle" aria-hidden="true">✨</span>
+          </div>
+
+          <div class="cm-hero-single-art">
+            <img
+              src="./images/cabo-marina-walk.jpg"
+              width="1152"
+              height="864"
+              fetchpriority="high"
+              alt="温暖水彩绘本插画：圣诞节阳光下，一家四口漫步在卡波游艇码头宽敞平坦的木栈道上，身旁停满白色游艇、可爱的野生海狮和大嘴鹈鹕在港边嬉戏，远方是暖阳沙滩与圣诞彩旗。Warm storybook watercolor illustration of the family of four strolling Cabo San Lucas Marina's sunny Christmas boardwalk with white yachts, a playful wild sea lion, pelican, and golden sandy cove."
+            >
+            <svg class="hero-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+              <path fill="currentColor" d="M0,36 C240,78 480,2 720,34 C960,66 1200,10 1440,38 L1440,70 L0,70 Z"></path>
+            </svg>
+          </div>
+
+          <div class="hero-content">
+            <div class="hero-heading-group">
+              <div class="hero-kicker">
+                <span aria-hidden="true">⛵</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">卡波游艇码头 &amp; 免费沙滩专属地图</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">Dedicated Cabo Marina Walk &amp; Free Beaches Map</span>
+                </span>
+              </div>
+
+              <h1 class="hero-title">
+                <span class="t-zh">卡波游艇码头 · 平路步行逛吃 &amp; 附近免费沙滩地图</span>
+                <span class="t-en" lang="en">Cabo San Lucas Marina · Waterfront Walk &amp; Free Public Beaches Map</span>
+              </h1>
+
+              <p class="hero-subtitle bilingual-block">
+                <span class="t-zh">2026年12月24–26日卡波圣诞过夜专属攻略 · 0 打车、无需买度假村日票、100% 平坦木栈道 + 2 处免费公共沙滩 + 每站 Google Maps 一键导航</span>
+                <span class="t-en" lang="en">Dec 24–26, 2026 Cabo Holiday Guide · Zero Taxis, No Resort Day Pass Needed, 100% Flat Boardwalk + 2 Free Public Beaches + One-Tap Google Maps for Every Stop</span>
+              </p>
+            </div>
+
+            <div class="port-tz-callout" style="margin-inline:auto;max-inline-size:780px;" id="hero-tz-alert"></div>
+            <div class="hero-actions" id="hero-gmaps-actions"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview Comparison Cards -->
+    <section class="section-block" id="compare-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge">
+            <span aria-hidden="true">🗺️</span>
+            <span class="t-zh">0 打车 · 0 门票免费沙滩</span>
+            <span class="t-sep" aria-hidden="true">·</span>
+            <span class="t-en" lang="en">Zero Taxis · $0 Free Public Beaches</span>
+          </span>
+          <h2>
+            <span class="t-zh">游艇码头平路环线 + 附近免费沙滩怎么搭配？</span>
+            <span class="t-en" lang="en">Core Marina Boardwalk vs. Free Public Beach Extensions</span>
+          </h2>
+          <p class="bilingual-block" id="compare-hint"></p>
+        </div>
+
+        <div class="cm-compare-grid" id="cm-compare-grid"></div>
+      </div>
+    </section>
+
+    <!-- Dual-Mode Interactive Map Section (Leaflet OSM + Offline Storybook SVG) -->
+    <section class="section-block" id="interactive-map">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge">
+            <span aria-hidden="true">📍</span>
+            <span class="t-zh">真实 OSM 互动地图 + 离线绘本示意图</span>
+            <span class="t-sep" aria-hidden="true">·</span>
+            <span class="t-en" lang="en">Live OpenStreetMap + Offline Storybook SVG Diagram</span>
+          </span>
+          <h2>
+            <span class="t-zh">卡波游艇码头 &amp; 免费沙滩互动地图（点击任意地标导航）</span>
+            <span class="t-en" lang="en">Cabo Marina &amp; Free Beaches Interactive Map</span>
+          </h2>
+          <p class="bilingual-block">
+            <span class="t-zh">自由切换真实街景地图或离线绘本图，按图层筛选码头核心环线（M1–M6）、2 处免费沙滩延伸（B1–B3）与 7 家家庭美食，点击图钉直接开启 Google Maps 导航！</span>
+            <span class="t-en" lang="en">Switch between live OpenStreetMap and our offline storybook diagram, filter Core Loop (M1–M6), Free Beaches (B1–B3), or 7 Family Eats pins, and tap any marker for Google Maps!</span>
+          </p>
+        </div>
+
+        <div class="cm-map-shell">
+          <div class="cm-map-toolbar">
+            <div class="cm-tab-group" role="tablist" aria-label="地图视图切换 Map view mode">
+              <button
+                type="button"
+                class="cm-tab-btn"
+                role="tab"
+                id="tab-leaflet"
+                aria-selected="true"
+                aria-controls="panel-leaflet"
+                data-map-tab="leaflet"
+              >
+                <span aria-hidden="true">🗺️</span>
+                <span class="bilingual-stack-compact">
+                  <span class="t-zh">真实互动地图</span>
+                  <span class="t-en" lang="en">Live Map (OSM)</span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="cm-tab-btn"
+                role="tab"
+                id="tab-svg"
+                aria-selected="false"
+                aria-controls="panel-svg"
+                data-map-tab="svg"
+              >
+                <span aria-hidden="true">🎨</span>
+                <span class="bilingual-stack-compact">
+                  <span class="t-zh">绘本路线示意图</span>
+                  <span class="t-en" lang="en">Storybook SVG Map</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="cm-layer-group" role="group" aria-label="地图图层筛选 Map layer filter">
+              <button type="button" class="cm-layer-btn" data-layer="all" aria-pressed="true">
+                <span aria-hidden="true">✨</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">全部</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">All</span>
+                </span>
+              </button>
+              <button type="button" class="cm-layer-btn" data-layer="marina" aria-pressed="false">
+                <span aria-hidden="true">🚶</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">码头环线</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">Core Loop</span>
+                </span>
+              </button>
+              <button type="button" class="cm-layer-btn" data-layer="beach" aria-pressed="false">
+                <span aria-hidden="true">🏖️</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">免费沙滩</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">Free Beaches</span>
+                </span>
+              </button>
+              <button type="button" class="cm-layer-btn" data-layer="eats" aria-pressed="false">
+                <span aria-hidden="true">🍽️</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">码头美食</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">Marina Eats</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="cm-map-fallback-notice" id="map-fallback-notice" hidden></div>
+
+          <!-- Tab Panel 1: Live Leaflet Map -->
+          <div id="panel-leaflet" role="tabpanel" aria-labelledby="tab-leaflet">
+            <div id="leaflet-map" class="cm-leaflet-container" aria-label="卡波圣卢卡斯游艇码头实时互动地图 Cabo San Lucas Marina interactive map"></div>
+          </div>
+
+          <!-- Tab Panel 2: Self-Contained Offline Bilingual SVG Storybook Map -->
+          <div id="panel-svg" class="cm-svg-panel" role="tabpanel" aria-labelledby="tab-svg" hidden>
+            <div class="cm-svg-wrap" id="svg-map-container"></div>
+            <div class="cm-svg-inspector" id="svg-inspector"></div>
+          </div>
+
+          <div class="cm-map-legend">
+            <div class="cm-legend-badges">
+              <span class="cm-legend-dot">
+                <span class="cm-dot-swatch" style="background:#0f766e" aria-hidden="true"></span>
+                <span class="t-zh">M1–M6 码头核心平路（实线）</span>
+                <span class="t-sep" aria-hidden="true">·</span>
+                <span class="t-en" lang="en">Marina M1–M6 (Solid)</span>
+              </span>
+              <span class="cm-legend-dot">
+                <span class="cm-dot-swatch" style="background:#d97706" aria-hidden="true"></span>
+                <span class="t-zh">B1–B3 免费公共沙滩延伸（虚线）</span>
+                <span class="t-sep" aria-hidden="true">·</span>
+                <span class="t-en" lang="en">Free Beaches B1–B3 (Dashed)</span>
+              </span>
+              <span class="cm-legend-dot">
+                <span class="cm-dot-swatch" style="background:#e11d48" aria-hidden="true"></span>
+                <span class="t-zh">🍽️ 家庭友好美食 &amp; 哈根达斯</span>
+                <span class="t-sep" aria-hidden="true">·</span>
+                <span class="t-en" lang="en">Family Eats &amp; Gelato</span>
+              </span>
+            </div>
+            <span>
+              <span class="t-zh">小提示：点击下方任意卡片「在地图上查看」可自动定位！</span>
+              <span class="t-sep" aria-hidden="true">·</span>
+              <span class="t-en" lang="en">Tip: Tap "Show on Map" on any stop below to pan straight to it!</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Marina Walking Loop (M1 - M6) -->
+    <section class="section-block" id="plan-marina">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge">
+            <span aria-hidden="true">🚶</span>
+            <span class="t-zh">核心路线 · 0 打车平路 1.5–2 公里</span>
+            <span class="t-sep" aria-hidden="true">·</span>
+            <span class="t-en" lang="en">Core Loop · Zero-Taxi 1.5–2 km Flat Boardwalk</span>
+          </span>
+          <h2 id="marina-section-title"></h2>
+          <p class="bilingual-block" id="marina-section-tagline"></p>
+          <div class="hero-actions" id="marina-route-cta" style="margin-block-start:0.6rem;"></div>
+        </div>
+
+        <ol class="cm-route-list" id="marina-stops-list"></ol>
+      </div>
+    </section>
+
+    <!-- Free Public Beaches Extension (B1 - B3) -->
+    <section class="section-block tips-section" id="plan-beach">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge">
+            <span aria-hidden="true">🏖️</span>
+            <span class="t-zh">🆓 2 处免费公共沙滩 · 无需买日票</span>
+            <span class="t-sep" aria-hidden="true">·</span>
+            <span class="t-en" lang="en">🆓 2 FREE Public Beaches · $0 Day Pass</span>
+          </span>
+          <h2 id="beach-section-title"></h2>
+          <p class="bilingual-block" id="beach-section-tagline"></p>
+          <div class="hero-actions" id="beach-route-cta" style="margin-block-start:0.6rem;"></div>
+        </div>
+
+        <div id="beach-safety-box" style="margin-block-end:1.25rem;"></div>
+        <ol class="cm-route-list" id="beach-stops-list"></ol>
+      </div>
+    </section>
+
+    <!-- Cabo Marina Family Eats & Restrooms Guide -->
+    <section class="section-block" id="marina-eats">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge">
+            <span aria-hidden="true">🍽️</span>
+            <span class="t-zh">远离吵闹酒吧 · 7 家亲子 &amp; 长辈友好美食</span>
+            <span class="t-sep" aria-hidden="true">·</span>
+            <span class="t-en" lang="en">7 Curated Non-Party Family Eats &amp; Gelato Stops</span>
+          </span>
+          <h2>
+            <span class="t-zh">卡波游艇码头临水餐厅、地道塔可 &amp; 空调冰淇淋</span>
+            <span class="t-en" lang="en">Cabo Marina Waterfront Dining, Tacos &amp; Gelato Guide</span>
+          </h2>
+          <p class="bilingual-block">
+            <span class="t-zh">精选码头步行圈内 7 家不喧闹、有遮阴或室内空调的家庭友好餐厅与甜品店，全部附带圣诞节营业贴士与 Google Maps 一键导航！</span>
+            <span class="t-en" lang="en">Seven curated, non-party family favorites within easy flat walking distance of the Marina—complete with holiday tips, official sites &amp; Google Maps links!</span>
+          </p>
+        </div>
+
+        <div class="cm-eats-filters" role="group" aria-label="按美食分类筛选 Filter Marina eats by category">
+          <button type="button" class="filter-pill" data-eat-filter="all" aria-pressed="true">
+            <span aria-hidden="true">✨</span>
+            <span class="bilingual-stack-compact">
+              <span class="t-zh">全部美食</span>
+              <span class="t-en" lang="en">All Eats</span>
+            </span>
+            <span class="filter-pill-count" data-eat-count="all">7</span>
+          </button>
+          <button type="button" class="filter-pill" data-eat-filter="waterfront" aria-pressed="false">
+            <span aria-hidden="true">🌊</span>
+            <span class="bilingual-stack-compact">
+              <span class="t-zh">临水餐厅</span>
+              <span class="t-en" lang="en">Waterfront</span>
+            </span>
+            <span class="filter-pill-count" data-eat-count="waterfront">3</span>
+          </button>
+          <button type="button" class="filter-pill" data-eat-filter="tacos" aria-pressed="false">
+            <span aria-hidden="true">🌮</span>
+            <span class="bilingual-stack-compact">
+              <span class="t-zh">地道塔可</span>
+              <span class="t-en" lang="en">Tacos</span>
+            </span>
+            <span class="filter-pill-count" data-eat-count="tacos">2</span>
+          </button>
+          <button type="button" class="filter-pill" data-eat-filter="sweet" aria-pressed="false">
+            <span aria-hidden="true">🍦</span>
+            <span class="bilingual-stack-compact">
+              <span class="t-zh">冰淇淋咖啡</span>
+              <span class="t-en" lang="en">Sweets &amp; Coffee</span>
+            </span>
+            <span class="filter-pill-count" data-eat-count="sweet">2</span>
+          </button>
+        </div>
+
+        <div class="cm-eats-grid" id="marina-eats-grid"></div>
+        <div class="cm-winter-note" id="holiday-tips-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" style="padding-block-end:3rem;">
+    <div class="container footer-inner">
+      <p class="footer-wish bilingual-block">
+        <span class="t-zh">🎄 祝一家四口在卡波游艇码头和金色沙滩度过一个阳光温暖的圣诞节！🌊</span>
+        <span class="t-en" lang="en">Wishing our family of four a sunny, relaxed Christmas strolling Cabo Marina &amp; free golden beaches!</span>
+      </p>
+      <p class="footer-note bilingual-block">
+        <span class="t-zh">本页支持离线浏览（绘本路线示意图与全部地址均已内嵌）；牢记卡波当地时间 MST 比船上时间 PST 快 1 小时！</span>
+        <span class="t-en" lang="en">Works locally offline with our built-in storybook SVG diagram and all addresses; remember Cabo MST is 1 hour ahead of Ship Time PST!</span>
+      </p>
+      <div class="hero-actions">
+        <a href="./index.html" class="btn btn-primary">
+          <span aria-hidden="true">←</span>
+          <span class="bilingual-inline">
+            <span class="t-zh">返回完整 8 晚邮轮总攻略</span>
+            <span class="t-sep" aria-hidden="true">/</span>
+            <span class="t-en" lang="en">Back to Full 8-Night Cruise Guide</span>
+          </span>
+        </a>
+        <a href="./catalina-map.html" class="btn btn-outline">
+          <span aria-hidden="true">🏝️</span>
+          <span class="bilingual-inline">
+            <span class="t-zh">查看卡塔利娜岛地图 →</span>
+            <span class="t-sep" aria-hidden="true">/</span>
+            <span class="t-en" lang="en">Catalina Map →</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast" class="toast" aria-hidden="true"></div>
+</body>
+</html>

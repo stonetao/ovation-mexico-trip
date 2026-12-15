@@ -437,7 +437,7 @@ html[data-lang-mode="en"] .kid-bubble .t-en {
   color: var(--coral-deep);
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1080px) {
   .main-nav {
     display: none;
   }
@@ -2603,6 +2603,37 @@ dialog[open]:where(:not([data-closing]))::backdrop {
   color: #e0f2fe;
 }
 
+.cm-nav-cabo-link {
+  background: var(--bg-seafoam);
+  border: 1.5px solid #5eead4;
+  color: var(--teal-deep);
+}
+
+.cm-nav-cabo-link:hover {
+  background: var(--teal-deep);
+  border-color: var(--teal-deep);
+  color: #ffffff;
+}
+
+.cm-nav-cabo-link:hover .t-en {
+  color: #ccfbf1;
+}
+
+.cm-hero-single-art {
+  position: relative;
+  background: var(--bg-seafoam);
+  overflow: clip;
+}
+
+.cm-hero-single-art img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 3;
+  max-block-size: 420px;
+  object-fit: cover;
+  object-position: center;
+}
+
 .cm-hero-banner {
   position: relative;
   border-radius: var(--radius-xl);
@@ -2816,9 +2847,15 @@ dialog[open]:where(:not([data-closing]))::backdrop {
   border-color: var(--teal-deep);
 }
 
-.cm-layer-btn[data-layer="golfcart"][aria-pressed="true"] {
+.cm-layer-btn[data-layer="golfcart"][aria-pressed="true"],
+.cm-layer-btn[data-layer="beach"][aria-pressed="true"] {
   background: #c2410c;
   border-color: #c2410c;
+}
+
+.cm-layer-btn[data-layer="marina"][aria-pressed="true"] {
+  background: var(--teal-deep);
+  border-color: var(--teal-deep);
 }
 
 .cm-layer-btn[data-layer="eats"][aria-pressed="true"] {
@@ -2898,6 +2935,11 @@ dialog[open]:where(:not([data-closing]))::backdrop {
 
 .cm-pin-badge--walk {
   background: #0f766e;
+}
+
+.cm-pin-badge--cart,
+.cm-pin-badge--beach {
+  background: #d97706;
 }
 
 .cm-pin-badge--cart {
@@ -3230,12 +3272,14 @@ dialog[open]:where(:not([data-closing]))::backdrop {
   flex-shrink: 0;
 }
 
-.cm-eat-cat--seafood {
+.cm-eat-cat--seafood,
+.cm-eat-cat--waterfront {
   background: var(--bg-sky);
   color: var(--sky-deep);
 }
 
-.cm-eat-cat--casual {
+.cm-eat-cat--casual,
+.cm-eat-cat--tacos {
   background: var(--bg-seafoam);
   color: var(--teal-dark);
 }

@@ -18,7 +18,7 @@ const TRIP_DATA = {
       "catalina-golfcart-avalon",
       "cabo-glass-boat",
       "cabo-whale-watching",
-      "cabo-medano-resort-daypass",
+      "cabo-marina-walk",
       "cabo-glass-factory-sjc",
       "ensenada-paipai-bufadora"
     ],
@@ -184,10 +184,10 @@ const TRIP_DATA = {
         "dayLabelEn": "Fri Dec 25 · Cabo Christmas Day",
         "port": "cabo",
         "emoji": "🐳",
-        "titleZh": "实测可订观鲸（PezGato / Cabo Adventures）+ Medano Hotel 日票",
-        "titleEn": "Verified Whale Watch + Medano Hotel & Spa Day Pass",
-        "summaryZh": "⚠️ 卡波 MST 比船上时间 PST 快 1 小时！Sunrider、Viator 双体船、Casa Dorada 与码头海豚均已售罄；首选 PezGato（9:00/12:00，$255.50）或 Cabo Adventures（12/14/15点，$291.18）观鲸，搭配 Medano Hotel & Spa ResortPass（3大1小 $262）晒暖冬太阳！",
-        "summaryEn": "⚠️ Cabo (MST) is 1 hr ahead of Ship Time (PST)! Book verified Dec 25 openings: PezGato (9am/12pm, $255.50 for 4) or Cabo Adventures (12/2/3pm, $291.18 for 4) whale watch + Medano Hotel & Spa ResortPass ($262 for 3 adults + 1 child). (Sunrider, Viator catamaran, Casa Dorada & Marina dolphins are sold out.)"
+        "titleZh": "实测可订观鲸（PezGato / Cabo Adventures）+ 游艇码头步行逛吃 & 免费沙滩",
+        "titleEn": "Verified Whale Watch + Relaxed Cabo Marina Walk & Free Beaches",
+        "summaryZh": "⚠️ 卡波 MST 比船上时间 PST 快 1 小时！Sunrider、Viator 双体船与码头海豚均已售罄；首选 PezGato（9:00/12:00，$255.50）或 Cabo Adventures（12/14/15点，$291.18）观鲸，搭配 0 打车卡波游艇码头平路漫步、天堂港空调商场与免费公共沙滩（罐头厂 / 梅达诺）！详见「卡波码头地图」。",
+        "summaryEn": "⚠️ Cabo (MST) is 1 hr ahead of Ship Time (PST)! Book verified Dec 25 openings: PezGato (9am/12pm, $255.50/4) or Cabo Adventures (12/2/3pm, $291.18/4) whale watch + zero-taxi Cabo Marina Waterfront Walk, A/C Puerto Paraíso Mall & nearby FREE public beaches! (Sunrider, Viator catamaran & Marina dolphins are sold out.)"
       },
       {
         "dayLabel": "12/26 周六上午 · 卡波",
@@ -286,20 +286,29 @@ const TRIP_DATA = {
       "source": "Royal Caribbean"
     },
     {
-      "label": "ResortPass · Medano Hotel & Spa（12/25 实测可订）",
-      "labelEn": "ResortPass · Medano Hotel & Spa (Dec 25 Pick)",
-      "description": "12/25 圣诞节 3大1小总价 $262（替代已售罄的 Casa Dorada）",
-      "descriptionEn": "Verified Dec 25 family pass ($262 for 3 adults + 1 child; Casa Dorada sold out)",
-      "url": "https://www.resortpass.com/hotels/medano-hotel-and-spa",
-      "source": "ResortPass"
+      "label": "🗺️ 卡波游艇码头步行 & 免费沙滩地图（站内专属页）",
+      "labelEn": "🗺️ Cabo Marina Walk & Free Beaches Map (Interactive Guide)",
+      "description": "0 打车码头平路环线、2 处免费公共沙滩、7 家家庭美食与每站 Google Maps 导航",
+      "descriptionEn": "Dedicated bilingual interactive map of Cabo Marina boardwalk, 2 free public beaches & 7 family eats",
+      "url": "./cabo-marina-map.html",
+      "source": "Cabo Marina Map",
+      "internal": true
     },
     {
-      "label": "ResortPass 卡波全部日票查询",
-      "labelEn": "ResortPass · All Cabo Hotel Day Passes",
-      "description": "实时比价洛斯卡沃斯其他度假村泳池/沙滩日票",
-      "descriptionEn": "Compare live pool, beach lounger & cabana day passes in Los Cabos",
-      "url": "https://www.resortpass.com/s/mx/bcs/hotel-day-passes",
-      "source": "ResortPass"
+      "label": "洛斯卡沃斯旅游局 · Cabo 游艇码头官方指南",
+      "labelEn": "Visit Los Cabos · Cabo Marina Official Guide",
+      "description": "探索 Cabo Marina 游艇步道、Puerto Paraíso 商场与海滨美食",
+      "descriptionEn": "Official visitor guide to Cabo San Lucas Marina boardwalk & Puerto Paraíso Mall",
+      "url": "https://www.visitloscabos.travel/blog/post/fun-starts-at-the-cabo-san-lucas-marina/",
+      "source": "Visit Los Cabos"
+    },
+    {
+      "label": "Cabo 邮轮码头周边免费公共海滩实用攻略",
+      "labelEn": "Free Beaches Near Cabo Cruise Port Guide",
+      "description": "步行前往 Playa Empacadora（罐头厂）与梅达诺免费沙滩指南",
+      "descriptionEn": "Walking guide to free Playa Empacadora (Cannery Beach) & Playa El Médano public access",
+      "url": "https://www.cabosanlucasbeaches.com/cabo-cruise-port-beaches/",
+      "source": "Cabo Beaches Guide"
     }
   ],
   "preDepartureTips": [
@@ -310,8 +319,8 @@ const TRIP_DATA = {
       "titleEn": "Christmas Week Is Selling Out Fast—Lock Verified Slots Now",
       "badgeZh": "实时预警",
       "badgeEn": "Live Alert",
-      "contentZh": "经实时核查：12月25日圣诞节当天 Sunrider、Viator 豪华双体观鲸船、Casa Dorada 家庭日票及卡波码头海豚均已售罄！目前仍有余位的优质项目——PezGato / Cabo Adventures 观鲸、Medano Hotel & Spa（ResortPass $262）、12/24 14:00/14:30 全透明船（$78.60）及 12/28 8:30 AM 恩塞纳达包车——建议立刻锁定。",
-      "contentEn": "Live check alert: Sunrider, Viator Luxury Catamaran, Casa Dorada family passes, and Cabo Marina Dolphins are already SOLD OUT for Dec 25! Lock in remaining verified spots ASAP: PezGato / Cabo Adventures whale watching, Medano Hotel & Spa ResortPass ($262), Dec 24 2:00/2:30 PM Clear Boat ($78.60), and Dec 28 8:30 AM Ensenada private van."
+      "contentZh": "经实时核查：12月25日圣诞节当天 Sunrider、Viator 豪华双体观鲸船及卡波码头海豚均已售罄！目前仍有余位的优质项目——PezGato / Cabo Adventures 观鲸、12/24 14:00/14:30 全透明船（$78.60）、圣诞码头临水餐厅订位及 12/28 8:30 AM 恩塞纳达包车——建议立刻锁定。",
+      "contentEn": "Live check alert: Sunrider, Viator Luxury Catamaran, and Cabo Marina Dolphins are already SOLD OUT for Dec 25! Lock in remaining verified spots ASAP: PezGato / Cabo Adventures whale watching, Dec 24 2:00/2:30 PM Clear Boat ($78.60), Dec 25 waterfront lunch reservations, and Dec 28 8:30 AM Ensenada private van."
     },
     {
       "id": "tip-ship-time",
@@ -320,7 +329,7 @@ const TRIP_DATA = {
       "titleEn": "Critical 1-Hour Time Difference: Cabo (MST) = Ship Time (PST) + 1 Hr",
       "badgeZh": "防误船",
       "badgeEn": "Time Alert",
-      "contentZh": "卡塔利娜岛（12/22）和恩塞纳达（12/28）与洛杉矶同为太平洋时间 PST（UTC-8），没有时差；但卡波圣卢卡斯（12/24–26）采用山地时间 MST（UTC-7），比船上时间（PST）快整整 1 小时！预约 12/24–26 的第三方船票/观鲸/日票时务必核对当地 MST 时间，而回码头登船则严格以船方公布的 Ship Time 为准，手机建议关闭自动时区！",
+      "contentZh": "卡塔利娜岛（12/22）和恩塞纳达（12/28）与洛杉矶同为太平洋时间 PST（UTC-8），没有时差；但卡波圣卢卡斯（12/24–26）采用山地时间 MST（UTC-7），比船上时间（PST）快整整 1 小时！预约 12/24–26 的第三方船票/观鲸/餐厅时务必核对当地 MST 时间，而回码头登船则严格以船方公布的 Ship Time 为准，手机建议关闭自动时区！",
       "contentEn": "Catalina Island (Dec 22) and Ensenada (Dec 28) share PST (UTC-8) with Los Angeles, but Cabo San Lucas (Dec 24–26) is on MST (UTC-7)—1 FULL HOUR AHEAD of Ship Time (PST)! Double-check local MST tour start times when booking Dec 24–26 vendors, turn off automatic phone time zones ashore, and follow Ship Time for every all-aboard deadline."
     },
     {
@@ -684,88 +693,90 @@ const TRIP_DATA = {
       ]
     },
     {
-      "id": "cabo-medano-resort-daypass",
+      "id": "cabo-marina-walk",
       "port": "cabo",
       "isTopPick": true,
       "availabilityStatus": "verified",
-      "availabilityBadgeZh": "✅ 12/25 首选日票：Medano Hotel & Spa（$262）",
-      "availabilityBadgeEn": "✅ Dec 25 Pick: Medano Hotel & Spa ($262)",
-      "availabilityNoteZh": "✅ 12月25日实测可订：ResortPass 上 Medano Hotel and Spa 3位成人 + 1位儿童总价 $262！❌ 原备选 Casa Dorada 12/25 家庭泳池/沙滩通票已售罄（仅余 18+ 成人 Spa）。注意卡波 MST 比船上 PST 快 1 小时。",
-      "availabilityNoteEn": "✅ Confirmed Dec 25 Day Pass: Medano Hotel and Spa on ResortPass ($262 total for 3 adults + 1 child)! ❌ Casa Dorada is SOLD OUT for families on Dec 25 (18+ spa only). Note: Cabo MST = Ship Time PST + 1 hr.",
-      "recommendedDay": "12月25日 圣诞节全天",
-      "recommendedDayEn": "Fri Dec 25 · Christmas Full Day",
-      "titleZh": "梅达诺海滩酒店度假村一日通票",
-      "titleEn": "Medano Hotel & Spa Resort Day Pass",
-      "subtitleEn": "Medano Hotel and Spa Day Pass via ResortPass (Dec 25 Pick)",
-      "emoji": "🏖️",
-      "kidPitchZh": "圣诞节不用穿厚棉袄啦！我们要在暖暖的阳光泳池里打水仗、去梅达诺金色沙滩堆大城堡，累了就和爷爷奶奶躺在遮阳大躺椅上喝甜滋滋的芒果汁！",
-      "kidPitchEn": "No winter coats this Christmas! Splash in a sunny resort pool, build sandcastles near golden Médano Beach, and sip sweet mango smoothies with Grandma under a big shady poolside umbrella!",
-      "summaryZh": "圣诞节最省心舒适的暖冬躺平方案！经实时核查，梅达诺海滩的 **Casa Dorada 12月25日家庭日票已售罄（仅余 18+ 成人 Spa）**；现将圣诞节头号推荐更新为 **ResortPass 上的 Medano Hotel and Spa（3 位成人 + 1 位儿童总价 $262）**！坐拥梅达诺海滩核心区位，步行数分钟即达可游泳海湾，酒店内配有明亮温水泳池、舒适遮阳躺椅、干净冲淋更衣室与餐厅酒吧，全家观完早场鲸鱼后过来吃圣诞午餐泡泳池超级完美。（Pueblo Bonito Rosé 与 Villa del Palmar 仍偏会员制，需直接致电酒店询问。）",
-      "summaryEn": "Our #1 relaxing warm-weather Christmas plan! Live check shows **Casa Dorada is SOLD OUT for families on Dec 25 (18+ spa passes only)**—so **Medano Hotel and Spa on ResortPass ($262 total for 3 adults + 1 child)** is now our verified Christmas Day winner! Located right in the Médano Beach district steps from Cabo's calm swimmable bay, it includes pool access, shaded loungers, spotless showers, and poolside dining—easy to pair with morning whale watching or enjoy all day. (Pueblo Bonito Rosé & Villa del Palmar remain guest/member-focused; inquire directly if desired.)",
-      "kidNoteZh": "阳光泳池 + 近在咫尺的平缓梅达诺海滩，6岁小女孩带个挖沙桶和泳圈就能开心泡一下午，比直接去无遮阴的公共海滩舒服安全得多！",
-      "kidNoteEn": "Sparkling resort pool plus easy access to calm Médano Beach—bring a sand bucket and floaties for hours of splashy Christmas fun with proper restrooms and shade.",
-      "seniorNoteZh": "全场最治愈放松的安排！有遮阳伞躺椅、空调休息空间、干净洗手间和热乎餐食，60岁长辈完全不用暴走晒太阳，从码头打车仅约 8 分钟即达，随时可回船休息。",
-      "seniorNoteEn": "The single most restful choice of the trip: shaded loungers, spotless restrooms, easy dining, and just an ~8-minute taxi from the Marina—zero rushing or long walking.",
+      "availabilityBadgeZh": "✅ 12/25 圣诞首推 · 0 打车平路 + 2 处免费公共沙滩",
+      "availabilityBadgeEn": "✅ Dec 25 Pick · Zero-Taxi Flat Walk + 2 Free Public Beaches",
+      "availabilityNoteZh": "✅ 完美衔接 12/25 观鲸，完全无需打车或购买酒店收费通行证！下邮轮接驳船就是 100% 平坦木栈道：看游艇与野生海狮、吹 Puerto Paraíso 商场空调（干净洗手间 + 哈根达斯），还可步行直达 **2 处免费公共沙滩**（Playa Empacadora 距码头 6–8 分钟 / 梅达诺公共入口距商场 10–12 分钟）。⚠️ 严禁去西侧太平洋海滩（Solmar / Divorce Beach）下水！注意卡波 MST 比船上 PST 快 1 小时。",
+      "availabilityNoteEn": "✅ Pairs seamlessly with Dec 25 Whale Watching—zero taxis or paid day passes needed! Step straight off the tender onto a 100% flat boardwalk (wild sea lions, A/C Puerto Paraíso Mall w/ clean restrooms & Häagen-Dazs) plus walkable access to **2 FREE calm public beaches** (Playa Empacadora 6–8 min from pier & Playa El Médano 10–12 min from Mall). ⚠️ Never swim on Pacific-side beaches! Note: Cabo MST = Ship Time PST + 1 hr.",
+      "recommendedDay": "12月25日 圣诞节（搭配观鲸半日/全天）",
+      "recommendedDayEn": "Fri Dec 25 · Christmas Day (Pairs w/ Whale Watch)",
+      "titleZh": "卡波游艇码头悠闲步行逛吃 + 圣诞灯饰 & 免费沙滩",
+      "titleEn": "Cabo Marina Waterfront Walk, Sea Lions & Free Public Beaches",
+      "subtitleEn": "Zero-Taxi Flat Boardwalk · Puerto Paraíso Mall · Free Cannery & Médano Beaches",
+      "emoji": "🚶",
+      "kidPitchZh": "圣诞节在阳光闪闪的大游艇码头散步寻宝啦！去渔船边找胖乎乎的野生大海狮和大嘴鹈鹕、隔着栏杆偷看小海豚、在空调大商场圣诞树下吃哈根达斯，还能光脚跑去附近两处免费金色沙滩堆大城堡！",
+      "kidPitchEn": "Go on a sunny Christmas boardwalk adventure! Spot chunky wild sea lions & pelicans by the fishing boats, peek at dolphins from the pier, eat Häagen-Dazs under the mall's giant Christmas tree, and build sandcastles at two FREE golden beaches!",
+      "summaryZh": "比高价酒店收费项目更自由、更省心、零打车的圣诞节黄金搭配！走出邮轮接驳码头（API Terminal）即可沿 100% 平坦铺装的马蹄形木栈道慢慢逛：看满港游艇和渔船边讨鱼吃的野生海狮与鹈鹕、顺路隔栏免费远眺 Cabo Dolphins 海豚池、逛彩色手工艺品摊、在全空调的 **Puerto Paraíso 商场**吹冷气上干净家庭洗手间吃哈根达斯、去 **Solomon's Landing / Captain Tony's** 临水吃圣诞午餐；想玩沙踩水还有 **2 处 100% 免费公共沙滩**：码头左转仅 6–8 分钟的 **Playa Empacadora（罐头厂海滩）**，或从商场平走 10–12 分钟的 **Playa El Médano 免费海滩入口**（避开危险的太平洋侧暗流海滩）！详见专属「卡波码头互动地图」。",
+      "summaryEn": "A stress-free, zero-taxi Christmas Day itinerary right outside the cruise tender pier! Stroll the 100% flat horseshoe Marina boardwalk to watch yachts, wild sea lions, and pelicans beside returning fishing boats, grab a free peek at the Cabo Dolphins lagoon, browse colorful artisan stalls, cool off inside air-conditioned **Puerto Paraíso Mall** (festive Christmas tree, spotless restrooms & Häagen-Dazs), and enjoy family-friendly waterfront dining at **Solomon's Landing** or **Captain Tony's**. Want golden sand for $0? Walk 6–8 min left from the pier to **Playa Empacadora (Cannery Beach)** or 10–12 min from the Mall to **Playa El Médano Public Beach Access** (never swim on rough Pacific-side beaches!). Explore every stop on our dedicated Cabo Marina Interactive Map!",
+      "kidNoteZh": "看野生海狮 & 鹈鹕、免费瞥见海豚池、商场大圣诞树 + 哈根达斯，再加上免费沙滩挖沙踏浪，6 岁小女孩玩到舍不得回船！（罐头厂海滩近航道请贴近岸边浅水玩；太平洋侧海滩绝对不下水。）",
+      "kidNoteEn": "Wild sea lions, pelicans, dolphin peeks, mall Christmas tree + Häagen-Dazs, and free sandcastle beaches keep a 6-year-old beaming all day! (At Cannery Beach, stay close to shore away from harbor boats; strictly no Pacific-side swimming.)",
+      "seniorNoteZh": "100% 零爬坡、零打车！Puerto Paraíso 室内大商场有 22°C 舒爽空调、电梯和全码头最干净的洗手间，走累了随时进去坐下喝咖啡吹冷气；若延至梅达诺免费沙滩，回程还可坐约 $5 的水上小艇 3 分钟直接横渡回接驳码头，超省脚力！",
+      "seniorNoteEn": "Zero hills and zero taxis! Air-conditioned Puerto Paraíso Mall offers spotless modern restrooms, elevators, and plenty of cool seating midway through the walk. If you extend to free Médano Beach, a cheap ~$5 water taxi zips you straight back across the harbor!",
       "highlightsZh": [
-        "12/25 实测可订：Medano Hotel & Spa（ResortPass 3大1小总价 $262）",
-        "已剔除售罄的 Casa Dorada（12/25 仅余 18+ Spa），避免踩坑",
-        "泳池 + 遮阳躺椅 + 邻近梅达诺平静海湾，距码头车程仅 8 分钟"
+        "0 打车无缝衔接 12/25 观鲸：平坦木栈道看野生海狮、游艇与圣诞树空调商场",
+        "内含 2 处 100% 免费公共沙滩（罐头厂 6–8 分钟 / 梅达诺入口 10–12 分钟），无需花钱买日票",
+        "附专属双语互动地图页（cabo-marina-map.html）+ 7 家家庭美食与 Google Maps 全程导航"
       ],
       "highlightsEn": [
-        "Verified Dec 25 booking: Medano Hotel & Spa ($262 total for 3 adults + 1 child)",
-        "Replaces sold-out Casa Dorada (18+ spa only on Christmas Day)",
-        "Sunny pool, shaded loungers & Médano Beach access just 8 min from the Marina"
+        "Zero-taxi flat loop right off the tender pier—wild sea lions, A/C mall & festive decor",
+        "Includes 2 FREE calm public beaches (Cannery 6–8 min & Médano 10–12 min)—$0 beach entry!",
+        "Paired with our dedicated Interactive Cabo Marina Map, 7 family eats & 1-tap Google Maps routes"
       ],
-      "duration": "全天灵活（约 4 – 6 小时，随心进出）",
-      "durationEn": "Flexible full day (~4 – 6 hours at your own pace)",
-      "priceHint": "实测 3 大 1 小总价 $262（ResortPass · Medano Hotel & Spa）",
-      "priceHintEn": "Verified $262 total for 3 adults + 1 child (ResortPass)",
+      "duration": "码头环线 2 – 3 小时（+ 可选免费沙滩 1 小时，随时回船）",
+      "durationEn": "2–3 hr Marina loop (+ optional 1 hr free beach toe-dip, flexible)",
+      "priceHint": "步行与 2 处沙滩均 100% 免费（仅午餐、冰淇淋与手工艺品自费）",
+      "priceHintEn": "Boardwalk & both public beaches 100% FREE (food, gelato & souvenirs only)",
       "effortLevel": 1,
       "kidRating": 5,
       "seniorRating": 5,
       "tags": [
         "圣诞节首推",
-        "实测$262/4人",
-        "长辈超轻松",
-        "替代Casa Dorada"
+        "0打车全平路",
+        "含2处免费沙滩",
+        "空调商场+海狮"
       ],
       "tagsEn": [
         "Christmas Pick",
-        "$262 for 4",
-        "Ultra Relaxing",
-        "Dec 25 Verified"
+        "Zero-Taxi Flat",
+        "2 Free Beaches",
+        "A/C Mall & Sea Lions"
       ],
-      "imageKey": "cabo-beach-resort",
+      "imageKey": "cabo-marina-walk",
       "links": [
         {
-          "label": "ResortPass · Medano Hotel & Spa 预订（$262）",
-          "labelEn": "ResortPass · Medano Hotel & Spa ($262)",
-          "url": "https://www.resortpass.com/hotels/medano-hotel-and-spa",
-          "source": "ResortPass"
+          "label": "🗺️ 打开卡波码头步行 & 免费沙滩互动地图",
+          "labelEn": "🗺️ Open Cabo Marina Walk & Free Beaches Map",
+          "url": "./cabo-marina-map.html#plan-marina",
+          "source": "Cabo Marina Map",
+          "internal": true
         },
         {
-          "label": "Medano Hotel & Spa 酒店官网",
-          "labelEn": "Medano Hotel & Spa Official Site",
-          "url": "https://www.medanocabo.com/",
-          "source": "Medano Hotel & Spa"
+          "label": "🏖️ 查看码头旁 2 处免费沙滩路线（罐头厂 & 梅达诺）",
+          "labelEn": "🏖️ View 2 Free Public Beaches Guide (Cannery & Médano)",
+          "url": "./cabo-marina-map.html#plan-beach",
+          "source": "Cabo Marina Map",
+          "internal": true
         },
         {
-          "label": "ResortPass 卡波其他日票比价",
-          "labelEn": "ResortPass · All Cabo Day Passes",
-          "url": "https://www.resortpass.com/s/mx/bcs/hotel-day-passes",
-          "source": "ResortPass"
+          "label": "📍 Google Maps 码头步行全程导航",
+          "labelEn": "📍 Google Maps Marina Boardwalk Route",
+          "url": "https://www.google.com/maps/dir/?api=1&origin=API+CSL,+Cabo+San+Lucas,+BCS,+Mexico&destination=Puerto+Paraiso,+Cabo+San+Lucas,+BCS,+Mexico&waypoints=Cabo+Dolphins,+Cabo+San+Lucas,+BCS,+Mexico%7CSolomon%27s+Landing,+Cabo+San+Lucas,+BCS,+Mexico%7CBaja+Cantina+Marina,+Cabo+San+Lucas,+BCS,+Mexico%7CMarina+Fiesta+Resort+%26+Spa,+Cabo+San+Lucas,+BCS,+Mexico&travelmode=walking",
+          "source": "Google Maps"
         },
         {
-          "label": "Pueblo Bonito Rosé 官网（需直询）",
-          "labelEn": "Pueblo Bonito Rosé (Direct Inquiry)",
-          "url": "https://www.pueblobonito.com/resorts/rose",
-          "source": "Pueblo Bonito"
+          "label": "洛斯卡沃斯旅游局 · Cabo 码头官方攻略",
+          "labelEn": "Visit Los Cabos · Cabo Marina Guide",
+          "url": "https://www.visitloscabos.travel/blog/post/fun-starts-at-the-cabo-san-lucas-marina/",
+          "source": "Visit Los Cabos"
         },
         {
-          "label": "Villa del Palmar Los Cabos 官网（需直询）",
-          "labelEn": "Villa del Palmar Los Cabos (Direct Inquiry)",
-          "url": "https://cabo.villadelpalmar.com/",
-          "source": "Villa del Palmar"
+          "label": "Cabo 邮轮码头附近免费海滩指南",
+          "labelEn": "Free Beaches Near Cabo Cruise Port",
+          "url": "https://www.cabosanlucasbeaches.com/cabo-cruise-port-beaches/",
+          "source": "Cabo Beaches Guide"
         }
       ]
     },
@@ -776,7 +787,7 @@ const TRIP_DATA = {
       "availabilityStatus": "caution",
       "availabilityBadgeZh": "⚠️ 12/25 码头已售罄 · 仅余圣何塞 11:00 AM",
       "availabilityBadgeEn": "⚠️ Dec 25 Marina Sold Out · SJC 11am Only",
-      "availabilityNoteZh": "⚠️ 重要实时变动：12月25日卡波码头（Cabo Marina）海豚互动已售罄！目前仅剩圣何塞（San José del Cabo）分馆 11:00 AM 场次，单程需 35–45 分钟车程，且直接与圣诞观鲸时段冲突。建议优先观鲸 + 度假村，或改查 12/24 下午/12/26 早场余位。（注：卡波 MST 比船上 PST 快 1 小时）",
+      "availabilityNoteZh": "⚠️ 重要实时变动：12月25日卡波码头（Cabo Marina）海豚互动已售罄！目前仅剩圣何塞（San José del Cabo）分馆 11:00 AM 场次，单程需 35–45 分钟车程，且直接与圣诞观鲸时段冲突。建议优先观鲸 + 码头步行逛吃，或改查 12/24 下午/12/26 早场余位。（注：卡波 MST 比船上 PST 快 1 小时）",
       "availabilityNoteEn": "⚠️ Live Availability Caution: Cabo Marina is SOLD OUT on Dec 25! Only an 11:00 AM slot in San José del Cabo remains open, requiring a 35–45 min drive each way and conflicting directly with Dec 25 Whale Watching. Removed from our primary Christmas Day combo. (Note: Cabo MST = Ship Time PST + 1 hr.)",
       "recommendedDay": "12月25日（码头售罄，慎选备选）",
       "recommendedDayEn": "Fri Dec 25 (Marina Sold Out — Caution)",
@@ -786,7 +797,7 @@ const TRIP_DATA = {
       "emoji": "🐬",
       "kidPitchZh": "聪明的小海豚会在浅水池边眨着眼睛跟你握手、亲亲脸颊！不过圣诞节码头边的小海豚已经约满啦，想去摸海豚的话要坐比较久的车去另一个小镇，可能会和大鲸鱼时间撞车哦。",
       "kidPitchEn": "Friendly dolphins love giving gentle high-fives in a shallow pool—but their Marina pool is all booked up on Christmas Day! Visiting the other town takes a longer car ride and bumps into whale-watching time.",
-      "summaryZh": "Cabo Adventures 浅水海豚互动（Dolphin Encounter）原本是离接驳码头步行 5–10 分钟的王牌亲子项目，但经实时查询：**12月25日 Cabo Marina 码头场馆已全面售罄**，仅余圣何塞（San José del Cabo）馆 **11:00 AM** 时段。往返车程各需 35–45 分钟，且会与圣诞节观鲸（9:00 AM 或 12:00 PM）正面时间冲突，因此已将其从 12/25 首推组合中移出；除非小朋友极度执念海豚并愿意放弃圣诞观鲸，否则建议优先把时间留给观鲸与梅达诺度假村。",
+      "summaryZh": "Cabo Adventures 浅水海豚互动（Dolphin Encounter）原本是离接驳码头步行 5–10 分钟的王牌亲子项目，但经实时查询：**12月25日 Cabo Marina 码头场馆已全面售罄**，仅余圣何塞（San José del Cabo）馆 **11:00 AM** 时段。往返车程各需 35–45 分钟，且会与圣诞节观鲸（9:00 AM 或 12:00 PM）正面时间冲突，因此已将其从 12/25 首推组合中移出；除非小朋友极度执念海豚并愿意放弃圣诞观鲸，否则建议优先把时间留给观鲸与游艇码头平路漫步（还可顺路隔栏免费看码头海豚池！）。",
       "summaryEn": "Cabo Adventures' shallow-water Dolphin Encounter is wonderful for 6-year-olds (no swimming needed), **however Cabo Marina is SOLD OUT on Dec 25**. Only an **11:00 AM session in San José del Cabo** remains available—adding a 35–45 minute drive each way and clashing with Dec 25 Whale Watching (9:00 AM / 12:00 PM). We've moved this off our primary Christmas recommendation unless dolphins are your #1 must-do over whale watching.",
       "kidNoteZh": "浅水平台对 6 岁小朋友本身很安全有趣（无需会游泳，入池不可带手机），但 12/25 往返圣何塞车程较长，如果还想看大鲸鱼，时间会非常局促。",
       "kidNoteEn": "The shallow-water lagoon itself is super safe and memorable for a 6-year-old, but the 70–90 minute roundtrip drive to San José on Dec 25 makes it tough to pair with whale watching.",
@@ -1284,11 +1295,11 @@ const IMAGES_DATA = {
     "height": 864,
     "aspectRatio": "4/3"
   },
-  "cabo-beach-resort": {
-    "path": "./images/cabo-beach-resort.jpg",
-    "filename": "cabo-beach-resort.jpg",
-    "alt": "明快童话绘本插画：阳光明媚的梅达诺海滩与碧蓝度假村泳池旁，6岁小女孩拿着粉色小桶和铲子专心堆城堡，奶奶和爸爸妈妈在条纹遮阳伞下的沙滩躺椅上端着热带果汁惬意休息，远眺情人拱门海岸。",
-    "altEn": "Bright storybook watercolor illustration of sunny Medano Beach and a sparkling resort pool, where a 6-year-old girl builds a sandcastle with a pink bucket while her grandma and parents relax on shaded beach loungers with tropical drinks overlooking El Arco.",
+  "cabo-marina-walk": {
+    "path": "./images/cabo-marina-walk.jpg",
+    "filename": "cabo-marina-walk.jpg",
+    "alt": "温暖圣诞绘本水彩插画：卡波圣卢卡斯游艇码头平坦明媚的临水步道上，手拿粉色冰淇淋的6岁小女孩与爸爸妈妈、戴草帽的奶奶手牵手悠闲漫步；一侧是盛开三角梅、点缀着金色圣诞星星灯饰的暖色拱廊商铺，另一侧是清澈碧蓝的游艇港湾、弯弯的金色免费沙滩、停在木桩上的可爱鹈鹕与探出水面好奇张望的野生小海狮。",
+    "altEn": "Warm festive storybook watercolor illustration of the family of four holding hands along Cabo San Lucas Marina's flat sunlit boardwalk—the smiling 6-year-old girl holds a pink gelato cone alongside her parents and silver-haired grandma, framed by bougainvillea-draped terracotta arches with golden Christmas star garlands on the left and sparkling turquoise harbor yachts, a golden sandy cove, a friendly pelican on a pier piling, and a curious wild sea lion peeking out of the water on the right.",
     "width": 1152,
     "height": 864,
     "aspectRatio": "4/3"
@@ -1360,12 +1371,12 @@ const IMAGES_DATA = {
         'catalina-golfcart-avalon',
         'cabo-glass-boat',
         'cabo-whale-watching',
-        'cabo-medano-resort-daypass',
+        'cabo-marina-walk',
         'cabo-glass-factory-sjc',
         'ensenada-paipai-bufadora',
       ];
 
-  const OFFICIAL_ICONS = ['🚢', '🎢', '🧭', '🗺️', '🍽️', '⛳', '🏝️', '🐳', '🦭', '🏖️', '☀️'];
+  const OFFICIAL_ICONS = ['🚢', '🎢', '🧭', '🗺️', '🍽️', '⛳', '🏝️', '🐳', '🦭', '🗺️', '⛵', '🏖️'];
 
   const state = {
     filter: 'all',
@@ -1518,7 +1529,7 @@ const IMAGES_DATA = {
     if (day.includes('12月22日')) return 1;
     if (day.includes('12月24日')) return 2;
     if (day.includes('12月25日') && activity.id === 'cabo-whale-watching') return 3;
-    if (day.includes('12月25日') && activity.id === 'cabo-medano-resort-daypass') return 4;
+    if (day.includes('12月25日') && activity.id === 'cabo-marina-walk') return 4;
     if (day.includes('12月25日')) return 5;
     if (day.includes('12月26日') && !activity.notRecommended) return 6;
     if (day.includes('12月26日')) return 7;
@@ -1685,14 +1696,22 @@ const IMAGES_DATA = {
           `
           : '';
 
-        const mapCtaHtml = port.id === 'catalina'
-          ? `
+        let mapCtaHtml = '';
+        if (port.id === 'catalina') {
+          mapCtaHtml = `
             <a class="port-map-cta" href="./catalina-map.html">
               <span aria-hidden="true">🗺️</span>
               ${biInline('打开卡塔利娜双路线互动地图 →', 'Open Catalina Route & Map →', ' / ')}
             </a>
-          `
-          : '';
+          `;
+        } else if (port.id === 'cabo') {
+          mapCtaHtml = `
+            <a class="port-map-cta" href="./cabo-marina-map.html">
+              <span aria-hidden="true">⛵</span>
+              ${biInline('查看卡波码头步行 & 免费沙滩地图 →', 'Open Cabo Marina & Free Beaches Map →', ' / ')}
+            </a>
+          `;
+        }
 
         return `
           <article class="${cls}">
@@ -1751,6 +1770,9 @@ const IMAGES_DATA = {
               </button>
               ${slot.port === 'catalina'
                 ? `<a class="day-card-map-link" href="./catalina-map.html"><span aria-hidden="true">🗺️</span> ${biInline('双路线互动地图 →', 'Interactive Map →', ' / ')}</a>`
+                : ''}
+              ${slot.dayLabel.includes('12/25')
+                ? `<a class="day-card-map-link" href="./cabo-marina-map.html"><span aria-hidden="true">⛵</span> ${biInline('码头 & 免费沙滩地图 →', 'Marina & Beaches Map →', ' / ')}</a>`
                 : ''}
             </div>
           </article>
