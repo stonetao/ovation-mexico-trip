@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang-mode="bilingual">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>恩塞纳达港口老街 &amp; 周一美食互动地图 | Ensenada Port Walk &amp; Monday Eats Map</title>
+  <meta name="description" content="2026年12月28日周一海洋赞礼号恩塞纳达直接靠岸老街平路步行与$4-$5省力接驳车双路线互动地图、离线绘本图、7家周一实测营业传奇美食与下午回船错峰攻略。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌮</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="./ensenada-map.js" defer></script>
+</head>
+<body class="cm-page">
+  <a href="#main-content" class="skip-link visually-hidden">
+    <span class="t-zh">跳到主要内容</span>
+    <span class="t-sep" aria-hidden="true"> / </span>
+    <span class="t-en" lang="en">Skip to main content</span>
+  </a>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner cm-header-inner">
+      <a href="./index.html" class="cm-back-link">
+        <span aria-hidden="true">←</span>
+        <span class="bilingual-stack-compact">
+          <span class="t-zh">返回总攻略</span>
+          <span class="t-en" lang="en">Back to Main Guide</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="恩塞纳达地图页导航 Ensenada map navigation">
+        <ul>
+          <li>
+            <a class="nav-link" href="#compare-section">
+              <span class="t-zh">双方案对比</span>
+              <span class="t-en" lang="en">Compare</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#interactive-map">
+              <span class="t-zh">互动地图</span>
+              <span class="t-en" lang="en">Live Map</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#plan-walk">
+              <span class="t-zh">步行路线</span>
+              <span class="t-en" lang="en">Walk Loop</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#plan-shuttle">
+              <span class="t-zh">接驳省力版</span>
+              <span class="t-en" lang="en">Shuttle Plan</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#local-eats">
+              <span class="t-zh">周一美食</span>
+              <span class="t-en" lang="en">Monday Eats</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-toggle" role="group" aria-label="语言显示模式 Language display mode">
+          <button type="button" class="lang-btn" data-lang-choice="bilingual" aria-pressed="true">中英</button>
+          <button type="button" class="lang-btn" data-lang-choice="zh" aria-pressed="false">中文</button>
+          <button type="button" class="lang-btn" data-lang-choice="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <!-- Hero Storybook Banner -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="cm-hero-banner">
+          <div class="festive-bunting">
+            <span class="sparkle" aria-hidden="true">🦭</span>
+            <span class="festive-bunting-text">
+              <span class="t-zh">2026年12月28日 周一 · 8:00 AM – 4:00 PM · 恩塞纳达直接靠岸（免接驳船 · 同洛杉矶 PST 无时差 · 16–19°C 微凉 · 全员约 3:30 PM 登船）</span>
+              <span class="t-sep" aria-hidden="true"> · </span>
+              <span class="t-en" lang="en">Mon, Dec 28, 2026 · 8:00 AM – 4:00 PM · Ensenada (Docked Directly — NO Tender · Same PST · 61–66°F · All-Aboard ~3:30 PM)</span>
+            </span>
+            <span class="sparkle" aria-hidden="true">🌮</span>
+          </div>
+
+          <div class="cm-hero-single-art">
+            <img
+              src="./images/ensenada-downtown-ship.jpg"
+              width="1152"
+              height="864"
+              fetchpriority="high"
+              alt="温馨水彩绘本插画：恩塞纳达海滨步道上，爸爸妈妈、6岁小女孩和奶奶在粉蓝条纹墨西哥炸鱼塔可与金黄吉事果小摊前开怀共享美食，身旁是白色拱廊里维埃拉历史文化中心，身后港湾停靠着升起北极星观景舱的海洋赞礼号大邮轮。Warm storybook watercolor illustration of the family of four sharing Baja fish tacos and warm churros by Ensenada's Riviera del Pacífico white arches with Ovation of the Seas and its North Star capsule docked behind."
+            >
+            <svg class="hero-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+              <path fill="currentColor" d="M0,36 C240,78 480,2 720,34 C960,66 1200,10 1440,38 L1440,70 L0,70 Z"></path>
+            </svg>
+          </div>
+
+          <div class="hero-content">
+            <div class="hero-heading-group">
+              <div class="hero-kicker">
+                <span aria-hidden="true">🌮</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">恩塞纳达老街逛吃 &amp; 提前回船专属地图</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">Dedicated Ensenada Port Walk, Monday Eats &amp; Ship Hack Map</span>
+                </span>
+              </div>
+
+              <h1 class="hero-title">
+                <span class="t-zh">恩塞纳达港口老街 · 步行逛吃 &amp; 省力接驳车地图</span>
+                <span class="t-en" lang="en">Ensenada Port &amp; Downtown · Walk, Monday Eats &amp; Shuttle Map</span>
+              </h1>
+
+              <p class="hero-subtitle bilingual-block">
+                <span class="t-zh">2026年12月28日（周一 8:00 AM – 4:00 PM）直接靠岸免接驳船 · 全程平路逛老街、吃周一营业传奇塔可与热吉事果、下午提前回船免排队玩北极星 &amp; 碰碰车！</span>
+                <span class="t-en" lang="en">Mon, Dec 28, 2026 (8:00 AM – 4:00 PM) Direct Docked Port · Flat Waterfront Stroll, Verified Monday-Open Fish Tacos &amp; Warm Churros, Plus Early Return for Short Ship Lines!</span>
+              </p>
+            </div>
+
+            <div class="cm-hero-badges">
+              <span class="cast-pill cast-pill--senior">
+                <span aria-hidden="true">⚓</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">直接靠岸（免接驳船！）</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">Docked Directly (NO Tender!)</span>
+                </span>
+              </span>
+              <span class="cast-pill cast-pill--weather">
+                <span aria-hidden="true">⏰</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">同船上 PST 无时差 · 3:30 PM 登船</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">Same PST · All-Aboard ~3:30 PM</span>
+                </span>
+              </span>
+              <span class="cast-pill">
+                <span aria-hidden="true">🧥</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">16–19°C 海风凉 · 穿防风外套</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">61–66°F Crisp · Pack Windbreakers</span>
+                </span>
+              </span>
+            </div>
+
+            <div class="hero-actions" id="hero-gmaps-actions"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Side-by-Side Comparison Section -->
+    <section class="section-block" id="compare-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge">
+            <span aria-hidden="true">⚖️</span>
+            <span class="t-zh">步行 0 车费 vs $4–$5 省力接驳车</span>
+            <span class="t-sep" aria-hidden="true">·</span>
+            <span class="t-en" lang="en">$0 Flat Walk vs. ~$4–$5 Port Shuttle</span>
+          </span>
+          <h2>
+            <span class="t-zh">恩塞纳达老街两种轻松玩法对比（12月28日周一）</span>
+            <span class="t-en" lang="en">Compare Both Easy Downtown Plans (Mon Dec 28)</span>
+          </h2>
+          <p class="bilingual-block" id="compare-hint"></p>
+        </div>
+
+        <div class="cm-compare-grid" id="cm-compare-grid"></div>
+      </div>
+    </section>
+
+    <!-- Dual-Mode Interactive Map Section (Leaflet OSM + Offline Storybook SVG) -->
+    <section class="section-block" id="interactive-map">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge">
+            <span aria-hidden="true">📍</span>
+            <span class="t-zh">真实 OSM 互动地图 + 离线绘本示意图</span>
+            <span class="t-sep" aria-hidden="true">·</span>
+            <span class="t-en" lang="en">Live OpenStreetMap + Offline Storybook SVG Diagram</span>
+          </span>
+          <h2>
+            <span class="t-zh">恩塞纳达港口老街 &amp; 周一美食互动地图（点击地标导航）</span>
+            <span class="t-en" lang="en">Ensenada Port Walk, Shuttle &amp; Monday Eats Map</span>
+          </h2>
+          <p class="bilingual-block">
+            <span class="t-zh">可自由切换真实街景地图或离线绘本图，按图层筛选全程步行线（E1–E6）、接驳车省力版（S1–S4）与 7 家周一实测营业美食，点击图钉直达 Google Maps！</span>
+            <span class="t-en" lang="en">Switch between live OpenStreetMap and our offline storybook diagram, filter Walk Loop (E1–E6), Shuttle Plan (S1–S4), or 7 Monday Eats pins, and tap any marker for Google Maps!</span>
+          </p>
+        </div>
+
+        <div class="cm-map-shell">
+          <div class="cm-map-toolbar">
+            <div class="cm-tab-group" role="tablist" aria-label="地图视图切换 Map view mode">
+              <button
+                type="button"
+                class="cm-tab-btn"
+                role="tab"
+                id="tab-leaflet"
+                aria-selected="true"
+                aria-controls="panel-leaflet"
+                data-map-tab="leaflet"
+              >
+                <span aria-hidden="true">🗺️</span>
+                <span class="bilingual-stack-compact">
+                  <span class="t-zh">真实互动地图</span>
+                  <span class="t-en" lang="en">Live Map (OSM)</span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                class="cm-tab-btn"
+                role="tab"
+                id="tab-svg"
+                aria-selected="false"
+                aria-controls="panel-svg"
+                data-map-tab="svg"
+              >
+                <span aria-hidden="true">🎨</span>
+                <span class="bilingual-stack-compact">
+                  <span class="t-zh">绘本路线示意图</span>
+                  <span class="t-en" lang="en">Storybook SVG Map</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="cm-layer-group" role="group" aria-label="地图图层筛选 Map layer filter">
+              <button type="button" class="cm-layer-btn" data-layer="all" aria-pressed="true">
+                <span aria-hidden="true">✨</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">全部</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">All</span>
+                </span>
+              </button>
+              <button type="button" class="cm-layer-btn" data-layer="walk" aria-pressed="false">
+                <span aria-hidden="true">🚶</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">全程步行</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">Walk E1–E6</span>
+                </span>
+              </button>
+              <button type="button" class="cm-layer-btn" data-layer="shuttle" aria-pressed="false">
+                <span aria-hidden="true">🚐</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">接驳省力版</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">Shuttle S1–S4</span>
+                </span>
+              </button>
+              <button type="button" class="cm-layer-btn" data-layer="eats" aria-pressed="false">
+                <span aria-hidden="true">🌮</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">周一美食</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">Monday Eats</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="cm-map-fallback-notice" id="map-fallback-notice" hidden></div>
+
+          <!-- Tab Panel 1: Live Leaflet Map -->
+          <div id="panel-leaflet" role="tabpanel" aria-labelledby="tab-leaflet">
+            <div id="leaflet-map" class="cm-leaflet-container" aria-label="恩塞纳达港口与老街实时互动地图 Ensenada port and downtown interactive map"></div>
+          </div>
+
+          <!-- Tab Panel 2: Self-Contained Offline Bilingual SVG Storybook Map -->
+          <div id="panel-svg" class="cm-svg-panel" role="tabpanel" aria-labelledby="tab-svg" hidden>
+            <div class="cm-svg-wrap" id="svg-map-container"></div>
+            <div class="cm-svg-inspector" id="svg-inspector"></div>
+          </div>
+
+          <div class="cm-map-legend">
+            <div class="cm-legend-badges">
+              <span class="cm-legend-dot">
+                <span class="cm-dot-swatch" style="background:#0f766e" aria-hidden="true"></span>
+                <span class="t-zh">E1–E6 全程平路步行（实线）</span>
+                <span class="t-sep" aria-hidden="true">·</span>
+                <span class="t-en" lang="en">Walk E1–E6 (Solid)</span>
+              </span>
+              <span class="cm-legend-dot">
+                <span class="cm-dot-swatch" style="background:#d97706" aria-hidden="true"></span>
+                <span class="t-zh">S1–S4 接驳车省力版（虚线）</span>
+                <span class="t-sep" aria-hidden="true">·</span>
+                <span class="t-en" lang="en">Shuttle S1–S4 (Dashed)</span>
+              </span>
+              <span class="cm-legend-dot">
+                <span class="cm-dot-swatch" style="background:#e11d48" aria-hidden="true"></span>
+                <span class="t-zh">🌮 7 家周一实测营业美食</span>
+                <span class="t-sep" aria-hidden="true">·</span>
+                <span class="t-en" lang="en">7 Monday-Open Eats</span>
+              </span>
+            </div>
+            <span>
+              <span class="t-zh">小提示：点击下方任意站点卡片「在地图上查看」可自动定位！</span>
+              <span class="t-sep" aria-hidden="true">·</span>
+              <span class="t-en" lang="en">Tip: Tap "Show on Map" on any card below to pan straight to it!</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plan A: Step-by-Step Full Waterfront Walk (E1 - E6) -->
+    <section class="section-block" id="plan-walk">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge">
+            <span aria-hidden="true">🚶</span>
+            <span class="t-zh">方案 A · 0 车费全平路 2.2–2.5 公里</span>
+            <span class="t-sep" aria-hidden="true">·</span>
+            <span class="t-en" lang="en">Plan A · $0 Flat 2.2–2.5 km Loop</span>
+          </span>
+          <h2 id="walk-section-title"></h2>
+          <p class="bilingual-block" id="walk-section-tagline"></p>
+          <div class="hero-actions" id="walk-route-cta" style="margin-block-start:0.6rem;"></div>
+        </div>
+
+        <ol class="cm-route-list" id="walk-stops-list"></ol>
+      </div>
+    </section>
+
+    <!-- Plan B: Senior-Easy Port Shuttle Loop (S1 - S4) -->
+    <section class="section-block tips-section" id="plan-shuttle">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge">
+            <span aria-hidden="true">🚐</span>
+            <span class="t-zh">方案 B · 约 $4–$5 往返港口接驳车省力版</span>
+            <span class="t-sep" aria-hidden="true">·</span>
+            <span class="t-en" lang="en">Plan B · ~$4–$5 Roundtrip Senior-Easy Shuttle</span>
+          </span>
+          <h2 id="shuttle-section-title"></h2>
+          <p class="bilingual-block" id="shuttle-section-tagline"></p>
+          <div class="hero-actions" id="shuttle-route-cta" style="margin-block-start:0.6rem;"></div>
+        </div>
+
+        <ol class="cm-route-list" id="shuttle-stops-list"></ol>
+      </div>
+    </section>
+
+    <!-- Verified Monday-Open Local Eats & Sweets Guide (7 Spots) -->
+    <section class="section-block" id="local-eats">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge">
+            <span aria-hidden="true">🌮</span>
+            <span class="t-zh">12月28日周一实测营业 · 零闭门羹</span>
+            <span class="t-sep" aria-hidden="true">·</span>
+            <span class="t-en" lang="en">7 Verified Monday-Open Downtown Food &amp; Sweet Spots</span>
+          </span>
+          <h2>
+            <span class="t-zh">恩塞纳达传奇炸鱼塔可、米其林室内海鲜 &amp; 现炸吉事果</span>
+            <span class="t-en" lang="en">Ensenada Baja Fish Tacos, Seated Seafood &amp; Warm Churros</span>
+          </h2>
+          <p class="bilingual-block">
+            <span class="t-zh">每家均已逐一核实 12/28 周一正常营业！含米其林入选 Tacos Fenix、周二才休的传奇 La Guerrerense / Sabina 室内店、1947 年百年面包房与热脆吉事果！</span>
+            <span class="t-en" lang="en">Every single pick is verified OPEN on Monday Dec 28—including MICHELIN Tacos Fenix, La Guerrerense &amp; Sabina (closed Tuesdays!), 1947 El Rey Sol bakery &amp; hot churros!</span>
+          </p>
+        </div>
+
+        <div class="cm-eats-filters" role="group" aria-label="按美食分类筛选 Filter Ensenada eats by category">
+          <button type="button" class="filter-pill" data-eat-filter="all" aria-pressed="true">
+            <span aria-hidden="true">✨</span>
+            <span class="bilingual-stack-compact">
+              <span class="t-zh">全部美食</span>
+              <span class="t-en" lang="en">All Eats</span>
+            </span>
+            <span class="filter-pill-count" data-eat-count="all">7</span>
+          </button>
+          <button type="button" class="filter-pill" data-eat-filter="tacos" aria-pressed="false">
+            <span aria-hidden="true">🌮</span>
+            <span class="bilingual-stack-compact">
+              <span class="t-zh">传奇塔可</span>
+              <span class="t-en" lang="en">Baja Tacos</span>
+            </span>
+            <span class="filter-pill-count" data-eat-count="tacos">3</span>
+          </button>
+          <button type="button" class="filter-pill" data-eat-filter="sitdown" aria-pressed="false">
+            <span aria-hidden="true">🍽️</span>
+            <span class="bilingual-stack-compact">
+              <span class="t-zh">坐享正餐</span>
+              <span class="t-en" lang="en">Sit-Down</span>
+            </span>
+            <span class="filter-pill-count" data-eat-count="sitdown">2</span>
+          </button>
+          <button type="button" class="filter-pill" data-eat-filter="sweet" aria-pressed="false">
+            <span aria-hidden="true">🥐</span>
+            <span class="bilingual-stack-compact">
+              <span class="t-zh">甜品油条咖啡</span>
+              <span class="t-en" lang="en">Churros &amp; Bakery</span>
+            </span>
+            <span class="filter-pill-count" data-eat-count="sweet">2</span>
+          </button>
+        </div>
+
+        <div class="cm-eats-grid" id="local-eats-grid"></div>
+        <div id="monday-closures-box" style="margin-block-start:1.35rem;"></div>
+        <div class="cm-winter-note" id="practical-tips-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" style="padding-block-end:3rem;">
+    <div class="container footer-inner">
+      <p class="footer-wish bilingual-block">
+        <span class="t-zh">🌮 祝一家四口在恩塞纳达吃遍炸鱼塔可与热吉事果，下午回船免排队玩转海洋赞礼号！🎢</span>
+        <span class="t-en" lang="en">Wishing our family of four crispy Baja tacos, warm churros, and short afternoon lines aboard Ovation of the Seas!</span>
+      </p>
+      <p class="footer-note bilingual-block">
+        <span class="t-zh">本页支持离线浏览（绘本路线示意图与全部地址均已内嵌）；恩塞纳达直接靠岸且与邮轮同为 PST 无时差，约 3:30 PM 全员登船。</span>
+        <span class="t-en" lang="en">Works locally offline with our built-in storybook SVG diagram and all addresses; Ensenada docks directly on Ship Time (PST), All-Aboard ~3:30 PM!</span>
+      </p>
+      <div class="hero-actions">
+        <a href="./index.html" class="btn btn-primary">
+          <span aria-hidden="true">←</span>
+          <span class="bilingual-inline">
+            <span class="t-zh">返回完整 8 晚邮轮总攻略</span>
+            <span class="t-sep" aria-hidden="true">/</span>
+            <span class="t-en" lang="en">Back to Full 8-Night Cruise Guide</span>
+          </span>
+        </a>
+        <a href="./catalina-map.html" class="btn btn-outline">
+          <span aria-hidden="true">🏝️</span>
+          <span class="bilingual-inline">
+            <span class="t-zh">卡塔利娜地图 →</span>
+            <span class="t-sep" aria-hidden="true">/</span>
+            <span class="t-en" lang="en">Catalina Map →</span>
+          </span>
+        </a>
+        <a href="./cabo-marina-map.html" class="btn btn-outline">
+          <span aria-hidden="true">⛵</span>
+          <span class="bilingual-inline">
+            <span class="t-zh">卡波码头地图 →</span>
+            <span class="t-sep" aria-hidden="true">/</span>
+            <span class="t-en" lang="en">Cabo Map →</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast" class="toast" aria-hidden="true"></div>
+</body>
+</html>

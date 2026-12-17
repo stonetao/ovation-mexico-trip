@@ -203,11 +203,11 @@ const TRIP_DATA = {
         "dayLabel": "12/28 周一 · 恩塞纳达",
         "dayLabelEn": "Mon Dec 28 · Ensenada Monday",
         "port": "ensenada",
-        "emoji": "🐒",
-        "titleZh": "8:30–9:00 AM PaiPai 动物园 + 海蚀喷泉（或周一逛吃+回船错峰玩）",
-        "titleEn": "8:30–9:00 AM PaiPai + La Bufadora (or Mon Tacos + Ship)",
-        "summaryZh": "首选 8:30–9:00 AM 出发的 4 人包车游 PaiPai 动物园（注意 6 岁及以上按成人价收费）+ 海蚀喷泉；也可逛吃周一正常营业的 Tacos Fenix、Mariscos El Güero 与里维埃拉花园，或去周一开放的 Adobe Guadalupe 酒庄！",
-        "summaryEn": "Top pick: 8:30–9:00 AM private van to PaiPai Park (ages 6+ pay adult rate) + La Bufadora! Or visit Monday-open Tacos Fenix, Mariscos El Güero & Riviera grounds (Bar Andaluz closed Mon), or Monday-open Adobe Guadalupe Winery."
+        "emoji": "🌮",
+        "titleZh": "港口老街逛吃 + 回船错峰玩（或 8:30 AM PaiPai 动物园 + 海蚀喷泉）",
+        "titleEn": "Downtown Walk & Early Ship Fun (or 8:30 AM PaiPai + La Bufadora)",
+        "summaryZh": "方案A（零奔波首推）：直接靠岸后逛海滨巨旗、第一街吃热吉事果、里维埃拉花园与周一营业的传奇炸鱼塔可（Tacos Fenix / El Güero / Sabina），13:30 回船免排队玩北极星 & 碰碰车！详见专属「恩塞纳达老街地图」。方案B：8:30–9:00 AM 4人包车玩 PaiPai 动物园（6岁+成人价）+ 海蚀喷泉。",
+        "summaryEn": "Option A (Zero-Rush Top Pick): Walk or take the $4–$5 shuttle to Malecón Giant Flag, First St churros, Riviera gardens & Monday-open tacos (Tacos Fenix / El Güero / Sabina), returning ~1:30 PM for short lines on North Star & bumper cars! See our new Ensenada Interactive Map. Option B: 8:30–9:00 AM private van to PaiPai Park (ages 6+ adult rate) + La Bufadora."
       }
     ]
   },
@@ -276,6 +276,15 @@ const TRIP_DATA = {
       "descriptionEn": "Official whale watching, dolphin encounter & Cabo highlights tours",
       "url": "https://www.royalcaribbean.com/shore-excursions/port/sjd/cabosanlucas-mexico/",
       "source": "Royal Caribbean"
+    },
+    {
+      "label": "🗺️ 恩塞纳达港口老街 & 周一美食地图（站内专属页）",
+      "labelEn": "🗺️ Ensenada Downtown Walk & Monday Eats Map (Interactive Guide)",
+      "description": "海滨步行 + $4–$5 省力接驳车双方案地图、7 家周一实测营业美食与回船错峰攻略",
+      "descriptionEn": "Dedicated bilingual map of Ensenada walk & $4–$5 shuttle routes, 7 Monday-open eats & Google Maps links",
+      "url": "./ensenada-map.html",
+      "source": "Ensenada Map",
+      "internal": true
     },
     {
       "label": "皇家加勒比 · 恩塞纳达岸上项目",
@@ -1154,74 +1163,82 @@ const TRIP_DATA = {
     {
       "id": "ensenada-downtown-ship",
       "port": "ensenada",
-      "isTopPick": false,
+      "isTopPick": true,
       "availabilityStatus": "verified",
-      "availabilityBadgeZh": "✅ 周一营业核实：Tacos Fenix 8:00–20:30 · El Güero 10:00–18:00",
-      "availabilityBadgeEn": "✅ Mon Hours: Tacos Fenix 8am–8:30pm · El Güero 10am–6pm",
-      "availabilityNoteZh": "✅ 12/28 周一营业核实：Tacos Fenix（周一 8:00 AM – 8:30 PM）、Mariscos El Güero（周一 10:00 AM – 6:00 PM）均正常营业！ℹ️ 里维埃拉文化中心内的 Bar Andaluz 酒吧周一歇业，但历史白墙建筑外围与免费花园正常开放逛拍。",
-      "availabilityNoteEn": "✅ Verified Mon Dec 28 Hours: **Tacos Fenix (8:00 AM–8:30 PM)** and **Mariscos El Güero (10:00 AM–6:00 PM)** are OPEN! ℹ️ Note: **Bar Andaluz at Riviera del Pacífico is closed Mondays**, while the historic grounds & gardens remain open to stroll.",
-      "recommendedDay": "12月28日 周一上午逛吃 + 下午回船",
-      "recommendedDayEn": "Mon Dec 28 · Morning Tacos + Early Ship Fun",
+      "availabilityBadgeZh": "✅ 12/28 并列首推 · 7家周一营业老店 + 专属互动地图",
+      "availabilityBadgeEn": "✅ Dec 28 Co-Top Pick · 7 Monday-Open Spots + Interactive Map",
+      "availabilityNoteZh": "✅ 12/28 周一直接靠岸（无接驳船、无时差）：Tacos Fenix（8:00–20:30）、Mariscos El Güero（10:00–18:00）、La Guerrerense / Sabina（周一 10:00–17:00，周二才休！）、El Rey Sol（7:30–22:30）与 Café La Churrería（8:00–22:00）全营业！ℹ️ Bar Andaluz 与 Museo Histórico Regional 周一休，但里维埃拉白墙花园免费开放。港口外还有 ~$4–$5 往返接驳车直达第一街！",
+      "availabilityNoteEn": "✅ Docked Mon Dec 28 (no tender, same PST time): Tacos Fenix (8am–8:30pm), Mariscos El Güero (10am–6pm), La Guerrerense / Sabina (OPEN Mon 10am–5pm!), El Rey Sol (7:30am–10:30pm) & Café La Churrería (8am–10pm) are ALL open! ℹ️ Bar Andaluz & Museo Histórico Regional are closed Mondays, while Riviera gardens remain OPEN. ~$4–$5 roundtrip Port Shuttle available!",
+      "recommendedDay": "12月28日 周一上午逛吃 + 下午回船（并列首推）",
+      "recommendedDayEn": "Mon Dec 28 · Morning Walk + Early Ship Fun (Co-Top Pick)",
       "titleZh": "港口老街逛吃 + 回船错峰玩爆赞礼号",
-      "titleEn": "Downtown Fish Tacos + Riviera + Ovation Ship Fun",
-      "subtitleEn": "Tacos Fenix + Mariscos El Güero + Riviera Gardens + North Star / SeaPlex",
+      "titleEn": "Downtown Walk, Fish Tacos & Early Ovation Ship Fun",
+      "subtitleEn": "Malecón Flag · First St Churros · Riviera Gardens · Baja Tacos · North Star / SeaPlex",
       "emoji": "🌮",
-      "kidPitchZh": "上午在海边逛逛白墙花园城堡、吃外酥里嫩的炸鱼小卷饼，中午早早跑回我们的大邮轮！趁大家还没回来，不用排队就能坐“北极星”大玻璃球飞上天空，再去玩碰碰车啦！",
-      "kidPitchEn": "Stroll a sunny white arched garden palace and munch crispy fish tacos in the morning, then dash back to our big ship early—zoom up to the sky in the North Star glass pod and drive SeaPlex bumper cars with almost no line!",
-      "summaryZh": "高性价比、零舟车劳顿的周一聪明玩法！上午 9:30 从码头轻松步出，先逛 1930 年代白墙拱廊地标“太平洋里维埃拉文化中心（Centro Cultural Riviera）”的免费历史花园（ℹ️ 内部 **Bar Andaluz 酒吧周一休业**，但历史建筑与花园照常开放拍照）；接着直奔周一正常营业的两大传奇美味：**Tacos Fenix 炸鱼塔可（周一 8:00 AM – 8:30 PM，米其林指南推荐）**和 **Mariscos El Güero 海鲜餐车（周一 10:00 AM – 6:00 PM）**。中午 12:30–13:00 提前回船，趁游客还在岸上，免排队畅玩北极星（North Star）和 SeaPlex 室内碰碰车！",
-      "summaryEn": "A budget-friendly, zero-fatigue Monday plan! Walk off the ship around 9:30 AM to admire the sunlit 1930s arches and open gardens of Riviera del Pacífico (**Bar Andaluz is closed Mondays**, while the historic grounds & gardens stay open). Then feast at two verified Monday-open legends: Michelin-selected **Tacos Fenix (open Mon 8:00 AM–8:30 PM)** and **Mariscos El Güero (open Mon 10:00 AM–6:00 PM)**. Head back onboard by 12:30–1:00 PM to ride Ovation's North Star glass capsule and SeaPlex bumper cars with super short port-day lines!",
-      "kidNoteZh": "上午吃不辣的酥脆炸鱼塔可（告诉老板不放辣酱），下午回到温暖的船上，6岁女孩在 SeaPlex 室内馆玩碰碰车、坐北极星俯瞰海岸线！（提醒：在 Royal App 核对身高要求并提前预约免费港口时段。）",
-      "kidNoteEn": "Order mild crispy fish tacos (no salsa) for lunch, then enjoy warm indoor fun onboard! Check height rules and reserve complimentary port-day North Star & SeaPlex bumper car slots in the Royal Caribbean App.",
-      "seniorNoteZh": "全程最省力零晕车！港口出来花几美金乘接驳小巴或出租车 5 分钟直达第一街与里维埃拉平坦花园；中午早回船吃热乎邮轮餐，下午在全景落地窗 Two70 休息看海超舒心。",
-      "seniorNoteEn": "Zero long rides and super gentle pacing! Take a 5-minute port shuttle or taxi straight to First Street and Riviera's flat gardens, then enjoy a cozy onboard lunch and panoramic ocean lounging at Two70.",
+      "kidPitchZh": "上午在海边看超大墨西哥国旗、逛白墙花园城堡、吃外酥里嫩的炸鱼塔可和热乎肉桂吉事果，中午早早跑回大邮轮！趁大家还没回来，免排队坐“北极星”大玻璃球飞上天空、再去开碰碰车啦！",
+      "kidPitchEn": "See the giant Mexican flag, stroll a white garden palace, munch crispy fish tacos & hot cinnamon churros, then dash back to our ship early—soar sky-high in the North Star glass pod and drive SeaPlex bumper cars with almost no line!",
+      "summaryZh": "高性价比、零舟车劳顿的恩塞纳达并列头号首选！恩塞纳达直接靠岸且无时差，上午 9:30 平走或花 **$4–$5 美金坐港口接驳车**直达海滨巨旗（Bandera Monumental）与第一街（Calle Primera）：买现炸肉桂吉事果（Café La Churrería）、逛 1947 百年面包房（El Rey Sol）、免费漫步 1930 年代白墙花园地标“太平洋里维埃拉文化中心”（ℹ️ **Bar Andaluz 周一休业**，但历史建筑与花园开放），再打卡周一营业的传奇巴哈炸鱼塔可（**Tacos Fenix**、**Mariscos El Güero**、**La Guerrerense / 米其林必比登 Sabina**）。13:30–14:00 提前回船，免排队畅玩北极星（North Star）和 SeaPlex 碰碰车！详见专属「恩塞纳达老街地图」。",
+      "summaryEn": "Our stress-free, budget-friendly Ensenada co-top pick! Because Ovation docks directly (same PST time zone), walk flat or take the ~$4–$5 roundtrip Port Shuttle to the Giant Flag (Bandera Monumental) and Calle Primera (First Street) for hot churros (Café La Churrería), 1947 bakery treats (El Rey Sol), free sunlit gardens at Riviera del Pacífico (**Bar Andaluz closed Mon**, grounds open!), and Monday-open Baja legends (**Tacos Fenix**, **Mariscos El Güero**, **La Guerrerense & MICHELIN Bib Gourmand Sabina**). Return onboard ~1:30–2:00 PM for short lines at North Star & SeaPlex bumper cars! Explore every stop on our dedicated Ensenada Interactive Map.",
+      "kidNoteZh": "上午吃热乎肉桂吉事果和不辣的酥脆炸鱼塔可（告诉老板 Sin picante），下午回到温暖的船上，6 岁女孩在 SeaPlex 室内馆玩碰碰车、坐北极星俯瞰海岸线！（提醒：在 Royal App 核对身高要求并提前预约免费港口时段。）",
+      "kidNoteEn": "Warm cinnamon churros + mild crispy fish tacos ('sin picante') ashore, followed by cozy indoor fun onboard! Check height rules and reserve complimentary port-day North Star & SeaPlex bumper car sessions in the Royal Caribbean App.",
+      "seniorNoteZh": "全程最省力零晕车！港口大门外花 $4–$5 乘官方接驳小巴 5 分钟直达第一街与里维埃拉平坦花园（省去 20 分钟出港步行），坐进 Sabina 或 El Rey Sol 吃热餐喝咖啡，13:30 轻松回船在全景落地窗 Two70 休息看海。",
+      "seniorNoteEn": "Zero long rides and ultra-gentle pacing! Take the ~$4–$5 roundtrip Port Shuttle straight to First Street & Riviera's flat gardens (saving 20 min of pier walking), enjoy seated indoor dining at Sabina or El Rey Sol, and return early to relax in Two70.",
       "highlightsZh": [
-        "✅ 周一实测营业：Tacos Fenix（8:00–20:30）& Mariscos El Güero（10:00–18:00）",
-        "免费逛拍里维埃拉历史花园（注：馆内 Bar Andaluz 周一休业）",
-        "黄金错峰秘籍：中午提前回船免排队玩北极星 & SeaPlex 碰碰车"
+        "✅ 7 家周一实测营业老店：Tacos Fenix、El Güero、La Guerrerense/Sabina、El Rey Sol 与热吉事果",
+        "可步行或乘 $4–$5 往返港口接驳车，免费逛拍里维埃拉历史花园（Bar Andaluz 周一休）",
+        "附专属双语互动地图页（ensenada-map.html）+ 下午 13:30 回船错峰玩北极星 & 碰碰车"
       ],
       "highlightsEn": [
-        "✅ Verified Monday hours: Tacos Fenix (8am–8:30pm) & Mariscos El Güero (10am–6pm)",
-        "Riviera del Pacífico historic gardens open free (Bar Andaluz closed Mondays)",
-        "Smart port-day hack: return early for short lines on North Star & bumper cars"
+        "✅ 7 verified Monday-open spots: Tacos Fenix, El Güero, La Guerrerense/Sabina, El Rey Sol & warm churros",
+        "Flat walk or ~$4–$5 roundtrip Port Shuttle + free Riviera gardens (Bar Andaluz closed Mon)",
+        "Paired with our dedicated Interactive Ensenada Map + early 1:30 PM ship return hack!"
       ],
-      "duration": "岸上逛吃 2.5 – 3 小时 + 下午回船错峰玩 2 – 3 小时",
-      "durationEn": "2.5 – 3 hrs downtown + 2 – 3 hrs short-line ship fun",
-      "priceHint": "岸上逛吃极平价，约 $15 – $30 / 人（船上基础项目多免费）",
-      "priceHintEn": "Super budget-friendly ~$15 – $30 / person ashore (onboard activities mostly included)",
+      "duration": "岸上逛吃 2.5 – 3.5 小时 + 下午回船错峰玩 2 小时",
+      "durationEn": "2.5–3.5 hrs downtown + 2 hrs short-line ship fun",
+      "priceHint": "岸上逛吃极平价，约 $15 – $30 / 人（接驳车可选 $4–$5 往返；船上基础项目免费）",
+      "priceHintEn": "Budget-friendly ~$15 – $30 / person ashore (optional $4–$5 RT shuttle; ship fun mostly included)",
       "effortLevel": 1,
       "kidRating": 5,
       "seniorRating": 5,
       "tags": [
+        "恩塞纳达并列首推",
         "周一营业核实",
-        "米其林塔可",
         "错峰玩邮轮",
-        "超省力"
+        "含专属地图"
       ],
       "tagsEn": [
+        "Co-Top Pick",
         "Open Monday",
-        "Michelin Tacos",
         "Short Ship Lines",
-        "Zero Rush"
+        "Interactive Map"
       ],
       "imageKey": "ensenada-downtown-ship",
       "links": [
+        {
+          "label": "🗺️ 打开恩塞纳达老街步行 & 接驳车互动地图",
+          "labelEn": "🗺️ Open Ensenada Walk & Shuttle Interactive Map",
+          "url": "./ensenada-map.html#plan-walk",
+          "source": "Ensenada Map",
+          "internal": true
+        },
+        {
+          "label": "🌮 查看 7 家周一实测营业老街美食指南",
+          "labelEn": "🌮 View 7 Verified Monday-Open Downtown Eats",
+          "url": "./ensenada-map.html#local-eats",
+          "source": "Ensenada Map",
+          "internal": true
+        },
+        {
+          "label": "📍 Google Maps 恩塞纳达老街全程步行导航",
+          "labelEn": "📍 Google Maps Ensenada Downtown Walking Route",
+          "url": "https://www.google.com/maps/dir/?api=1&origin=Terminal+de+Cruceros,+Ensenada,+BC,+Mexico&destination=Terminal+de+Cruceros,+Ensenada,+BC,+Mexico&waypoints=Bandera+Monumental,+Ensenada,+BC,+Mexico%7CCalle+Primera+%26+Av.+Riveroll,+Ensenada,+BC,+Mexico%7CCentro+Cultural+Riviera,+Ensenada,+BC,+Mexico%7CMariscos+El+Guero,+Ensenada,+BC,+Mexico&travelmode=walking",
+          "source": "Google Maps"
+        },
         {
           "label": "Tacos Fenix 官网（周一 8:00–20:30）",
           "labelEn": "Tacos Fenix (Open Mon 8:00 AM–8:30 PM)",
           "url": "https://tacosfenix.com/",
           "source": "Tacos Fenix"
-        },
-        {
-          "label": "米其林指南：Tacos Mi Ranchito El Fenix",
-          "labelEn": "MICHELIN Guide · Tacos El Fenix",
-          "url": "https://guide.michelin.com/us/en/baja-california/ensenada_2059847/restaurant/tacos-mi-ranchito-el-fenix",
-          "source": "MICHELIN Guide"
-        },
-        {
-          "label": "Mariscos El Güero 地图（周一 10:00–18:00）",
-          "labelEn": "Mariscos El Güero Map (Open Mon 10am–6pm)",
-          "url": "https://www.google.com/maps/search/?api=1&query=Mariscos+El+Guero+Ensenada+Mexico",
-          "source": "Google Maps"
         },
         {
           "label": "里维埃拉文化中心官网（花园开放，酒吧周一休）",
@@ -1376,7 +1393,7 @@ const IMAGES_DATA = {
         'ensenada-paipai-bufadora',
       ];
 
-  const OFFICIAL_ICONS = ['🚢', '🎢', '🧭', '🗺️', '🍽️', '⛳', '🏝️', '🐳', '🦭', '🗺️', '⛵', '🏖️'];
+  const OFFICIAL_ICONS = ['🚢', '🎢', '🧭', '🗺️', '🍽️', '⛳', '🏝️', '🐳', '🗺️', '🦭', '🗺️', '⛵', '🏖️'];
 
   const state = {
     filter: 'all',
@@ -1711,6 +1728,13 @@ const IMAGES_DATA = {
               ${biInline('查看卡波码头步行 & 免费沙滩地图 →', 'Open Cabo Marina & Free Beaches Map →', ' / ')}
             </a>
           `;
+        } else if (port.id === 'ensenada') {
+          mapCtaHtml = `
+            <a class="port-map-cta" href="./ensenada-map.html">
+              <span aria-hidden="true">🌮</span>
+              ${biInline('查看恩塞纳达老街逛吃地图 →', 'Open Ensenada Walk & Eats Map →', ' / ')}
+            </a>
+          `;
         }
 
         return `
@@ -1773,6 +1797,9 @@ const IMAGES_DATA = {
                 : ''}
               ${slot.dayLabel.includes('12/25')
                 ? `<a class="day-card-map-link" href="./cabo-marina-map.html"><span aria-hidden="true">⛵</span> ${biInline('码头 & 免费沙滩地图 →', 'Marina & Beaches Map →', ' / ')}</a>`
+                : ''}
+              ${slot.port === 'ensenada'
+                ? `<a class="day-card-map-link" href="./ensenada-map.html"><span aria-hidden="true">🌮</span> ${biInline('老街逛吃互动地图 →', 'Downtown Eats Map →', ' / ')}</a>`
                 : ''}
             </div>
           </article>

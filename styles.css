@@ -174,6 +174,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+  flex-shrink: 0;
   text-decoration: none;
   color: var(--ink-primary);
   font-family: var(--font-display);
@@ -202,25 +203,28 @@ a {
 
 .brand-text .t-zh {
   font-size: clamp(0.92rem, 0.82rem + 0.45vw, 1.08rem);
+  white-space: nowrap;
 }
 
 .brand-text .t-en {
   font-size: clamp(0.7rem, 0.66rem + 0.2vw, 0.78rem);
   font-weight: 600;
   color: var(--ink-muted);
+  white-space: nowrap;
 }
 
 .main-nav {
   display: flex;
   align-items: center;
   gap: 0.35rem;
+  min-inline-size: 0;
 }
 
 .main-nav ul {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.32rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -231,13 +235,14 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-block-size: 44px;
-  padding: 0.3rem 0.7rem;
+  min-block-size: 42px;
+  padding: 0.28rem 0.56rem;
   border-radius: var(--radius-md);
   color: var(--ink-primary);
   font-weight: 700;
-  font-size: 0.88rem;
-  line-height: 1.2;
+  font-size: 0.84rem;
+  line-height: 1.18;
+  white-space: nowrap;
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -435,6 +440,60 @@ html[data-lang-mode="en"] .kid-bubble .t-en {
 .header-wishlist-btn:hover .wishlist-count-pill {
   background: #ffffff;
   color: var(--coral-deep);
+}
+
+@media (max-width: 1280px) and (min-width: 1081px) {
+  .header-inner {
+    gap: 0.45rem;
+  }
+
+  .brand-mark {
+    gap: 0.4rem;
+  }
+
+  .brand-icon {
+    inline-size: 2rem;
+    block-size: 2rem;
+    font-size: 1.08rem;
+  }
+
+  .brand-text .t-zh {
+    font-size: 0.86rem;
+  }
+
+  .brand-text .t-en {
+    font-size: 0.66rem;
+  }
+
+  .main-nav ul {
+    gap: 0.2rem;
+  }
+
+  .nav-link {
+    min-block-size: 40px;
+    padding: 0.22rem 0.42rem;
+    font-size: 0.77rem;
+  }
+
+  .nav-link .t-en {
+    font-size: 0.65rem;
+  }
+
+  .header-controls {
+    gap: 0.35rem;
+  }
+
+  .lang-btn {
+    min-inline-size: 34px;
+    padding: 0.2rem 0.44rem;
+    font-size: 0.75rem;
+  }
+
+  .header-wishlist-btn {
+    padding: 0.32rem 0.64rem;
+    gap: 0.34rem;
+    font-size: 0.8rem;
+  }
 }
 
 @media (max-width: 1080px) {
@@ -2619,6 +2678,30 @@ dialog[open]:where(:not([data-closing]))::backdrop {
   color: #ccfbf1;
 }
 
+.cm-nav-ensenada-link {
+  background: var(--bg-peach);
+  border: 1.5px solid #fda4af;
+  color: var(--coral-deep);
+}
+
+.cm-nav-ensenada-link:hover {
+  background: var(--coral-deep);
+  border-color: var(--coral-deep);
+  color: #ffffff;
+}
+
+.cm-nav-ensenada-link:hover .t-en {
+  color: #ffe4e6;
+}
+
+.cm-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
 .cm-hero-single-art {
   position: relative;
   background: var(--bg-seafoam);
@@ -2848,7 +2931,8 @@ dialog[open]:where(:not([data-closing]))::backdrop {
 }
 
 .cm-layer-btn[data-layer="golfcart"][aria-pressed="true"],
-.cm-layer-btn[data-layer="beach"][aria-pressed="true"] {
+.cm-layer-btn[data-layer="beach"][aria-pressed="true"],
+.cm-layer-btn[data-layer="shuttle"][aria-pressed="true"] {
   background: #c2410c;
   border-color: #c2410c;
 }
@@ -3273,7 +3357,8 @@ dialog[open]:where(:not([data-closing]))::backdrop {
 }
 
 .cm-eat-cat--seafood,
-.cm-eat-cat--waterfront {
+.cm-eat-cat--waterfront,
+.cm-eat-cat--sitdown {
   background: var(--bg-sky);
   color: var(--sky-deep);
 }
