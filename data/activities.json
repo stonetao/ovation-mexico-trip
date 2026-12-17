@@ -53,10 +53,11 @@
       {
         "date": "12/21 周一",
         "dateEn": "Mon Dec 21",
-        "port": "洛杉矶登船出发",
-        "portEn": "Embark Los Angeles",
+        "port": "洛杉矶登船 · 船上抢位攻略",
+        "portEn": "Embark LA · Boarding Sprint",
         "emoji": "🚢",
-        "highlight": false
+        "highlight": false,
+        "link": "./onboard.html#boarding-checklist"
       },
       {
         "date": "12/22 周二",
@@ -69,10 +70,11 @@
       {
         "date": "12/23 周三",
         "dateEn": "Wed Dec 23",
-        "port": "海上巡游",
-        "portEn": "At Sea",
+        "port": "海上巡游日 1 · 船上玩乐",
+        "portEn": "Sea Day 1 · Onboard Fun",
         "emoji": "🌊",
-        "highlight": false
+        "highlight": false,
+        "link": "./onboard.html#day-schedule"
       },
       {
         "date": "12/24–26",
@@ -85,10 +87,11 @@
       {
         "date": "12/27 周日",
         "dateEn": "Sun Dec 27",
-        "port": "海上巡游",
-        "portEn": "At Sea",
+        "port": "海上巡游日 2 · 船上玩乐",
+        "portEn": "Sea Day 2 · Onboard Fun",
         "emoji": "🎄",
-        "highlight": false
+        "highlight": false,
+        "link": "./onboard.html#day-schedule"
       },
       {
         "date": "12/28 周一",
@@ -211,6 +214,15 @@
     ]
   },
   "officialLinks": [
+    {
+      "label": "🚢 海洋赞礼号船上玩乐 & 海上日全攻略（站内专属页）",
+      "labelEn": "🚢 Ovation Onboard Fun & Sea-Day Guide (Interactive Page)",
+      "description": "12大船上项目身高年龄核验、圣诞庆典、登船15分钟清单与8大免费美食",
+      "descriptionEn": "12 verified Ovation activities with age/height rules, Christmas events, boarding checklist & 8 free dining spots",
+      "url": "./onboard.html",
+      "source": "Onboard Guide",
+      "internal": true
+    },
     {
       "label": "海洋赞礼号官网主页",
       "labelEn": "Ovation of the Seas Official Ship Page",

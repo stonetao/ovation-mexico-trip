@@ -106,5 +106,32 @@
     "width": 1152,
     "height": 864,
     "aspectRatio": "4/3"
+  },
+  "onboard-hero-northstar": {
+    "path": "./images/onboard-hero-northstar.jpg",
+    "filename": "onboard-hero-northstar.jpg",
+    "alt": "阳光童话水彩绘本插画：海洋赞礼号标志性的北极星全透明玻璃观景舱缓缓升至高空，舱内的6岁小女孩高举双手欢呼，爸爸妈妈和笑眯眯的奶奶一起挥手；下方是挂满圣诞彩旗与节日花环的甲板泳池、儿童戏水区以及波光粼粼的蔚蓝太平洋。",
+    "altEn": "Sunny storybook watercolor illustration of Ovation of the Seas' iconic North Star glass observation capsule rising high above the ship, with the delighted 6-year-old girl cheering alongside her waving parents and silver-haired grandma above festive Christmas-bunting pool decks, a kids splash zone, and the sparkling blue Pacific.",
+    "width": 1344,
+    "height": 756,
+    "aspectRatio": "16/9"
+  },
+  "onboard-seaplex-kids": {
+    "path": "./images/onboard-seaplex-kids.jpg",
+    "filename": "onboard-seaplex-kids.jpg",
+    "alt": "明快水彩绘本插画：海洋赞礼号SeaPlex室内全景海景运动馆里，扎着双马尾的6岁小女孩开着薄荷珊瑚色碰碰车与开黄蓝色碰碰车的爸爸开心追逐，妈妈和奶奶在二层安全观景栏杆旁笑着挥手加油；落地海景窗外还能看到儿童水滑梯和甲板模拟跳伞风洞舱。",
+    "altEn": "Bright storybook watercolor illustration inside Ovation of the Seas' sunlit SeaPlex indoor arena, where the laughing 6-year-old girl in a mint-and-coral bumper car races dad in a yellow-and-blue bumper car while mom and silver-haired grandma cheer from the upper railing, with the splash park and RipCord by iFLY glass wind tunnel visible through the ocean-view windows.",
+    "width": 1152,
+    "height": 864,
+    "aspectRatio": "4/3"
+  },
+  "onboard-two70-christmas": {
+    "path": "./images/onboard-two70-christmas.jpg",
+    "filename": "onboard-two70-christmas.jpg",
+    "alt": "梦幻圣诞夜水彩绘本插画：海洋赞礼号挑高玻璃穹顶海景剧场与温室酒廊内点亮了缀满暖灯与彩球的圣诞树，奶奶和爸爸妈妈捧着热可可温馨依偎在米色沙发上，身穿圣诞毛衣的6岁小女孩伏在落地海景窗栏杆前，惊喜仰望星空与海面上流光溢彩的奇幻极光光影秀。",
+    "altEn": "Magical Christmas evening storybook watercolor illustration inside Ovation of the Seas' glass-domed ocean-view Two70 conservatory lounge decorated with twinkling fairy lights and a glowing Christmas tree; silver-haired grandma and parents sip warm cocoa on a cozy sofa while the 6-year-old girl in a holiday sweater gazes in wonder at shimmering rainbow starlight projections dancing across the panoramic night-ocean windows.",
+    "width": 1152,
+    "height": 864,
+    "aspectRatio": "4/3"
   }
 }

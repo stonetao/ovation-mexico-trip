@@ -54,10 +54,11 @@ const TRIP_DATA = {
       {
         "date": "12/21 周一",
         "dateEn": "Mon Dec 21",
-        "port": "洛杉矶登船出发",
-        "portEn": "Embark Los Angeles",
+        "port": "洛杉矶登船 · 船上抢位攻略",
+        "portEn": "Embark LA · Boarding Sprint",
         "emoji": "🚢",
-        "highlight": false
+        "highlight": false,
+        "link": "./onboard.html#boarding-checklist"
       },
       {
         "date": "12/22 周二",
@@ -70,10 +71,11 @@ const TRIP_DATA = {
       {
         "date": "12/23 周三",
         "dateEn": "Wed Dec 23",
-        "port": "海上巡游",
-        "portEn": "At Sea",
+        "port": "海上巡游日 1 · 船上玩乐",
+        "portEn": "Sea Day 1 · Onboard Fun",
         "emoji": "🌊",
-        "highlight": false
+        "highlight": false,
+        "link": "./onboard.html#day-schedule"
       },
       {
         "date": "12/24–26",
@@ -86,10 +88,11 @@ const TRIP_DATA = {
       {
         "date": "12/27 周日",
         "dateEn": "Sun Dec 27",
-        "port": "海上巡游",
-        "portEn": "At Sea",
+        "port": "海上巡游日 2 · 船上玩乐",
+        "portEn": "Sea Day 2 · Onboard Fun",
         "emoji": "🎄",
-        "highlight": false
+        "highlight": false,
+        "link": "./onboard.html#day-schedule"
       },
       {
         "date": "12/28 周一",
@@ -212,6 +215,15 @@ const TRIP_DATA = {
     ]
   },
   "officialLinks": [
+    {
+      "label": "🚢 海洋赞礼号船上玩乐 & 海上日全攻略（站内专属页）",
+      "labelEn": "🚢 Ovation Onboard Fun & Sea-Day Guide (Interactive Page)",
+      "description": "12大船上项目身高年龄核验、圣诞庆典、登船15分钟清单与8大免费美食",
+      "descriptionEn": "12 verified Ovation activities with age/height rules, Christmas events, boarding checklist & 8 free dining spots",
+      "url": "./onboard.html",
+      "source": "Onboard Guide",
+      "internal": true
+    },
     {
       "label": "海洋赞礼号官网主页",
       "labelEn": "Ovation of the Seas Official Ship Page",
@@ -1365,6 +1377,33 @@ const IMAGES_DATA = {
     "width": 1152,
     "height": 864,
     "aspectRatio": "4/3"
+  },
+  "onboard-hero-northstar": {
+    "path": "./images/onboard-hero-northstar.jpg",
+    "filename": "onboard-hero-northstar.jpg",
+    "alt": "阳光童话水彩绘本插画：海洋赞礼号标志性的北极星全透明玻璃观景舱缓缓升至高空，舱内的6岁小女孩高举双手欢呼，爸爸妈妈和笑眯眯的奶奶一起挥手；下方是挂满圣诞彩旗与节日花环的甲板泳池、儿童戏水区以及波光粼粼的蔚蓝太平洋。",
+    "altEn": "Sunny storybook watercolor illustration of Ovation of the Seas' iconic North Star glass observation capsule rising high above the ship, with the delighted 6-year-old girl cheering alongside her waving parents and silver-haired grandma above festive Christmas-bunting pool decks, a kids splash zone, and the sparkling blue Pacific.",
+    "width": 1344,
+    "height": 756,
+    "aspectRatio": "16/9"
+  },
+  "onboard-seaplex-kids": {
+    "path": "./images/onboard-seaplex-kids.jpg",
+    "filename": "onboard-seaplex-kids.jpg",
+    "alt": "明快水彩绘本插画：海洋赞礼号SeaPlex室内全景海景运动馆里，扎着双马尾的6岁小女孩开着薄荷珊瑚色碰碰车与开黄蓝色碰碰车的爸爸开心追逐，妈妈和奶奶在二层安全观景栏杆旁笑着挥手加油；落地海景窗外还能看到儿童水滑梯和甲板模拟跳伞风洞舱。",
+    "altEn": "Bright storybook watercolor illustration inside Ovation of the Seas' sunlit SeaPlex indoor arena, where the laughing 6-year-old girl in a mint-and-coral bumper car races dad in a yellow-and-blue bumper car while mom and silver-haired grandma cheer from the upper railing, with the splash park and RipCord by iFLY glass wind tunnel visible through the ocean-view windows.",
+    "width": 1152,
+    "height": 864,
+    "aspectRatio": "4/3"
+  },
+  "onboard-two70-christmas": {
+    "path": "./images/onboard-two70-christmas.jpg",
+    "filename": "onboard-two70-christmas.jpg",
+    "alt": "梦幻圣诞夜水彩绘本插画：海洋赞礼号挑高玻璃穹顶海景剧场与温室酒廊内点亮了缀满暖灯与彩球的圣诞树，奶奶和爸爸妈妈捧着热可可温馨依偎在米色沙发上，身穿圣诞毛衣的6岁小女孩伏在落地海景窗栏杆前，惊喜仰望星空与海面上流光溢彩的奇幻极光光影秀。",
+    "altEn": "Magical Christmas evening storybook watercolor illustration inside Ovation of the Seas' glass-domed ocean-view Two70 conservatory lounge decorated with twinkling fairy lights and a glowing Christmas tree; silver-haired grandma and parents sip warm cocoa on a cozy sofa while the 6-year-old girl in a holiday sweater gazes in wonder at shimmering rainbow starlight projections dancing across the panoramic night-ocean windows.",
+    "width": 1152,
+    "height": 864,
+    "aspectRatio": "4/3"
   }
 };
 
@@ -1393,7 +1432,7 @@ const IMAGES_DATA = {
         'ensenada-paipai-bufadora',
       ];
 
-  const OFFICIAL_ICONS = ['🚢', '🎢', '🧭', '🗺️', '🍽️', '⛳', '🏝️', '🐳', '🗺️', '🦭', '🗺️', '⛵', '🏖️'];
+  const OFFICIAL_ICONS = ['🚢', '⚓', '🎢', '🧭', '🗺️', '🍽️', '⛳', '🏝️', '🐳', '🗺️', '🦭', '🗺️', '⛵', '🏖️'];
 
   const state = {
     filter: 'all',
@@ -1461,13 +1500,19 @@ const IMAGES_DATA = {
       .replaceAll("'", '&#39;');
   }
 
-  // XSS-safe inline emphasis converter for **bold** markers in curated copy
+  // XSS-safe inline emphasis converter for ***bold italic***, **bold**, and *italic* markers in curated copy
   function formatText(str) {
-    return esc(str).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    return esc(str)
+      .replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*\n]+?)\*/g, '<em>$1</em>');
   }
 
   function stripMarkdownBold(str) {
-    return String(str ?? '').replace(/\*\*(.+?)\*\*/g, '$1');
+    return String(str ?? '')
+      .replace(/\*\*\*(.+?)\*\*\*/g, '$1')
+      .replace(/\*\*(.+?)\*\*/g, '$1')
+      .replace(/\*([^*\n]+?)\*/g, '$1');
   }
 
   function biBlock(zh, en, divider = false) {
@@ -1679,6 +1724,19 @@ const IMAGES_DATA = {
               <span class="route-place"><span aria-hidden="true">${esc(stop.emoji)}</span> ${biStack(stop.port, stop.portEn)}</span>
               <span class="route-cta">${biStack(ctaZh, ctaEn)}</span>
             </button>
+          `;
+        }
+
+        if (stop.link) {
+          const isBoarding = stop.link.includes('boarding');
+          const ctaZh = isBoarding ? '登船抢位清单 →' : '查看船上攻略 →';
+          const ctaEn = isBoarding ? 'Boarding Sprint →' : 'Onboard Guide →';
+          return `
+            <a class="route-stop route-stop--onboard" href="${esc(stop.link)}">
+              <span class="route-date">${biInline(stop.date, stop.dateEn, ' · ')}</span>
+              <span class="route-place"><span aria-hidden="true">${esc(stop.emoji)}</span> ${biStack(stop.port, stop.portEn)}</span>
+              <span class="route-cta">${biStack(ctaZh, ctaEn)}</span>
+            </a>
           `;
         }
 
@@ -2089,10 +2147,13 @@ const IMAGES_DATA = {
       .map((item, idx) => {
         const icon = OFFICIAL_ICONS[idx] || '🔗';
         const isInternal = Boolean(item.internal || String(item.url || '').startsWith('./'));
+        const isOnboard = String(item.url || '').includes('onboard.html');
         const attrs = isInternal ? '' : 'target="_blank" rel="noopener noreferrer"';
-        const cta = isInternal
-          ? biInline('打开专属互动地图页 →', 'Open Interactive Map Page →', ' · ')
-          : biInline('点击前往官网 ↗', 'Open Official Portal ↗', ' · ');
+        const cta = isOnboard
+          ? biInline('打开船上玩乐全攻略 →', 'Open Onboard Guide →', ' · ')
+          : isInternal
+            ? biInline('打开专属互动地图页 →', 'Open Interactive Map Page →', ' · ')
+            : biInline('点击前往官网 ↗', 'Open Official Portal ↗', ' · ');
         return `
           <a
             href="${esc(item.url)}"

@@ -717,19 +717,39 @@ html[data-lang-mode="en"] .hero-title .t-en {
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-button.route-stop {
+button.route-stop,
+a.route-stop {
   cursor: pointer;
+  text-decoration: none;
+  color: inherit;
 }
 
-button.route-stop:hover {
+button.route-stop:hover,
+a.route-stop:hover {
   border-color: var(--teal-bright);
   box-shadow: 0 8px 18px rgb(20 184 166 / 0.16);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  button.route-stop:hover {
+  button.route-stop:hover,
+  a.route-stop:hover {
     transform: translateY(-2px);
   }
+}
+
+.route-stop--onboard {
+  border-color: #fcd34d;
+  background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+}
+
+.route-stop--onboard:hover {
+  border-color: #f59e0b;
+  box-shadow: 0 8px 18px rgb(245 158 11 / 0.18);
+}
+
+.route-stop--onboard .route-date,
+.route-stop--onboard .route-cta {
+  color: #b45309;
 }
 
 .route-stop--highlight-catalina {
@@ -2646,6 +2666,22 @@ dialog[open]:where(:not([data-closing]))::backdrop {
   opacity: 0.9;
 }
 
+.cm-nav-onboard-link {
+  background: #fffbeb;
+  border: 1.5px solid #fcd34d;
+  color: #9a3412;
+}
+
+.cm-nav-onboard-link:hover {
+  background: #d97706;
+  border-color: #d97706;
+  color: #ffffff;
+}
+
+.cm-nav-onboard-link:hover .t-en {
+  color: #fef3c7;
+}
+
 .cm-nav-map-link {
   background: var(--bg-sky);
   border: 1.5px solid #93c5fd;
@@ -3423,6 +3459,604 @@ dialog[open]:where(:not([data-closing]))::backdrop {
     border-radius: 14px;
     font-size: 0.92rem;
   }
+}
+
+/* ==========================================================================
+   Onboard Highlights Spotlight Banner (index.html)
+   ========================================================================== */
+.onboard-spotlight-section {
+  padding-block: clamp(1rem, 2.2vw, 1.75rem);
+}
+
+.onboard-spotlight-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+  gap: 0;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, #fffdf7 0%, #fff7e6 55%, #eefaf8 100%);
+  border: 3px solid #fcd34d;
+  box-shadow: var(--shadow-card);
+  overflow: clip;
+}
+
+@media (max-width: 860px) {
+  .onboard-spotlight-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+.onboard-spotlight-media {
+  position: relative;
+  background: linear-gradient(135deg, #dff3fb 0%, #eefaf8 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem;
+  overflow: clip;
+}
+
+.onboard-spotlight-media img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 24px rgb(30 58 95 / 0.14);
+}
+
+.onboard-spotlight-badge {
+  position: absolute;
+  inset-block-start: 1.4rem;
+  inset-inline-start: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.82rem;
+  border-radius: var(--radius-pill);
+  background: rgb(255 253 246 / 0.95);
+  border: 2px solid #fcd34d;
+  color: #9a3412;
+  font-size: 0.8rem;
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgb(30 58 95 / 0.16);
+}
+
+.onboard-spotlight-body {
+  padding: clamp(1.25rem, 2.5vw, 1.9rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+.onboard-spotlight-body h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1.05rem + 1vw, 1.72rem);
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.onboard-spotlight-body h2 .t-en {
+  display: block;
+  margin-block-start: 0.15rem;
+  font-size: 0.72em;
+  color: #b45309;
+  font-weight: 700;
+}
+
+.onboard-spotlight-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-secondary);
+}
+
+.onboard-spotlight-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.onboard-spotlight-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.26rem 0.68rem;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.92);
+  border: 1.5px solid #f5dfa8;
+  color: var(--ink-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.onboard-spotlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-block-start: 0.2rem;
+}
+
+/* ==========================================================================
+   Dedicated Ovation of the Seas Onboard Guide Page (onboard.html)
+   ========================================================================== */
+@media (max-width: 680px) {
+  .ob-page {
+    --header-height: 112px;
+  }
+
+  .ob-header-inner {
+    flex-wrap: wrap;
+    padding-block: 0.45rem;
+    gap: 0.45rem;
+  }
+
+  .ob-header-inner .cm-back-link {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .ob-header-inner .header-controls {
+    inline-size: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* 5-Period Onboard Schedule Cards */
+.ob-schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  gap: 1.05rem;
+}
+
+.ob-day-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 2px solid var(--border-warm);
+  border-block-start: 6px solid var(--teal-deep);
+  box-shadow: var(--shadow-card);
+}
+
+.ob-day-card--embark {
+  border-block-start-color: var(--teal-deep);
+  background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 34%);
+}
+
+.ob-day-card--seaday1 {
+  border-block-start-color: var(--sky-deep);
+  background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 34%);
+}
+
+.ob-day-card--christmas {
+  border-block-start-color: var(--coral-deep);
+  background: linear-gradient(180deg, #fff5f5 0%, #ffffff 34%);
+}
+
+.ob-day-card--seaday2 {
+  border-block-start-color: #7c3aed;
+  background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 34%);
+}
+
+.ob-day-card--hack {
+  border-block-start-color: #d97706;
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 34%);
+}
+
+.ob-day-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  line-height: 1.32;
+  color: var(--ink-primary);
+}
+
+.ob-day-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+/* Two-Panel Illustrated Storybook Scenes Banner */
+.ob-scenes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-block-end: 1.4rem;
+}
+
+@media (max-width: 760px) {
+  .ob-scenes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ob-scene-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  border: 2.5px solid var(--border-warm);
+  box-shadow: var(--shadow-card);
+  overflow: clip;
+}
+
+.ob-scene-media {
+  position: relative;
+  background: var(--bg-sky);
+  overflow: clip;
+}
+
+.ob-scene-media img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+.ob-scene-body {
+  padding: 0.95rem 1.15rem 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.ob-scene-text {
+  display: grid;
+  gap: 0.2rem;
+  flex: 1 1 220px;
+}
+
+.ob-scene-text h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--ink-primary);
+}
+
+.ob-scene-text p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+/* Onboard Activity Cards (Rich Color-Coded Header Band, No Duplicate Images) */
+.ob-card-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.8rem 1.15rem;
+  border-block-end: 2px solid var(--border-warm);
+  background: linear-gradient(135deg, #f0fdfa 0%, #fffbeb 100%);
+}
+
+.ob-card-ribbon--thrill {
+  background: linear-gradient(135deg, #e0f2fe 0%, #f0fdfa 100%);
+  border-block-end-color: #bae6fd;
+}
+
+.ob-card-ribbon--kids {
+  background: linear-gradient(135deg, #fff1f2 0%, #fffbeb 100%);
+  border-block-end-color: #fecdd3;
+}
+
+.ob-card-ribbon--relax {
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%);
+  border-block-end-color: #a7f3d0;
+}
+
+.ob-card-ribbon--shows {
+  background: linear-gradient(135deg, #f3e8ff 0%, #eef2ff 100%);
+  border-block-end-color: #ddd6fe;
+}
+
+.ob-card-ribbon--holiday {
+  background: linear-gradient(135deg, #fef2f2 0%, #fef9c3 100%);
+  border-block-end-color: #fecaca;
+}
+
+.ob-ribbon-left,
+.ob-ribbon-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ob-deck-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.26rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink-primary);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.ob-deck-badge .t-en {
+  color: #dbeafe;
+  font-size: 0.92em;
+}
+
+.ob-cost-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.26rem 0.72rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 800;
+  border: 1.5px solid transparent;
+}
+
+.ob-cost-badge--free {
+  background: #dcfce7;
+  border-color: #86efac;
+  color: #166534;
+}
+
+.ob-cost-badge--mixed {
+  background: #fef3c7;
+  border-color: #fcd34d;
+  color: #92400e;
+}
+
+.ob-cost-badge--paid {
+  background: #fce7f3;
+  border-color: #f9a8d4;
+  color: #9d174d;
+}
+
+.ob-info-stack {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.ob-rule-box {
+  padding: 0.62rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: #f0f9ff;
+  border: 1.5px solid #bae6fd;
+  font-size: 0.85rem;
+  color: var(--ink-primary);
+  display: grid;
+  gap: 0.2rem;
+}
+
+.ob-rule-box strong {
+  color: var(--sky-deep);
+}
+
+.ob-booking-box {
+  padding: 0.62rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: #f0fdfa;
+  border: 1.5px solid #99e5da;
+  font-size: 0.85rem;
+  color: var(--ink-primary);
+  display: grid;
+  gap: 0.2rem;
+}
+
+.ob-booking-box strong {
+  color: var(--teal-dark);
+}
+
+.ob-cost-note-line {
+  padding: 0.55rem 0.82rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-cream);
+  border: 1.5px solid var(--border-warm);
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+/* Interactive Boarding-Day Checklist */
+.ob-checklist-shell {
+  padding: clamp(1.1rem, 2.5vw, 1.65rem);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  border: 2.5px solid #99e5da;
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: 1.15rem;
+}
+
+.ob-progress-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ob-progress-label {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--teal-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ob-progress-bar {
+  inline-size: 100%;
+  block-size: 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sand);
+  border: 1.5px solid var(--border-warm);
+  overflow: hidden;
+}
+
+.ob-progress-fill {
+  block-size: 100%;
+  inline-size: 0%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--teal-bright), #22c55e);
+  transition: inline-size 0.35s ease;
+}
+
+.ob-check-celebrate {
+  padding: 0.8rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: #dcfce7;
+  border: 2px solid #86efac;
+  color: #166534;
+  font-weight: 800;
+  font-size: 0.94rem;
+  text-align: center;
+}
+
+.ob-check-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 0.85rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ob-check-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-cream);
+  border: 2px solid var(--border-warm);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ob-check-card:hover {
+  border-color: var(--teal-bright);
+  box-shadow: 0 6px 16px rgb(20 184 166 / 0.14);
+}
+
+.ob-check-card--done {
+  background: #f0fdf4;
+  border-color: #4ade80;
+}
+
+.ob-check-input {
+  inline-size: 1.45rem;
+  block-size: 1.45rem;
+  margin-block-start: 0.15rem;
+  accent-color: #16a34a;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.ob-check-body {
+  display: grid;
+  gap: 0.35rem;
+  min-inline-size: 0;
+}
+
+.ob-check-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  justify-self: start;
+  padding: 0.16rem 0.62rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sand);
+  color: var(--sun-ink);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.ob-check-card--done .ob-check-step-pill {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.ob-check-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.32;
+}
+
+.ob-check-card--done .ob-check-title {
+  text-decoration: line-through;
+  opacity: 0.75;
+}
+
+.ob-check-detail {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--ink-secondary);
+}
+
+/* Free Family Dining & Snacks Grid */
+.ob-dining-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 1.1rem;
+}
+
+.ob-dining-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.2rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 2px solid var(--border-warm);
+  border-block-start: 5px solid var(--teal-bright);
+  box-shadow: var(--shadow-card);
+}
+
+.ob-dining-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ob-dining-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  line-height: 1.3;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.ob-dining-hours {
+  margin: 0;
+  padding: 0.45rem 0.72rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sand);
+  color: var(--sun-ink);
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+.ob-dining-favs {
+  display: grid;
+  gap: 0.45rem;
+  margin-block-start: auto;
 }
 
 /* Print-only Wishlist Summary Banner */

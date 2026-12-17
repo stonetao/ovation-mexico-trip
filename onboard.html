@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang-mode="bilingual" class="ob-page">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>海洋赞礼号 · 船上玩乐与海上巡游全攻略 | Ovation of the Seas Onboard Fun &amp; Sea-Day Guide</title>
+  <meta name="description" content="皇家加勒比海洋赞礼号 2026年12月21–29日一家四口（6岁女孩 + 60岁长辈）中英文对照船上玩乐攻略：12大项目甲板与身高年龄核验、圣诞庆典、登船15分钟App抢位清单与8大免费美食。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚢</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./onboard.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">
+    <span class="t-zh">跳到主要内容</span>
+    <span class="t-sep" aria-hidden="true"> / </span>
+    <span class="t-en" lang="en">Skip to main content</span>
+  </a>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner ob-header-inner">
+      <a href="./index.html" class="cm-back-link">
+        <span aria-hidden="true">←</span>
+        <span class="bilingual-stack-compact">
+          <span class="t-zh">返回总攻略</span>
+          <span class="t-en" lang="en">Back to Main Guide</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="船上攻略导航 Onboard guide navigation">
+        <ul>
+          <li>
+            <a class="nav-link" href="#day-schedule">
+              <span class="t-zh">海上日程</span>
+              <span class="t-en" lang="en">Schedule</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#onboard-activities">
+              <span class="t-zh">船上项目</span>
+              <span class="t-en" lang="en">Activities</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#boarding-checklist">
+              <span class="t-zh">登船清单</span>
+              <span class="t-en" lang="en">Checklist</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="#free-dining">
+              <span class="t-zh">免费美食</span>
+              <span class="t-en" lang="en">Free Dining</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-toggle" role="group" aria-label="语言显示模式 Language display mode">
+          <button type="button" class="lang-btn" data-lang-choice="bilingual" aria-pressed="true">中英</button>
+          <button type="button" class="lang-btn" data-lang-choice="zh" aria-pressed="false">中文</button>
+          <button type="button" class="lang-btn" data-lang-choice="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" class="header-wishlist-btn" id="ob-header-wishlist-btn">
+          <span aria-hidden="true">❤️</span>
+          <span class="bilingual-stack-compact">
+            <span class="t-zh">船上心愿单</span>
+            <span class="t-en" lang="en">Ship List</span>
+          </span>
+          <span class="wishlist-count-pill" id="ob-header-wishlist-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="print-wishlist-summary container" id="ob-print-wishlist-summary" aria-hidden="true"></section>
+
+    <!-- Storybook Hero Banner -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-card">
+          <div class="festive-bunting">
+            <span class="sparkle" aria-hidden="true">✨</span>
+            <span class="festive-bunting-text">
+              <span class="t-zh">🚢 皇家加勒比 · 海洋赞礼号（量子级 16 层甲板）· 12/21–29 圣诞航次船上玩乐与海上日全指南</span>
+              <span class="t-sep" aria-hidden="true"> · </span>
+              <span class="t-en" lang="en">Royal Caribbean Ovation of the Seas (Quantum Class · 16 Decks) · Dec 21–29 Holiday Onboard Guide</span>
+            </span>
+            <span class="sparkle" aria-hidden="true">✨</span>
+          </div>
+
+          <div class="hero-art-wrap">
+            <img
+              class="hero-art"
+              src="./images/onboard-hero-northstar.jpg"
+              width="1344"
+              height="756"
+              fetchpriority="high"
+              alt="阳光童话水彩绘本插画：海洋赞礼号标志性的北极星全透明玻璃观景舱缓缓升至高空，舱内的6岁小女孩高举双手欢呼，爸爸妈妈和笑眯眯的奶奶一起挥手；下方是挂满圣诞彩旗与节日花环的甲板泳池、儿童戏水区以及波光粼粼的蔚蓝太平洋。Sunny storybook watercolor illustration of Ovation of the Seas' iconic North Star glass observation capsule rising high above the ship with our family of four waving above festive Christmas pool decks and the sparkling blue Pacific."
+            >
+            <svg class="hero-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+              <path fill="currentColor" d="M0,36 C240,78 480,2 720,34 C960,66 1200,10 1440,38 L1440,70 L0,70 Z"></path>
+            </svg>
+          </div>
+
+          <div class="hero-content">
+            <div class="hero-heading-group">
+              <div class="hero-kicker">
+                <span aria-hidden="true">🎄</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">量子级邮轮实测核验 · 6岁 &amp; 60岁专属手账</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">Verified Quantum-Class Guide for 6yo &amp; 60yo</span>
+                </span>
+              </div>
+
+              <h1 class="hero-title" id="ob-hero-title">
+                <span class="t-zh">海洋赞礼号 · 船上玩乐与海上巡游全攻略</span>
+                <span class="t-en" lang="en">Ovation of the Seas · Onboard Fun &amp; Sea-Day Guide</span>
+              </h1>
+
+              <p class="hero-subtitle bilingual-block" id="ob-hero-subtitle"></p>
+            </div>
+
+            <!-- 4 Quick Verified Badges (Populated by onboard.js) -->
+            <div class="cm-hero-badges" id="ob-hero-badges"></div>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#onboard-activities">
+                <span aria-hidden="true">🔮</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">浏览 12 大船上项目</span>
+                  <span class="t-sep" aria-hidden="true">/</span>
+                  <span class="t-en" lang="en">Explore 12 Ship Activities</span>
+                </span>
+              </a>
+              <a class="btn btn-secondary" href="#boarding-checklist">
+                <span aria-hidden="true">📋</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">登船 15 分钟抢位清单</span>
+                  <span class="t-sep" aria-hidden="true">/</span>
+                  <span class="t-en" lang="en">Boarding App Sprint</span>
+                </span>
+              </a>
+              <a class="btn btn-outline" href="#day-schedule">
+                <span aria-hidden="true">🗓️</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">8晚船上节奏</span>
+                  <span class="t-sep" aria-hidden="true">/</span>
+                  <span class="t-en" lang="en">Onboard Rhythm</span>
+                </span>
+              </a>
+              <a class="btn btn-outline" href="#free-dining">
+                <span aria-hidden="true">🍽️</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">8 大免费美食</span>
+                  <span class="t-sep" aria-hidden="true">/</span>
+                  <span class="t-en" lang="en">8 Free Dining Spots</span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: 8-Night Onboard Rhythm Planner -->
+    <section class="section-block" id="day-schedule">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge">
+            <span aria-hidden="true">🗓️</span>
+            <span class="t-zh">动静皆宜 · 5 大黄金船上时段</span>
+            <span class="t-sep" aria-hidden="true">·</span>
+            <span class="t-en" lang="en">Unhurried 5-Period Ship Rhythm</span>
+          </span>
+          <h2>
+            <span class="t-zh">8 晚航次「不赶不累」船上玩乐节奏表</span>
+            <span class="t-en" lang="en">8-Night Onboard Rhythm Planner</span>
+          </h2>
+          <p class="bilingual-block">
+            <span class="t-zh">登船日秒抢免费名额、两个海上巡游日主打室内恒温与大秀、平安夜/圣诞节沉浸节日庆典、12/28 恩塞纳达下午提前回船免排队刷爆王牌项目！</span>
+            <span class="t-en" lang="en">Lock free reservations on embarkation day, enjoy cozy indoor pools &amp; RoboScreen shows on sea days, celebrate Christmas Eve/Day onboard, and use our Mon Dec 28 early-return empty-ship hack!</span>
+          </p>
+        </div>
+
+        <div class="ob-schedule-grid" id="ob-schedule-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Filterable Onboard Activity Cards -->
+    <section class="section-block" id="onboard-activities">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge">
+            <span aria-hidden="true">🌟</span>
+            <span class="t-zh">12 个海洋赞礼号实测项目 · 甲板/身高/免费规则全标注</span>
+            <span class="t-sep" aria-hidden="true">·</span>
+            <span class="t-en" lang="en">12 Verified Ovation Venues · Decks, Rules &amp; Free vs. Paid</span>
+          </span>
+          <h2>
+            <span class="t-zh">海洋赞礼号船上好玩项目全览</span>
+            <span class="t-en" lang="en">All Ovation of the Seas Onboard Activities</span>
+          </h2>
+          <p class="bilingual-block">
+            <span class="t-zh">只列海洋赞礼号真实拥有的量子级设施！每张卡片均标明精准甲板层数、6 岁女孩身高年龄实测规则、长辈舒适度、App 预约攻略与官方链接。</span>
+            <span class="t-en" lang="en">100% ship-accurate Quantum-Class venues! Every card highlights exact decks, verified 6-year-old age/height rules, senior comfort ratings, Royal App booking tips &amp; official links.</span>
+          </p>
+        </div>
+
+        <!-- Two-Panel Bespoke Storybook Ship Scenes Showcase -->
+        <div class="ob-scenes-grid">
+          <article class="ob-scene-card">
+            <div class="ob-scene-media">
+              <img
+                src="./images/onboard-seaplex-kids.jpg"
+                width="1152"
+                height="864"
+                decoding="async"
+                alt="明快水彩绘本插画：海洋赞礼号SeaPlex室内全景海景运动馆里，扎着双马尾的6岁小女孩开着薄荷珊瑚色碰碰车与开黄蓝色碰碰车的爸爸开心追逐，妈妈和奶奶在二层安全观景栏杆旁笑着挥手加油；落地海景窗外还能看到儿童水滑梯和甲板模拟跳伞风洞舱。Bright storybook watercolor illustration inside Ovation's sunlit SeaPlex indoor arena where our 6-year-old girl races dad in bumper cars while mom and grandma cheer above, with Splashaway Bay slides and RipCord by iFLY visible outside."
+              >
+            </div>
+            <div class="ob-scene-body">
+              <div class="ob-scene-text">
+                <h3>
+                  <span aria-hidden="true">🚗</span>
+                  <span class="t-zh">白天活力主场 · SeaPlex 碰碰车、室内泳池 &amp; iFLY</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">Daytime Fun · SeaPlex, Indoor Pool &amp; iFLY</span>
+                </h3>
+                <p class="bilingual-inline">
+                  <span class="t-zh">6岁女孩刚好满足碰碰车、iFLY 跳伞与攀岩墙门槛！</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">Our 6-year-old qualifies for bumper cars, iFLY (3+) &amp; Rock Wall (6+)!</span>
+                </p>
+              </div>
+              <button type="button" class="cm-focus-map-btn" data-quick-filter="kid-fav">
+                <span aria-hidden="true">👧</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">筛选6岁超爱</span>
+                  <span class="t-sep" aria-hidden="true">/</span>
+                  <span class="t-en" lang="en">Filter Kid Favs</span>
+                </span>
+              </button>
+            </div>
+          </article>
+
+          <article class="ob-scene-card">
+            <div class="ob-scene-media">
+              <img
+                src="./images/onboard-two70-christmas.jpg"
+                width="1152"
+                height="864"
+                decoding="async"
+                alt="梦幻圣诞夜水彩绘本插画：海洋赞礼号挑高玻璃穹顶海景剧场与温室酒廊内点亮了缀满暖灯与彩球的圣诞树，奶奶和爸爸妈妈捧着热可可温馨依偎在米色沙发上，身穿圣诞毛衣的6岁小女孩伏在落地海景窗栏杆前，惊喜仰望星空与海面上流光溢彩的奇幻极光光影秀。Magical Christmas evening storybook watercolor illustration inside Ovation's glass-domed ocean-view Two70 lounge with a glowing Christmas tree, grandma and parents sipping cocoa on a cozy sofa, and our 6-year-old marveling at starlight ocean projections."
+              >
+            </div>
+            <div class="ob-scene-body">
+              <div class="ob-scene-text">
+                <h3>
+                  <span aria-hidden="true">🎄</span>
+                  <span class="t-zh">温暖夜晚 &amp; 圣诞魔法 · Two70 秀、Solarium 与圣诞老人</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">Evening Magic · Two70 Show, 18+ Solarium &amp; Christmas</span>
+                </h3>
+                <p class="bilingual-inline">
+                  <span class="t-zh">全船室内恒温无海风，长辈与宝贝同享圣诞奇幻之夜！</span>
+                  <span class="t-sep" aria-hidden="true">·</span>
+                  <span class="t-en" lang="en">Cozy indoor warmth for seniors, RoboScreen shows &amp; holiday feasts!</span>
+                </p>
+              </div>
+              <button type="button" class="cm-focus-map-btn" data-quick-filter="shows-holiday">
+                <span aria-hidden="true">🎭</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">筛选演出&amp;圣诞</span>
+                  <span class="t-sep" aria-hidden="true">/</span>
+                  <span class="t-en" lang="en">Shows &amp; Xmas</span>
+                </span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Filter Toolbar -->
+        <div class="filter-shell">
+          <div class="filter-pills" role="group" aria-label="筛选船上活动 Filter onboard activities">
+            <button type="button" class="filter-pill" data-ob-filter="all" aria-pressed="true">
+              <span aria-hidden="true">✨</span>
+              <span class="bilingual-stack-compact">
+                <span class="t-zh">全部船上项目</span>
+                <span class="t-en" lang="en">All</span>
+              </span>
+              <span class="filter-pill-count" data-ob-count="all">12</span>
+            </button>
+
+            <button type="button" class="filter-pill" data-ob-filter="free" aria-pressed="false">
+              <span aria-hidden="true">🆓</span>
+              <span class="bilingual-stack-compact">
+                <span class="t-zh">免费必玩</span>
+                <span class="t-en" lang="en">Free</span>
+              </span>
+              <span class="filter-pill-count" data-ob-count="free">8</span>
+            </button>
+
+            <button type="button" class="filter-pill" data-ob-filter="kid-fav" aria-pressed="false">
+              <span aria-hidden="true">👧</span>
+              <span class="bilingual-stack-compact">
+                <span class="t-zh">6岁宝贝超爱</span>
+                <span class="t-en" lang="en">Kid Fav</span>
+              </span>
+              <span class="filter-pill-count" data-ob-count="kid-fav">8</span>
+            </button>
+
+            <button type="button" class="filter-pill" data-ob-filter="senior-relax" aria-pressed="false">
+              <span aria-hidden="true">👵</span>
+              <span class="bilingual-stack-compact">
+                <span class="t-zh">长辈最爱</span>
+                <span class="t-en" lang="en">Senior Relax</span>
+              </span>
+              <span class="filter-pill-count" data-ob-count="senior-relax">8</span>
+            </button>
+
+            <button type="button" class="filter-pill" data-ob-filter="shows-holiday" aria-pressed="false">
+              <span aria-hidden="true">🎭</span>
+              <span class="bilingual-stack-compact">
+                <span class="t-zh">演出 &amp; 圣诞节</span>
+                <span class="t-en" lang="en">Shows &amp; Xmas</span>
+              </span>
+              <span class="filter-pill-count" data-ob-count="shows-holiday">3</span>
+            </button>
+
+            <button type="button" class="filter-pill" data-ob-filter="wishlist" aria-pressed="false">
+              <span aria-hidden="true">❤️</span>
+              <span class="bilingual-stack-compact">
+                <span class="t-zh">船上心愿单</span>
+                <span class="t-en" lang="en">My Ship List</span>
+              </span>
+              <span class="filter-pill-count" data-ob-count="wishlist">0</span>
+            </button>
+          </div>
+
+          <div class="filter-meta-row">
+            <div id="ob-filter-status"></div>
+            <div class="legend-items">
+              <span>
+                <span class="t-zh">👧 宝贝指数 ★</span>
+                <span class="t-sep" aria-hidden="true">·</span>
+                <span class="t-en" lang="en">Kid Fun ★</span>
+              </span>
+              <span>
+                <span class="t-zh">👵 长辈舒适度 💚</span>
+                <span class="t-sep" aria-hidden="true">·</span>
+                <span class="t-en" lang="en">Senior Comfort 💚</span>
+              </span>
+              <button type="button" class="quick-preset-btn" id="ob-preset-btn">
+                <span aria-hidden="true">🌟</span>
+                <span class="t-zh">一键填入全家船上必玩组合</span>
+                <span class="t-sep" aria-hidden="true"> / </span>
+                <span class="t-en" lang="en">Load Family Must-Do Combo</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12 Onboard Activity Cards Grid -->
+        <div class="activities-grid" id="ob-activities-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Boarding-Day First-15-Min App Checklist -->
+    <section class="section-block tips-section" id="boarding-checklist">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge">
+            <span aria-hidden="true">⚡</span>
+            <span class="t-zh">12月21日登船黄金 15 分钟行动表</span>
+            <span class="t-sep" aria-hidden="true">·</span>
+            <span class="t-en" lang="en">Mon Dec 21 Embarkation-Day Sprint</span>
+          </span>
+          <h2>
+            <span class="t-zh">登船前 15 分钟 Royal App 抢位互动清单</span>
+            <span class="t-en" lang="en">Interactive Boarding-Day First-15-Min Checklist</span>
+          </h2>
+          <p class="bilingual-block">
+            <span class="t-zh">一踏上甲板就按顺序打勾！勾选进度自动保存在本机浏览器，12月21日登船当天直接打开边做边勾，免费北极星、iFLY 与 Two70 黄金座位一个不漏！</span>
+            <span class="t-en" lang="en">Check off each step right as you step onboard on Dec 21! Progress saves automatically in your browser so you never miss free North Star, iFLY, or Two70 slots!</span>
+          </p>
+        </div>
+
+        <div class="ob-checklist-shell">
+          <div class="ob-progress-header">
+            <div class="ob-progress-label" id="ob-checklist-progress-label"></div>
+            <button type="button" class="cm-focus-map-btn" id="ob-checklist-reset-btn">
+              <span aria-hidden="true">↺</span>
+              <span class="bilingual-inline">
+                <span class="t-zh">重置勾选</span>
+                <span class="t-sep" aria-hidden="true">/</span>
+                <span class="t-en" lang="en">Reset</span>
+              </span>
+            </button>
+          </div>
+          <div class="ob-progress-bar" role="progressbar" id="ob-checklist-progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-label="登船清单完成进度 Boarding checklist progress">
+            <div class="ob-progress-fill" id="ob-checklist-progress-fill"></div>
+          </div>
+          <div class="ob-check-celebrate" id="ob-checklist-celebrate" hidden>
+            <span class="t-zh">🎉 太棒啦！登船黄金 15 分钟 6 项任务全部完成，快去享受海洋赞礼号圣诞假期吧！</span>
+            <span class="t-sep" aria-hidden="true"> · </span>
+            <span class="t-en" lang="en">All 6 embarkation sprint tasks complete—let your Ovation Christmas vacation begin!</span>
+          </div>
+          <ul class="ob-check-list" id="ob-checklist-items" role="list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Free Family Dining & Snacks Guide -->
+    <section class="section-block" id="free-dining">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge">
+            <span aria-hidden="true">🆓</span>
+            <span class="t-zh">全部包含在船票内 · 不花一分冤枉钱</span>
+            <span class="t-sep" aria-hidden="true">·</span>
+            <span class="t-en" lang="en">100% Included in Cruise Fare</span>
+          </span>
+          <h2>
+            <span class="t-zh">海洋赞礼号 8 大免费家庭餐厅与零食宝藏</span>
+            <span class="t-en" lang="en">8 Complimentary Family Dining &amp; Snack Favorites</span>
+          </h2>
+          <p class="bilingual-block">
+            <span class="t-zh">从含圣诞晚宴的主餐厅、中式热米饭热汤自助餐、传奇现切烤牛肉三明治，到 6 岁宝贝最爱的 24 小时曲奇、现烤披萨与池畔无限软冰淇淋！</span>
+            <span class="t-en" lang="en">From the Christmas Feast in the Main Dining Room, Asian comfort broths in Windjammer, and Café@Two70 Kümmelweck roast beef to unlimited pizza, warm cookies &amp; Sprinkles cones!</span>
+          </p>
+        </div>
+
+        <div class="ob-dining-grid" id="ob-dining-grid"></div>
+      </div>
+    </section>
+
+    <!-- Section 5: Verified Official Royal Caribbean Ovation Portals -->
+    <section class="section-block tips-section" id="onboard-links">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge">
+            <span aria-hidden="true">🧭</span>
+            <span class="t-zh">官方核实直达入口</span>
+            <span class="t-sep" aria-hidden="true">·</span>
+            <span class="t-en" lang="en">Verified Royal Caribbean Portals</span>
+          </span>
+          <h2>
+            <span class="t-zh">海洋赞礼号官方工具与甲板图入口</span>
+            <span class="t-en" lang="en">Official Ovation Ship Tools &amp; Deck Plans</span>
+          </h2>
+          <p class="bilingual-block">
+            <span class="t-zh">出发前装好 Royal Caribbean App，提前浏览 16 层甲板图并登录 My Royal Cruise 关注早鸟优惠。</span>
+            <span class="t-en" lang="en">Install the Royal Caribbean App pre-cruise, explore all 16 decks, and sign in to My Royal Cruise for pre-boarding deals.</span>
+          </p>
+        </div>
+
+        <div class="quick-links-grid" id="ob-official-links-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Storybook Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-wish bilingual-block">
+        <span class="t-zh">🚢 祝一家四口在海洋赞礼号玩转北极星、碰碰车与圣诞奇幻之夜！🎄✨</span>
+        <span class="t-en" lang="en">Wishing our family of four sky-high North Star views, SeaPlex giggles, and cozy Christmas magic aboard Ovation of the Seas!</span>
+      </p>
+      <p class="footer-note bilingual-block">
+        <span class="t-zh">小提示：本页 100% 支持离线打开（无需联网），您的「船上心愿单」与「登船 15 分钟清单」打勾状态均会自动保存在当前浏览器中！</span>
+        <span class="t-en" lang="en">Tip: Works 100% locally offline! Your Ship Wishlist and Boarding-Day Checklist progress save automatically in this browser.</span>
+      </p>
+      <div class="hero-actions">
+        <a href="./index.html" class="btn btn-primary">
+          <span aria-hidden="true">←</span>
+          <span class="bilingual-inline">
+            <span class="t-zh">返回完整 8 晚邮轮总攻略</span>
+            <span class="t-sep" aria-hidden="true">/</span>
+            <span class="t-en" lang="en">Back to Main Cruise Guide</span>
+          </span>
+        </a>
+        <a href="./catalina-map.html" class="btn btn-outline">
+          <span aria-hidden="true">🏝️</span>
+          <span class="bilingual-inline">
+            <span class="t-zh">卡塔利娜地图 →</span>
+            <span class="t-sep" aria-hidden="true">/</span>
+            <span class="t-en" lang="en">Catalina Map →</span>
+          </span>
+        </a>
+        <a href="./cabo-marina-map.html" class="btn btn-outline">
+          <span aria-hidden="true">⛵</span>
+          <span class="bilingual-inline">
+            <span class="t-zh">卡波码头地图 →</span>
+            <span class="t-sep" aria-hidden="true">/</span>
+            <span class="t-en" lang="en">Cabo Map →</span>
+          </span>
+        </a>
+        <a href="./ensenada-map.html" class="btn btn-outline">
+          <span aria-hidden="true">🦭</span>
+          <span class="bilingual-inline">
+            <span class="t-zh">恩塞纳达地图 →</span>
+            <span class="t-sep" aria-hidden="true">/</span>
+            <span class="t-en" lang="en">Ensenada Map →</span>
+          </span>
+        </a>
+        <button type="button" class="btn btn-coral" id="ob-footer-wishlist-btn">
+          <span aria-hidden="true">📋</span>
+          <span class="bilingual-inline">
+            <span class="t-zh">打开船上心愿单</span>
+            <span class="t-sep" aria-hidden="true">/</span>
+            <span class="t-en" lang="en">Open Ship List</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom Ship Wishlist Bar (Hidden when empty) -->
+  <aside class="wishlist-float wishlist-float--hidden" id="ob-wishlist-float" inert aria-label="船上心愿单快捷栏 Ship Wishlist Quick Bar">
+    <div class="wishlist-float-inner">
+      <div class="wishlist-float-info">
+        <span aria-hidden="true" style="font-size:1.3rem;">❤️</span>
+        <div class="wishlist-float-text">
+          <span class="wishlist-float-title" id="ob-float-wishlist-title"></span>
+          <span class="wishlist-float-preview" id="ob-float-wishlist-preview"></span>
+        </div>
+      </div>
+      <button type="button" class="wishlist-float-btn" id="ob-float-wishlist-btn">
+        <span aria-hidden="true">📋</span>
+        <span class="bilingual-stack-compact">
+          <span class="t-zh">查看</span>
+          <span class="t-en" lang="en">Open</span>
+        </span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Native Modal <dialog> for Onboard Activity Details -->
+  <dialog id="ob-activity-dialog" closedby="any" aria-labelledby="ob-dialog-activity-title">
+    <div class="dialog-header">
+      <div class="dialog-title-wrap">
+        <h1 class="dialog-title" id="ob-dialog-activity-title"></h1>
+        <p class="dialog-subtitle" id="ob-dialog-activity-subtitle"></p>
+      </div>
+      <button type="button" class="dialog-close-btn" data-close-dialog="ob-activity-dialog" aria-label="关闭详情窗口 Close details">✕</button>
+    </div>
+    <div class="dialog-body" id="ob-dialog-activity-body"></div>
+    <div class="dialog-footer" id="ob-dialog-activity-footer"></div>
+  </dialog>
+
+  <!-- Native Modal <dialog> for Ship Wishlist -->
+  <dialog id="ob-wishlist-dialog" closedby="any" aria-labelledby="ob-wishlist-dialog-title">
+    <div class="dialog-header">
+      <div class="dialog-title-wrap">
+        <h1 class="dialog-title" id="ob-wishlist-dialog-title">
+          <span class="t-zh">❤️ 海洋赞礼号 · 船上心愿单</span>
+          <span class="t-sep" aria-hidden="true"> · </span>
+          <span class="t-en" lang="en">Our Ovation Ship Wishlist</span>
+        </h1>
+        <p class="dialog-subtitle bilingual-inline">
+          <span class="t-zh">自动整理所选船上项目与甲板位置，可一键复制发给家人或打印</span>
+          <span class="t-sep" aria-hidden="true">·</span>
+          <span class="t-en" lang="en">Saved onboard venues with decks &amp; booking tips—copy for family chat or print</span>
+        </p>
+      </div>
+      <button type="button" class="dialog-close-btn" data-close-dialog="ob-wishlist-dialog" aria-label="关闭船上心愿单 Close ship wishlist">✕</button>
+    </div>
+    <div class="dialog-body" id="ob-wishlist-dialog-body"></div>
+    <div class="dialog-footer" id="ob-wishlist-dialog-footer"></div>
+  </dialog>
+
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast" class="toast" aria-hidden="true"></div>
+</body>
+</html>
