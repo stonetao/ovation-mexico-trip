@@ -33,6 +33,12 @@
       <nav class="main-nav" aria-label="船上攻略导航 Onboard guide navigation">
         <ul>
           <li>
+            <a class="nav-link cm-nav-onboard-link" href="#rush-timeline">
+              <span class="t-zh">⏰ 抢位时间表</span>
+              <span class="t-en" lang="en">Rush Timeline</span>
+            </a>
+          </li>
+          <li>
             <a class="nav-link" href="#day-schedule">
               <span class="t-zh">海上日程</span>
               <span class="t-en" lang="en">Schedule</span>
@@ -42,12 +48,6 @@
             <a class="nav-link" href="#onboard-activities">
               <span class="t-zh">船上项目</span>
               <span class="t-en" lang="en">Activities</span>
-            </a>
-          </li>
-          <li>
-            <a class="nav-link" href="#boarding-checklist">
-              <span class="t-zh">登船清单</span>
-              <span class="t-en" lang="en">Checklist</span>
             </a>
           </li>
           <li>
@@ -132,20 +132,20 @@
             <div class="cm-hero-badges" id="ob-hero-badges"></div>
 
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#onboard-activities">
+              <a class="btn btn-primary" href="#rush-timeline">
+                <span aria-hidden="true">⏰</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">预订 &amp; 抢位防错过时间表</span>
+                  <span class="t-sep" aria-hidden="true">/</span>
+                  <span class="t-en" lang="en">Master Rush Timeline</span>
+                </span>
+              </a>
+              <a class="btn btn-secondary" href="#onboard-activities">
                 <span aria-hidden="true">🔮</span>
                 <span class="bilingual-inline">
                   <span class="t-zh">浏览 12 大船上项目</span>
                   <span class="t-sep" aria-hidden="true">/</span>
-                  <span class="t-en" lang="en">Explore 12 Ship Activities</span>
-                </span>
-              </a>
-              <a class="btn btn-secondary" href="#boarding-checklist">
-                <span aria-hidden="true">📋</span>
-                <span class="bilingual-inline">
-                  <span class="t-zh">登船 15 分钟抢位清单</span>
-                  <span class="t-sep" aria-hidden="true">/</span>
-                  <span class="t-en" lang="en">Boarding App Sprint</span>
+                  <span class="t-en" lang="en">12 Ship Activities</span>
                 </span>
               </a>
               <a class="btn btn-outline" href="#day-schedule">
@@ -161,12 +161,123 @@
                 <span class="bilingual-inline">
                   <span class="t-zh">8 大免费美食</span>
                   <span class="t-sep" aria-hidden="true">/</span>
-                  <span class="t-en" lang="en">8 Free Dining Spots</span>
+                  <span class="t-en" lang="en">8 Free Dining</span>
                 </span>
               </a>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Master Booking, Rush-Registration & Walk-Up Timeline -->
+    <section class="section-block tips-section" id="rush-timeline">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-badge">
+            <span aria-hidden="true">⏰</span>
+            <span class="t-zh">12/17–12/28 全程防错过总表 · 21 项可打勾行动</span>
+            <span class="t-sep" aria-hidden="true">·</span>
+            <span class="t-en" lang="en">Dec 17–28 Master Action Plan · 21 Checkable Steps</span>
+          </span>
+          <h2 id="rt-heading">
+            <span class="t-zh">全家防错过 · 预订、抢位 &amp; 现场排队总时间表</span>
+            <span class="t-en" lang="en">Master Booking, Rush-Registration &amp; Walk-Up Timeline</span>
+          </h2>
+          <p class="bilingual-block" id="rt-subtitle"></p>
+        </div>
+
+        <!-- 2-Box Legend: Must Book / Rush vs. Walk-Up Only -->
+        <div class="rt-legend-grid" id="rt-legend-grid"></div>
+
+        <!-- Interactive Progress, Action Buttons & Phase Filter Pills -->
+        <div class="rt-controls-shell">
+          <div class="rt-progress-row">
+            <div class="ob-progress-label" id="rt-progress-label"></div>
+            <div class="rt-controls-actions">
+              <button type="button" class="btn btn-primary" style="min-block-size:40px;padding:0.35rem 0.9rem;font-size:0.84rem;" id="rt-copy-btn">
+                <span aria-hidden="true">📋</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">复制待办时间表</span>
+                  <span class="t-sep" aria-hidden="true">/</span>
+                  <span class="t-en" lang="en">Copy Timeline</span>
+                </span>
+              </button>
+              <button type="button" class="cm-focus-map-btn" id="rt-print-btn">
+                <span aria-hidden="true">🖨️</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">打印</span>
+                  <span class="t-sep" aria-hidden="true">/</span>
+                  <span class="t-en" lang="en">Print</span>
+                </span>
+              </button>
+              <button type="button" class="cm-focus-map-btn" id="rt-reset-btn">
+                <span aria-hidden="true">🔄</span>
+                <span class="bilingual-inline">
+                  <span class="t-zh">重置</span>
+                  <span class="t-sep" aria-hidden="true">/</span>
+                  <span class="t-en" lang="en">Reset</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="ob-progress-bar" role="progressbar" id="rt-progressbar" aria-valuemin="0" aria-valuemax="21" aria-valuenow="0" aria-label="预订与抢位总时间表完成进度 Master rush timeline progress">
+            <div class="ob-progress-fill" id="rt-progress-fill"></div>
+          </div>
+
+          <div class="ob-check-celebrate" id="rt-celebrate" hidden>
+            <span class="t-zh">🎉 太棒啦！全部 21 项预订、抢位、防错过提醒与现场排队攻略已 100% 搞定，尽情享受海洋赞礼号圣诞航程吧！</span>
+            <span class="t-sep" aria-hidden="true"> · </span>
+            <span class="t-en" lang="en">Amazing! All 21 pre-cruise, boarding rush, night-before &amp; walk-up steps are 100% checked off—have a magical cruise!</span>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="按阶段筛选时间表 Filter rush timeline by phase">
+            <button type="button" class="filter-pill" data-rt-filter="all" aria-pressed="true">
+              <span aria-hidden="true">✨</span>
+              <span class="bilingual-stack-compact">
+                <span class="t-zh">全部阶段</span>
+                <span class="t-en" lang="en">All</span>
+              </span>
+              <span class="filter-pill-count" data-rt-count="all">21</span>
+            </button>
+            <button type="button" class="filter-pill" data-rt-filter="pre-cruise" aria-pressed="false">
+              <span aria-hidden="true">🔴</span>
+              <span class="bilingual-stack-compact">
+                <span class="t-zh">出发前必订 (12/17–20)</span>
+                <span class="t-en" lang="en">Pre-Cruise</span>
+              </span>
+              <span class="filter-pill-count" data-rt-count="pre-cruise">5</span>
+            </button>
+            <button type="button" class="filter-pill" data-rt-filter="boarding" aria-pressed="false">
+              <span aria-hidden="true">🔥</span>
+              <span class="bilingual-stack-compact">
+                <span class="t-zh">登船15分钟抢 (12/21)</span>
+                <span class="t-en" lang="en">Boarding Rush</span>
+              </span>
+              <span class="filter-pill-count" data-rt-count="boarding">7</span>
+            </button>
+            <button type="button" class="filter-pill" data-rt-filter="night-before" aria-pressed="false">
+              <span aria-hidden="true">🌙</span>
+              <span class="bilingual-stack-compact">
+                <span class="t-zh">航程每晚提醒 (12/21–28)</span>
+                <span class="t-en" lang="en">Night-Before</span>
+              </span>
+              <span class="filter-pill-count" data-rt-count="night-before">5</span>
+            </button>
+            <button type="button" class="filter-pill" data-rt-filter="walk-up" aria-pressed="false">
+              <span aria-hidden="true">🎟️</span>
+              <span class="bilingual-stack-compact">
+                <span class="t-zh">现场抢排 (不可预约)</span>
+                <span class="t-en" lang="en">Walk-Up Only</span>
+              </span>
+              <span class="filter-pill-count" data-rt-count="walk-up">4</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Chronological 4-Phase Timeline Container (Phase 2 carries id="boarding-checklist") -->
+        <div class="rt-phases-wrap" id="rt-phases-wrap"></div>
       </div>
     </section>
 
@@ -373,53 +484,8 @@
       </div>
     </section>
 
-    <!-- Section 3: Interactive Boarding-Day First-15-Min App Checklist -->
-    <section class="section-block tips-section" id="boarding-checklist">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-badge">
-            <span aria-hidden="true">⚡</span>
-            <span class="t-zh">12月21日登船黄金 15 分钟行动表</span>
-            <span class="t-sep" aria-hidden="true">·</span>
-            <span class="t-en" lang="en">Mon Dec 21 Embarkation-Day Sprint</span>
-          </span>
-          <h2>
-            <span class="t-zh">登船前 15 分钟 Royal App 抢位互动清单</span>
-            <span class="t-en" lang="en">Interactive Boarding-Day First-15-Min Checklist</span>
-          </h2>
-          <p class="bilingual-block">
-            <span class="t-zh">一踏上甲板就按顺序打勾！勾选进度自动保存在本机浏览器，12月21日登船当天直接打开边做边勾，免费北极星、iFLY 与 Two70 黄金座位一个不漏！</span>
-            <span class="t-en" lang="en">Check off each step right as you step onboard on Dec 21! Progress saves automatically in your browser so you never miss free North Star, iFLY, or Two70 slots!</span>
-          </p>
-        </div>
-
-        <div class="ob-checklist-shell">
-          <div class="ob-progress-header">
-            <div class="ob-progress-label" id="ob-checklist-progress-label"></div>
-            <button type="button" class="cm-focus-map-btn" id="ob-checklist-reset-btn">
-              <span aria-hidden="true">↺</span>
-              <span class="bilingual-inline">
-                <span class="t-zh">重置勾选</span>
-                <span class="t-sep" aria-hidden="true">/</span>
-                <span class="t-en" lang="en">Reset</span>
-              </span>
-            </button>
-          </div>
-          <div class="ob-progress-bar" role="progressbar" id="ob-checklist-progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" aria-label="登船清单完成进度 Boarding checklist progress">
-            <div class="ob-progress-fill" id="ob-checklist-progress-fill"></div>
-          </div>
-          <div class="ob-check-celebrate" id="ob-checklist-celebrate" hidden>
-            <span class="t-zh">🎉 太棒啦！登船黄金 15 分钟 6 项任务全部完成，快去享受海洋赞礼号圣诞假期吧！</span>
-            <span class="t-sep" aria-hidden="true"> · </span>
-            <span class="t-en" lang="en">All 6 embarkation sprint tasks complete—let your Ovation Christmas vacation begin!</span>
-          </div>
-          <ul class="ob-check-list" id="ob-checklist-items" role="list"></ul>
-        </div>
-      </div>
-    </section>
-
     <!-- Section 4: Free Family Dining & Snacks Guide -->
-    <section class="section-block" id="free-dining">
+    <section class="section-block tips-section" id="free-dining">
       <div class="container">
         <div class="section-heading">
           <span class="section-badge">
@@ -443,7 +509,7 @@
     </section>
 
     <!-- Section 5: Verified Official Royal Caribbean Ovation Portals -->
-    <section class="section-block tips-section" id="onboard-links">
+    <section class="section-block" id="onboard-links">
       <div class="container">
         <div class="section-heading">
           <span class="section-badge">

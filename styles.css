@@ -4059,6 +4059,485 @@ dialog[open]:where(:not([data-closing]))::backdrop {
   margin-block-start: auto;
 }
 
+/* ==========================================================================
+   Master Booking, Rush-Registration & Walk-Up Timeline (#rush-timeline)
+   ========================================================================== */
+.rt-legend-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.05rem;
+  margin-block-end: 1.25rem;
+}
+
+@media (max-width: 780px) {
+  .rt-legend-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rt-legend-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 2.5px solid #fda4af;
+  border-block-start: 6px solid #e11d48;
+  box-shadow: var(--shadow-card);
+}
+
+.rt-legend-card--walkup {
+  border-color: #7dd3fc;
+  border-block-start-color: #0284c7;
+  background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 42%);
+}
+
+.rt-legend-card--book {
+  background: linear-gradient(180deg, #fff5f5 0%, #ffffff 42%);
+}
+
+.rt-legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  padding: 0.26rem 0.78rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+.rt-legend-card--walkup .rt-legend-pill {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.rt-legend-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  line-height: 1.32;
+  color: var(--ink-primary);
+}
+
+.rt-legend-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+.rt-legend-examples {
+  margin-block-start: auto;
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-cream);
+  border: 1.5px dashed var(--border-warm);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+/* Rush Timeline Controls & Progress Shell */
+.rt-controls-shell {
+  padding: clamp(1rem, 2.2vw, 1.45rem);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  border: 2.5px solid var(--border-warm);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: 0.95rem;
+  margin-block-end: 1.5rem;
+}
+
+.rt-progress-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.rt-controls-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Phase Groups & Vertical Timeline Rail */
+.rt-phases-wrap {
+  display: grid;
+  gap: 1.65rem;
+}
+
+.rt-phase-group {
+  scroll-margin-top: calc(var(--header-height) + 18px);
+  display: grid;
+  gap: 1rem;
+}
+
+.rt-phase-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.1rem 1.3rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 2.5px solid var(--border-warm);
+  border-inline-start: 8px solid var(--teal-deep);
+  box-shadow: var(--shadow-card);
+}
+
+.rt-phase-header--pre-cruise {
+  border-color: #fecdd3;
+  border-inline-start-color: #e11d48;
+  background: linear-gradient(135deg, #fff5f6 0%, #ffffff 72%);
+}
+
+.rt-phase-header--boarding {
+  border-color: #fed7aa;
+  border-inline-start-color: #ea580c;
+  background: linear-gradient(135deg, #fff7ed 0%, #ffffff 72%);
+}
+
+.rt-phase-header--night-before {
+  border-color: #c7d2fe;
+  border-inline-start-color: #4f46e5;
+  background: linear-gradient(135deg, #eef2ff 0%, #ffffff 72%);
+}
+
+.rt-phase-header--walk-up {
+  border-color: #99f6e4;
+  border-inline-start-color: #0f766e;
+  background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 72%);
+}
+
+.rt-phase-header-main {
+  display: grid;
+  gap: 0.3rem;
+  flex: 1 1 320px;
+}
+
+.rt-phase-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  justify-self: start;
+  padding: 0.22rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sand);
+  color: var(--sun-ink);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.rt-phase-header h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.12rem, 1rem + 0.55vw, 1.34rem);
+  line-height: 1.28;
+  color: var(--ink-primary);
+}
+
+.rt-phase-header p {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--ink-secondary);
+}
+
+.rt-phase-count-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.34rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-cream);
+  border: 2px solid var(--border-warm);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  flex-shrink: 0;
+}
+
+.rt-phase-count-pill--done {
+  background: #dcfce7;
+  border-color: #4ade80;
+  color: #166534;
+}
+
+.rt-timeline-list {
+  position: relative;
+  display: grid;
+  gap: 0.95rem;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 2.15rem;
+}
+
+.rt-timeline-list::before {
+  content: "";
+  position: absolute;
+  inset-block: 0.65rem;
+  inset-inline-start: 0.88rem;
+  inline-size: 3px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, var(--teal-bright), #fcd34d, #fb7185);
+  opacity: 0.5;
+}
+
+.rt-timeline-item {
+  position: relative;
+}
+
+.rt-timeline-dot {
+  position: absolute;
+  inset-block-start: 1.25rem;
+  inset-inline-start: -2.15rem;
+  inline-size: 1.85rem;
+  block-size: 1.85rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 3px solid var(--teal-deep);
+  color: var(--teal-deep);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  box-shadow: 0 3px 8px rgb(30 58 95 / 0.14);
+  z-index: 1;
+}
+
+.rt-timeline-dot--critical {
+  border-color: #e11d48;
+  color: #e11d48;
+}
+
+.rt-timeline-dot--high {
+  border-color: #ea580c;
+  color: #c2410c;
+}
+
+.rt-timeline-dot--done {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+}
+
+.rt-card {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 2px solid var(--border-warm);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rt-card:hover {
+  border-color: var(--teal-bright);
+  box-shadow: var(--shadow-hover);
+}
+
+.rt-card--critical {
+  border-color: #fda4af;
+}
+
+.rt-card--done {
+  background: #f0fdf4;
+  border-color: #4ade80;
+}
+
+.rt-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.rt-check-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  margin: -0.35rem 0 -0.35rem -0.4rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.rt-check-toggle:hover {
+  background: rgb(20 184 166 / 0.1);
+}
+
+.rt-check-input {
+  inline-size: 1.45rem;
+  block-size: 1.45rem;
+  accent-color: #16a34a;
+  cursor: pointer;
+  margin: 0;
+}
+
+.rt-card-head-main {
+  display: grid;
+  gap: 0.45rem;
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.rt-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.rt-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+  padding: 0.22rem 0.68rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 800;
+  border: 1.5px solid transparent;
+}
+
+.rt-type-badge--must-reserve {
+  background: #ffe4e6;
+  border-color: #fda4af;
+  color: #be123c;
+}
+
+.rt-type-badge--rush-free {
+  background: #ffedd5;
+  border-color: #fdba74;
+  color: #9a3412;
+}
+
+.rt-type-badge--register-onsite {
+  background: #e0e7ff;
+  border-color: #a5b4fc;
+  color: #3730a3;
+}
+
+.rt-type-badge--deadline {
+  background: #fce7f3;
+  border-color: #f472b6;
+  color: #9d174d;
+}
+
+.rt-type-badge--walk-up {
+  background: #ccfbf1;
+  border-color: #5eead4;
+  color: #115e59;
+}
+
+.rt-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.64rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-cream);
+  border: 1.5px solid var(--border-warm);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.rt-meta-pill--when {
+  background: var(--bg-sand);
+  border-color: #f5dfa8;
+  color: var(--sun-ink);
+}
+
+.rt-meta-pill--who {
+  background: var(--bg-sky);
+  border-color: #bae6fd;
+  color: var(--sky-deep);
+}
+
+.rt-title-label {
+  display: block;
+  cursor: pointer;
+}
+
+.rt-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 0.94rem + 0.35vw, 1.15rem);
+  line-height: 1.32;
+  color: var(--ink-primary);
+}
+
+.rt-card--done .rt-card-title {
+  text-decoration: line-through;
+  opacity: 0.72;
+}
+
+.rt-card-detail {
+  margin: 0;
+  font-size: 0.91rem;
+  color: var(--ink-secondary);
+  line-height: 1.58;
+}
+
+.rt-card-tip {
+  padding: 0.58rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: #fffbeb;
+  border: 1.5px solid #fde68a;
+  font-size: 0.84rem;
+  color: #78350f;
+  display: grid;
+  gap: 0.18rem;
+}
+
+.rt-card-tip strong {
+  color: #92400e;
+}
+
+.rt-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-block-start: 0.15rem;
+}
+
+@media (max-width: 640px) {
+  .rt-timeline-list {
+    padding-inline-start: 0;
+  }
+
+  .rt-timeline-list::before,
+  .rt-timeline-dot {
+    display: none;
+  }
+
+  .rt-card {
+    padding: 0.95rem 1rem;
+  }
+}
+
+.inline-code {
+  display: inline-block;
+  padding: 0.05em 0.42em;
+  border-radius: 7px;
+  background: var(--bg-sky);
+  border: 1px solid #bae6fd;
+  color: var(--sky-deep);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+  font-weight: 700;
+}
+
 /* Print-only Wishlist Summary Banner */
 .print-wishlist-summary {
   display: none;
@@ -4070,6 +4549,7 @@ dialog[open]:where(:not([data-closing]))::backdrop {
 @media print {
   .site-header,
   .filter-shell,
+  .rt-controls-actions,
   .wishlist-float,
   .hero-actions,
   .card-footer,
@@ -4094,6 +4574,7 @@ dialog[open]:where(:not([data-closing]))::backdrop {
   }
 
   .activity-card,
+  .rt-card,
   .day-card,
   .tip-card,
   .hero-card {
